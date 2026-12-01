@@ -543,8 +543,8 @@ class Guide:
         self.job_id = job_id
         self.levels = levels  # níveis do seletor; None se o layout não tem "lvl"
         self.has_bands = has_bands
-        # índice: grupo ("ligado" ou "sem") -> [(âncora, título)]
-        self.toc: dict[str, list[tuple[str, str]]] = {"ligado": [], "sem": []}
+        # índice: grupo ("ligado", "combo" ou "sem") -> [(âncora, título)]
+        self.toc: dict[str, list[tuple[str, str]]] = {"ligado": [], "combo": [], "sem": []}
 
     def anchor(self, group: str, slug: str, title: str) -> str:
         ident = f"{esc(self.job_id)}-{slug}"
@@ -756,15 +756,20 @@ class Guide:
                   if seal else "")
         icon = self.icon(name, action, button) or '<span class="list-icon none" aria-hidden="true"></span>'
         note = text(item.get("nota"))
-        return (f'<li class="step{self.state(action)}" {attrs}><div class="step-icon">{icon}'
+        who = ""
+        if "quem" in item:  # modo combo: o plugin faz sozinho ou você aperta
+            plugin = text(item.get("quem")) == "plugin"
+            who = (f" who-{'plugin' if plugin else 'you'}",
+                   f'<span class="who">{"Plugin" if plugin else "Você"}</span>')
+        return (f'<li class="step{self.state(action)}{who[0] if who else ""}" {attrs}><div class="step-icon">{icon}'
                 f'<span class="num" aria-hidden="true"></span>{seal}</div>'
                 + (f'<strong lang="en">{esc(name)}</strong>' if name else "")
-                + spoken + chip(item.get("btn"))
+                + spoken + chip(item.get("btn")) + (who[1] if who else "")
                 + (f"<p>{esc(note)}</p>" if note else "")
                 + "</li>")
 
     def sequence_block(self, data, slug: str, title: str, hide: bool, notice: str = "",
-                       short: str = "", fold: bool = False) -> str:
+                       short: str = "", fold: bool = False, group: str = "sem") -> str:
         data = obj(data)
         note = text(data.get("nota"))
         entries = self.entries(data.get("passos"))
@@ -776,7 +781,56 @@ class Guide:
             out += (f'<ol class="timeline">{main}</ol>'
                     + self.none_yet(len(entries), learned_at)
                     + self.later(f'<ol class="timeline">{rest}</ol>' if rest else "", learned_at))
-        return self.block("sem", slug, title, notice + out, "wide", short, fold)
+        return self.block(group, slug, title, notice + out, "wide", short, fold)
+
+    def combo(self, data) -> tuple[str, str]:
+        """Seção "Modo combo": (título, blocos). O botão de cada ação é sempre o do
+        Set 1 (principal → toque duplo → Hold), qualquer que seja o toggle Plugin."""
+        data = obj(data)
+        title = esc(data.get("titulo")) or "Modo combo"
+        parts = []
+        summary = text(data.get("resumo"))
+        raw = data.get("explicacao")  # lista de parágrafos (ou um texto só)
+        explanation = ("".join(f"<p>{esc(part)}</p>" for part in strings(raw))
+                       if isinstance(raw, list) else paragraphs(raw))
+        if summary or explanation:
+            lead = f'<p class="lead">{esc(summary)}</p>' if summary else ""
+            parts.append(self.block("combo", "combo-como", f"Como o {title.lower()} funciona",
+                                    f'<div class="prose">{lead}{explanation}</div>',
+                                    "wide overview", short="Como funciona"))
+        steps = dicts(data.get("passos"))
+        for step in steps:
+            if text(step.get("quem")) not in ("plugin", "voce"):
+                warn(f"{self.job_id}: modo_combo: 'quem' de {text(step.get('acao'))!r} deve ser "
+                     f"'plugin' ou 'voce' (veio {text(step.get('quem'))!r}); tratado como 'voce'")
+        if steps:
+            legend = ('<ul class="legend combo-legend" aria-label="Legenda">'
+                      '<li><span class="swatch who-plugin"></span><span><b>Plugin</b> faz sozinho</span></li>'
+                      '<li><span class="swatch who-you"></span><span><b>Você</b> aperta</span></li>'
+                      "</ul>")
+            bar = (f'<p class="combo-note">Os botões são os da <b>Barra principal (Set 1)</b>, com o toggle '
+                   f'Plugin em Ligado ou Desligado. Para ver a barra desenhada, '
+                   f'<a href="#{esc(self.job_id)}-barra-principal">abra a Barra principal</a> '
+                   "(o toggle vai para Desligado).</p>")
+            parts.append(self.sequence_block(
+                {"passos": steps}, "combo-rotacao", "Rotação do modo combo", hide=True,
+                notice=legend + bar, short="Rotação", group="combo"))
+        wrath = obj(data.get("wrath"))
+        cards = []
+        for key, heading in (("ligar", "Ligar"), ("desligar", "Desligar"), ("assistentes", "Assistentes")):
+            items = "".join(f"<li>{esc(i)}</li>" for i in strings(wrath.get(key)))
+            if items:
+                cards.append(f'<section class="wrath-card wrath-{key}"><h4>{heading}</h4>'
+                             f"<ul>{items}</ul></section>")
+        if cards:
+            parts.append(self.block("combo", "combo-wrath", "Configuração do WrathCombo",
+                                    f'<div class="wrath-cards">{"".join(cards)}</div>',
+                                    "wide", short="WrathCombo", fold=True, closed=True))
+        tips = "".join(f"<li>{esc(t)}</li>" for t in strings(data.get("dicas")))
+        if tips:
+            parts.append(self.block("combo", "combo-dicas", f"Dicas do {title.lower()}",
+                                    f'<ul class="tips">{tips}</ul>', "wide", short="Dicas"))
+        return title, "".join(parts)
 
     def opener_notice(self) -> str:
         if not self.levels:
@@ -1325,6 +1379,7 @@ def job_panel(page: Page, job: dict, shared: dict, guide: dict, is_mock: bool) -
     off = render.plugin_off(guide.get("plugin_off"))
     transforms = render.transforms(guide.get("transformacoes"))
     beginner = render.beginner(guide.get("iniciante"))
+    combo_title, combo = render.combo(guide.get("modo_combo"))
     bands = levels_section(page, render, job, entries, brackets)
     picker = control_bar(job, levels)
 
@@ -1358,6 +1413,7 @@ def job_panel(page: Page, job: dict, shared: dict, guide: dict, is_mock: bool) -
     modes = {"ligado": "only-on", "sem": "only-off", "cura": "only-off"}
     for anchor, title, short, content, wrapper in (
             ("ligado", "Com o plugin ligado", "Com o plugin", on, "blocks"),
+            ("combo", combo_title, combo_title, combo, "blocks"),
             ("sem", "Sem o plugin", "Sem o plugin", off, "blocks"),
             ("niveis", "Níveis mais baixos", "Níveis mais baixos", bands, ""),
             ("transformacoes", "Transformações de botões", "Transformações", transforms, "")):
@@ -1370,13 +1426,13 @@ def job_panel(page: Page, job: dict, shared: dict, guide: dict, is_mock: bool) -
                                         closed=anchor == "transformacoes"))
             continue
         inner = f'<div class="{wrapper}">{content}</div>' if wrapper else content
-        if anchor == "sem":
+        if anchor in ("sem", "combo"):
             inner = render.level_notice() + inner
         body.append(
             f'<section class="section {mode}" id="{safe_id}-{anchor}" '
             f'aria-labelledby="{safe_id}-h-{anchor}">'
             f'<div class="section-head"><h2 id="{safe_id}-h-{anchor}">{title}</h2></div>{inner}</section>')
-    if not (beginner or on or off or bands or transforms):
+    if not (beginner or on or combo or off or bands or transforms):
         body.append('<p class="pending">O texto do guia deste job ainda não foi escrito. '
                     "As barras acima já estão completas.</p>")
     references = sources(guide.get("fontes"), f"{safe_id}-fontes")

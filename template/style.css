@@ -453,6 +453,28 @@ html[data-plugin="off"] .bar-card.only-on + .bar-card { margin-top: 0; }
 .tips li::before, .setup-card li::before, .notes li::before { content: ""; position: absolute; left: 2px; top: .58em; width: 6px; height: 6px; transform: rotate(45deg); background: var(--accent); }
 
 /* ---------- linha do tempo ---------- */
+/* modo combo: o plugin faz sozinho (azul) ou você aperta (cor do job) */
+.who { padding: 2px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1.4; }
+.who-you .who { background: var(--accent); color: #080b11; }
+.who-plugin .who { border: 1px solid var(--x); background: color-mix(in srgb, var(--x) 16%, #05070b); color: var(--x); }
+.step.who-you .step-icon .frame { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 38%, transparent); }
+.step.who-plugin .step-icon .frame { box-shadow: 0 0 0 3px color-mix(in srgb, var(--x) 38%, transparent); border-style: dashed; border-color: var(--x); }
+.step.who-plugin .num { background: var(--x); }
+.swatch.who-you { border-color: var(--accent); background: var(--accent); }
+.swatch.who-plugin { border-color: var(--x); border-style: dashed; background: color-mix(in srgb, var(--x) 30%, transparent); }
+.combo-legend { margin-bottom: 10px; font-size: 13px; }
+.combo-note { max-width: 78ch; margin-bottom: 16px; color: var(--text-2); font-size: 13.5px; line-height: 1.55; }
+.combo-note b { color: var(--text); }
+.wrath-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.wrath-card { min-width: 0; padding: 16px 18px; border-radius: 10px; border-top: 3px solid var(--card, var(--line)); background: var(--ink-3); }
+.wrath-card h4 { margin-bottom: 10px; color: var(--card); font-size: 18px; }
+.wrath-card li { position: relative; padding-left: 18px; color: var(--text-2); font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.wrath-card li + li { margin-top: 10px; }
+.wrath-card li::before { content: ""; position: absolute; left: 1px; top: .6em; width: 6px; height: 6px; transform: rotate(45deg); background: var(--card); }
+.wrath-ligar { --card: var(--a); }
+.wrath-desligar { --card: var(--b); }
+.wrath-assistentes { --card: var(--x); }
+
 .timeline { display: flex; flex-wrap: wrap; row-gap: 26px; counter-reset: step; }
 .step { counter-increment: step; }
 .num::before { content: counter(step); }
@@ -584,7 +606,7 @@ html.menu-open { overflow: hidden; }
 }
 @media screen and (max-width: 820px) {
   .blocks, .setup-grid, .rows.two-up, .band-columns, .block.overview { grid-template-columns: minmax(0, 1fr); }
-  .cure-columns, .lessons, .beginner-extras { grid-template-columns: minmax(0, 1fr); }
+  .cure-columns, .lessons, .beginner-extras, .wrath-cards { grid-template-columns: minmax(0, 1fr); }
   .rows.two-up .row:nth-child(2 of :not([hidden])) { border-top: 1px solid var(--line-soft); padding-top: 10px; }
   .transforms thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .transforms, .transforms tbody, .transforms tr, .transforms td { display: block; }
@@ -717,7 +739,13 @@ html.menu-open { overflow: hidden; }
   .glyph.dpad { background: #10131a; color: #fff; }
   .blocks { display: block; }
   .macro { background: #fff; break-inside: avoid; }
-  .mode-card { background: #fff; }
+  .mode-card, .wrath-card { background: #fff; }
+  .who-plugin .who { border-color: #1c4ea8; background: #fff; color: #1c4ea8; }
+  .who-you .who, .step.who-plugin .num { color: #fff; }
+  .step.who-plugin .num { background: #1c4ea8; }
+  .wrath-ligar { --card: #1f7a33; }
+  .wrath-desligar { --card: #b3261e; }
+  .wrath-assistentes { --card: #1c4ea8; }
   .macro-warning b { color: #7a5200; }
   .menu-group > h3 { break-after: avoid; }
   .macro > header { background: #fff; }

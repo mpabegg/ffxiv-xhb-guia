@@ -50,6 +50,89 @@
    "Com Magical Ranged DPS: Raise Feature + Retarget Raises, o LT+Y (e o LT×2+Y) vira Swiftcast → Resurrection e mira no aliado morto."
   ]
  },
+ "modo_combo": {
+  "titulo": "Modo combo",
+  "resumo": "O plugin cuida do Ruin III, do Gemshine e de gastar o Aetherflow; as invocações e o burst ficam com você.",
+  "explicacao": [
+   "O LT+X faz os GCDs repetitivos: Ruin III, Gemshine enquanto um egi está ativo, Necrotize e Energy Drain para gastar o Aetherflow, e Ruin IV quando você anda. O RT+X faz o mesmo em área (Precious Brilliance, Painflare e Energy Siphon).",
+   "Fica com você o ritmo do Summoner: invocar o demi assim que estiver pronto, usar Enkindle e Astral Flow uma vez em cada demi, o Searing Light a cada 2 minutos e depois os três egis, um de cada vez, com o Astral Flow de cada um.",
+   "Use a barra principal (Set 1) com o plugin ligado. Com o plugin desligado, os mesmos botões funcionam no manual."
+  ],
+  "passos": [
+   {
+    "acao": "Ruin III",
+    "btn": "LT+X",
+    "quem": "plugin",
+    "nota": "Botão de sempre. Com egi ativo vira Gemshine; o plugin encaixa Necrotize, Energy Drain e Ruin IV."
+   },
+   {
+    "acao": "Summon Bahamut",
+    "btn": "LT+↑",
+    "quem": "voce",
+    "nota": "Assim que estiver pronto (a cada 60s). No 100, o botão alterna os demis sozinho."
+   },
+   {
+    "acao": "Searing Light",
+    "btn": "LT×2+↑",
+    "quem": "voce",
+    "nota": "A cada 2 min, junto com o demi e o burst do grupo."
+   },
+   {
+    "acao": "Enkindle Bahamut",
+    "btn": "RT+↑",
+    "quem": "voce",
+    "nota": "1 vez por demi."
+   },
+   {
+    "acao": "Astral Flow",
+    "btn": "RT+→",
+    "quem": "voce",
+    "nota": "1 vez por demi (Deathflare, Rekindle ou Sunflare)."
+   },
+   {
+    "acao": "Searing Flash",
+    "btn": "RT+↓",
+    "quem": "voce",
+    "nota": "Depois do Searing Light."
+   },
+   {
+    "acao": "Summon Titan II",
+    "btn": "LT+↓",
+    "quem": "voce",
+    "nota": "Depois do demi. Mountain Buster (Astral Flow) entre os Topaz Rite."
+   },
+   {
+    "acao": "Summon Garuda II",
+    "btn": "LT+←",
+    "quem": "voce",
+    "nota": "Slipstream (Astral Flow) tem cast: use parado."
+   },
+   {
+    "acao": "Summon Ifrit II",
+    "btn": "LT+→",
+    "quem": "voce",
+    "nota": "Crimson Cyclone e Crimson Strike (Astral Flow) avançam até o alvo."
+   }
+  ],
+  "wrath": {
+   "ligar": [
+    "Advanced Mode - Single Target, só com Egi Attacks Combo Option, Energy Attacks Combo Option e Ruin IV Combo Option. Lucid Dreaming Option e Radiant Aegis Option são opcionais.",
+    "Advanced Mode - AoE, com as mesmas três: Egi Attacks Combo Option, Energy Attacks Combo Option e Ruin IV Combo Option."
+   ],
+   "desligar": [
+    "Dentro dos dois: Balance Opener, Demi Summons Combo Option, Demi Attacks Combo Option, Summon Titan, Summon Garuda, Summon Ifrit, Add Egi Astralflow, Swiftcast Egi Ability Option, Searing Light Combo Option, Searing Flash Combo Option, Lux Solaris Combo Option e Addle Raidwide Option.",
+    "Simple Mode (Single Target e AoE)."
+   ],
+   "assistentes": [
+    "Continuam ligados: Magical Ranged DPS: Raise Feature + Retarget Raises e Double Addle Protection."
+   ]
+  },
+  "dicas": [
+   "No pull, comece com LT+X e invoque o demi assim que ele ficar pronto.",
+   "Em área (3+ inimigos), use RT+X; invocações e burst continuam iguais.",
+   "Slipstream (Garuda) e Ruby Rite (Ifrit) têm cast; o resto do ciclo dá para fazer andando."
+  ]
+ },
  "plugin_off": {
   "visao_geral": "O Summoner funciona em ciclos de 60s. Primeiro, invoque a demi (Bahamut, Phoenix ou Solar Bahamut, alternando no mesmo botão): nos 15s dela, o Ruin III vira um ataque mais forte, e Enkindle e Astral Flow entram nos weaves. Depois, invoque as três egis (Titan → Garuda → Ifrit), gastando os Gemshine de cada uma e o Astral Flow que cada egi libera. Energy Drain dá 2 Necrotize e um Ruin IV instantâneo, bom para andar. A cada 2 minutos, o Searing Light entra junto com uma demi e concentra o dano: Necrotize, Searing Flash e Enkindle dentro dessa janela.",
   "opener": {

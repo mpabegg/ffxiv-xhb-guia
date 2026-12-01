@@ -137,6 +137,73 @@
    "Com Healer: Raise Feature + Retarget Raises, o LT+Y (e o LT×2+Y) vira Swiftcast → Resurrection e mira no aliado morto."
   ]
  },
+ "modo_combo": {
+  "titulo": "Modo combo",
+  "resumo": "O plugin cuida do Broil, do Biolysis e do Ruin II no LT+X; Aetherflow, burst, escudos e curas ficam com você.",
+  "explicacao": [
+   "O LT+X faz o dano básico: Broil IV, Biolysis quando o DoT está acabando e Ruin II quando você anda. Se a fada sumir, o mesmo botão invoca a Eos.",
+   "Fica com você: o Aetherflow (3 cargas a cada 60s) e a decisão de gastar cada carga em cura ou em Energy Drain, a janela de Chain Stratagem com o Baneful Impaction a cada 2 minutos e todos os escudos e curas.",
+   "Use a barra principal (Set 1) com o plugin ligado. Com o plugin desligado, os mesmos botões funcionam no manual."
+  ],
+  "passos": [
+   {
+    "acao": "Broil IV",
+    "btn": "LT+X",
+    "quem": "plugin",
+    "nota": "Botão de sempre. O plugin renova o Biolysis e usa Ruin II quando você anda."
+   },
+   {
+    "acao": "Aetherflow",
+    "btn": "RT×2+→",
+    "quem": "voce",
+    "nota": "Sem cargas: use entre dois GCDs. Dá 3 cargas a cada 60s."
+   },
+   {
+    "acao": "Chain Stratagem",
+    "btn": "LT×2+↑",
+    "quem": "voce",
+    "nota": "A cada 2 min, junto com o burst do grupo."
+   },
+   {
+    "acao": "Baneful Impaction",
+    "btn": "RT+Y",
+    "quem": "voce",
+    "nota": "Logo depois, enquanto houver Impact Imminent."
+   },
+   {
+    "acao": "Energy Drain",
+    "btn": "LT×2+↓",
+    "quem": "voce",
+    "nota": "Gaste as cargas que sobraram antes de o Aetherflow voltar."
+   },
+   {
+    "acao": "Lucid Dreaming",
+    "btn": "RT×2+←",
+    "quem": "plugin",
+    "nota": "O plugin usa quando o MP cai abaixo do valor definido."
+   }
+  ],
+  "wrath": {
+   "ligar": [
+    "Advanced DPS Mode - Single Target, só com Bio / Biolysis Option, Ruin II Moving Option, Fairy Reminder e Lucid Dreaming Weave Option."
+   ],
+   "desligar": [
+    "Dentro do Advanced: Balance Opener, Aetherflow Weave Option, Energy Drain Weave Option, Chain Stratagem e Baneful Impact.",
+    "Simple DPS Mode (Single Target e AoE) e Advanced DPS Mode - AoE: o Art of War II já é um botão só.",
+    "Simple Healing Mode e Advanced Healing Mode (Single Target e AoE): escudos e curas são seus."
+   ],
+   "assistentes": [
+    "Continuam ligados: Healer: Raise Feature + Retarget Raises, Healer: Esuna Retargeting e as Retarget Options.",
+    "Recomendados: Aetherflow Helper Feature (sem cargas, Lustrate, Excogitation, Indomitability, Sacred Soil e Energy Drain viram Aetherflow), Deployment Tactics Feature (vira Adloquium até alguém ter o escudo Galvanize) e Fey Blessing to Seraph's Consolation Feature.",
+    "Opcional: Fairy Healing Combo Feature (o Whispering Dawn vira Fey Illumination, depois Fey Blessing)."
+   ]
+  },
+  "dicas": [
+   "No pull, comece com LT+X: se o alvo não tiver Biolysis, o plugin aplica.",
+   "Em área, use RT+X (Art of War II). O Biolysis só é renovado sozinho no LT+X.",
+   "Com o Aetherflow Helper, um botão de Aetherflow sem cargas vira o próprio Aetherflow: você nunca aperta um botão apagado."
+  ]
+ },
  "plugin_off": {
   "visao_geral": "O Scholar conjura Broil IV e mantém o Biolysis a cada 30s; em movimento, usa Ruin II (ou Art of War II, instantâneo, em área). A cada 60s o Aetherflow dá 3 stacks, que pagam as curas fortes: Lustrate, Excogitation, Indomitability e Sacred Soil. A fada cura sozinha e tem habilidades próprias (Whispering Dawn, Fey Illumination, Fey Blessing), e Summon Seraph dá 2 Consolations a cada 2 minutos. O dano extra vem a cada 2 minutos com Chain Stratagem + Baneful Impaction. A ideia do job é pôr escudo antes do dano (Adloquium, Concitation, Sacred Soil), em vez de curar depois.",
   "opener": {

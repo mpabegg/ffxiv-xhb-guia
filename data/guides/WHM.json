@@ -142,6 +142,78 @@
    "Com Healer: Raise Feature + Retarget Raises, o LT+Y (e o LT×2+Y) vira Swiftcast → Raise e mira no aliado morto."
   ]
  },
+ "modo_combo": {
+  "titulo": "Modo combo",
+  "resumo": "O plugin cuida do Glare e do Dia no LT+X; burst, lírios e curas ficam com você.",
+  "explicacao": [
+   "O LT+X faz o dano básico sozinho: Glare III o tempo todo e Dia quando o DoT está para acabar. Você não precisa mais acompanhar o tempo do Dia.",
+   "Fica com você o que pede decisão: a janela de Presence of Mind a cada 2 minutos (com os 3 Glare IV), o Assize a cada 40s, gastar os lírios em cura e soltar o Afflatus Misery quando o Blood Lily encher. Todas as curas também são suas.",
+   "Use a barra principal (Set 1) com o plugin ligado. Com o plugin desligado, os mesmos botões funcionam no manual."
+  ],
+  "passos": [
+   {
+    "acao": "Glare III",
+    "btn": "LT+X",
+    "quem": "plugin",
+    "nota": "Botão de sempre. O plugin troca para Dia quando o DoT está acabando."
+   },
+   {
+    "acao": "Presence of Mind",
+    "btn": "LT×2+↑",
+    "quem": "voce",
+    "nota": "A cada 2 min, junto com o burst do grupo."
+   },
+   {
+    "acao": "Glare IV",
+    "btn": "LT×2+A",
+    "quem": "voce",
+    "nota": "3 vezes durante o Presence of Mind. É instantâneo: bom para andar."
+   },
+   {
+    "acao": "Assize",
+    "btn": "RT+←",
+    "quem": "voce",
+    "nota": "A cada 40s, entre dois GCDs: dano e cura em área."
+   },
+   {
+    "acao": "Afflatus Rapture",
+    "btn": "RT+B",
+    "quem": "voce",
+    "nota": "Cure com lírios (ou Afflatus Solace em um alvo). Cada lírio gasto enche o Blood Lily."
+   },
+   {
+    "acao": "Afflatus Misery",
+    "btn": "RT+Y",
+    "quem": "voce",
+    "nota": "Com o Blood Lily cheio (3 lírios gastos): dano forte em área."
+   },
+   {
+    "acao": "Lucid Dreaming",
+    "btn": "RT×2+←",
+    "quem": "plugin",
+    "nota": "O plugin usa quando o MP cai abaixo do valor definido."
+   }
+  ],
+  "wrath": {
+   "ligar": [
+    "Advanced DPS Mode - Single Target, só com Aero/Dia Uptime Option e Lucid Dreaming Option. Movement DoT Option é opcional (renova o Dia enquanto você anda)."
+   ],
+   "desligar": [
+    "Dentro do Advanced: Balance Opener, Assize Option, Glare IV Option, Afflatus Misery Option, Lily Overcap Protection Option e Presence of Mind Option.",
+    "Simple DPS Mode (Single Target e AoE) e Advanced DPS Mode - AoE: o Holy III já é um botão só.",
+    "Simple Healing Mode e Advanced Healing Mode (Single Target e AoE): as curas são suas."
+   ],
+   "assistentes": [
+    "Continuam ligados: Healer: Raise Feature + Retarget Raises, Healer: Esuna Retargeting, Thin Air Raise Feature e Cure II Sync Feature.",
+    "Opcionais: Mitigation Feature - Single Target (o Aquaveil vira Divine Benison ou Tetragrammaton depois de usado) e Mitigation Feature - AoE (o Asylum vira Temperance e depois Divine Caress)."
+   ]
+  },
+  "dicas": [
+   "No pull, comece com LT+X: se o alvo não tiver Dia, o plugin aplica.",
+   "Em área, use RT+X (Holy III). O Dia só é renovado sozinho no LT+X.",
+   "Com a proteção de lírios desligada, gaste um lírio em Afflatus Rapture quando os 3 estiverem cheios, para não desperdiçar."
+  ]
+ },
  "plugin_off": {
   "visao_geral": "O White Mage passa a maior parte do tempo conjurando Glare III, renovando o Dia a cada 30s. A cada 2 minutos, o Presence of Mind libera 3 Glare IV instantâneos, e o Assize (dano + cura) volta a cada 40s. As lilies enchem sozinhas (1 a cada 20s): gaste-as em Afflatus Solace ou Rapture quando alguém precisar de cura, porque cada 3 lilies gastas liberam um Afflatus Misery, o maior dano do job. Para curar, prefira oGCDs (Tetragrammaton, Benediction, Asylum, Plenary) e lilies; cada Cure II é um Glare a menos.",
   "opener": {

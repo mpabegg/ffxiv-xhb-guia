@@ -61,7 +61,7 @@ for job in layout["jobs"]:
                 nonlocal_fixed += walk(v, where)
         return nonlocal_fixed
 
-    for section in ("plugin_on", "plugin_off", "transformacoes", "niveis"):
+    for section in ("plugin_on", "modo_combo", "plugin_off", "transformacoes", "niveis"):
         fixed += walk(guide.get(section), section)
     if fixed and not check_only:
         path.write_text(json.dumps(guide, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

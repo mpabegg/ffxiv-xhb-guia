@@ -436,5 +436,73 @@
    "MOCK: guardar Benediction para sempre; use quando o HP do tank cair muito.",
    "MOCK: esquecer de Lucid Dreaming; use antes de o MP ficar baixo."
   ]
+ },
+ "modo_combo": {
+  "titulo": "Modo combo",
+  "resumo": "MOCK: o plugin cuida do Glare e do Dia no LT+X; burst, lírios e curas ficam com você.",
+  "explicacao": [
+   "MOCK: o LT+X faz o dano básico sozinho. Este texto só existe para testar o visual.",
+   "MOCK: o que pede decisão (burst, lírios, curas) continua nas suas mãos."
+  ],
+  "passos": [
+   {
+    "acao": "Glare III",
+    "btn": "LT+X",
+    "quem": "plugin",
+    "nota": "Botão de sempre. O plugin troca para Dia quando precisa."
+   },
+   {
+    "acao": "Presence of Mind",
+    "btn": "LT×2+↑",
+    "quem": "voce",
+    "nota": "A cada 2 min."
+   },
+   {
+    "acao": "Glare IV",
+    "btn": "LT×2+A",
+    "quem": "voce",
+    "nota": "3 vezes durante o Presence of Mind."
+   },
+   {
+    "acao": "Assize",
+    "btn": "RT+←",
+    "quem": "voce",
+    "nota": "A cada 40s."
+   },
+   {
+    "acao": "Afflatus Rapture",
+    "btn": "RT+B",
+    "quem": "voce",
+    "nota": "Gasta lírios."
+   },
+   {
+    "acao": "Afflatus Misery",
+    "btn": "RT+Y",
+    "quem": "voce",
+    "nota": "Com o Blood Lily cheio."
+   },
+   {
+    "acao": "Lucid Dreaming",
+    "btn": "RT×2+←",
+    "quem": "plugin",
+    "nota": "Quando o MP cai."
+   }
+  ],
+  "wrath": {
+   "ligar": [
+    "MOCK: Advanced DPS Mode - Single Target, só com Aero/Dia Uptime Option."
+   ],
+   "desligar": [
+    "MOCK: Balance Opener, Assize Option e Glare IV Option.",
+    "MOCK: Simple DPS Mode."
+   ],
+   "assistentes": [
+    "MOCK: Healer: Raise Feature + Retarget Raises."
+   ]
+  },
+  "dicas": [
+   "MOCK: no pull, comece com LT+X.",
+   "MOCK: em área, use RT+X."
+  ]
  }
 }
