@@ -166,8 +166,11 @@
       history.replaceState(null, '', `#${found.panel.dataset.panel}`);
     }
     if (!anchor) return;
-    if (anchor.getClientRects().length) {
-      const delta = anchor.getBoundingClientRect().top - before;
+    // Set 5 e Set 1 ocupam o mesmo lugar: o ponto de leitura passa de um ao outro
+    const stand = !anchor.getClientRects().length && anchor.dataset.twin
+      ? document.getElementById(anchor.dataset.twin) : anchor;
+    if (stand && stand.getClientRects().length) {
+      const delta = stand.getBoundingClientRect().top - before;
       if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: 'instant' });
       return;
     }
@@ -538,12 +541,12 @@
       getSelection().selectAllChildren(code);
     }
     const label = button.querySelector('.copy-label');
-    const title = block.querySelector('h3').textContent;
+    const title = block.querySelector('.macro-title').textContent;
     label.textContent = done ? 'Copiado!' : 'Selecionado: Ctrl+C';
     button.classList.toggle('done', done);
     // marca os blocos já copiados, para não se perder entre várias macros
     if (done) block.classList.add('was-copied');
-    announcer.textContent = done ? `${title} copiada` : `${title} selecionada, pressione Ctrl+C`;
+    announcer.textContent = done ? `Copiado: ${title}` : `Selecionado: ${title}. Pressione Ctrl+C`;
     clearTimeout(timers.get(button));
     timers.set(button, setTimeout(() => {
       label.textContent = 'Copiar';

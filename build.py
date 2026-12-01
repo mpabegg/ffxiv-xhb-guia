@@ -37,9 +37,14 @@ ROLES = {
     "ranged": "DPS à distância",
 }
 SETS = {
-    "principal": ("Barra principal", "Segure LT ou RT", ("LT", "RT")),
-    "duplo": ("Toque duplo", "Toque duas vezes e segure", ("LT×2", "RT×2")),
+    "principal": ("Barra principal", "Segure LT ou RT · Set 1", ("LT", "RT")),
+    "duplo": ("Toque duplo", "Toque duas vezes e segure · Set 2", ("LT×2", "RT×2")),
+    "plugin": ("Barra do plugin", "Segure LT ou RT · Set 5", ("LT", "RT")),
 }
+SET_NUMBERS = {"principal": 1, "duplo": 2, "plugin": 5}  # Cross Hotbar Sets do jogo
+# o que está nas mãos em cada modo, na ordem de preferência (o Hold vem por último)
+MODE_SETS = {"on": ("plugin", "duplo"), "off": ("principal", "duplo")}
+MODE_NAMES = {"on": "com o plugin", "off": "sem o plugin"}
 SHARED_TRIGGERS = ("LT→RT", "RT→LT")
 
 warnings: list[str] = []
@@ -207,17 +212,28 @@ def at_level(action: dict, level: int) -> dict:
     return view
 
 
-def job_slots(job: dict) -> list[tuple[str, dict]]:
-    """[(botão, ação)] da barra principal e do toque duplo."""
+def job_slots(job: dict, mode: str = "off") -> list[tuple[str, dict]]:
+    """[(botão, ação)] das barras do modo: a barra principal dele e o toque duplo."""
     sets = obj(job.get("sets"))
     out = []
-    for set_name, (_, _, triggers) in SETS.items():
+    for set_name in MODE_SETS[mode]:
+        triggers = SETS[set_name][2]
         for slot, action in obj(sets.get(set_name)).items():
             if isinstance(action, dict) and "_" in slot:
                 side, suffix = slot.split("_", 1)
                 trigger = triggers[0] if side == "LT" else triggers[1]
                 out.append((f"{trigger}+{DPAD.get(suffix, suffix)}", action))
     return out
+
+
+def by_mode(on: str, off: str, tag: str = "span") -> str:
+    """Conteúdo que muda com o toggle Plugin. Sem JavaScript os dois aparecem,
+    cada um com um rótulo."""
+    if on == off:
+        return on
+    return "".join(
+        f'<{tag} class="only-{mode}"><small class="nojs">{MODE_NAMES[mode]}: </small>{value}</{tag}>'
+        for mode, value in (("on", on), ("off", off)))
 
 
 def job_brackets(job: dict) -> list[int]:
@@ -255,14 +271,15 @@ class Page:
         self.icons = Icons()
         self.tips: dict[str, dict] = {}
 
-    def tip_key(self, action: dict, button: str) -> str:
+    def tip_key(self, action: dict, button: str, button_html: str = "",
+                anchor: str | None = None) -> str:
         entry = {
             "n": text(action.get("name")),
             "t": text(action.get("type")),
             "r": bool(action.get("role")),
             "d": text(action.get("desc")),
-            "a": text(action.get("anchor")),
-            "b": chip(button),
+            "a": text(action.get("anchor")) if anchor is None else anchor,
+            "b": button_html or chip(button),
             "s": text(action.get("status")),
         }
         for key, value in self.tips.items():
@@ -287,12 +304,16 @@ class Page:
 
 
 class Lookup:
-    """Encontra a ação (e o botão) pelo nome, no job ou no Hold compartilhado."""
+    """Encontra a ação (e o botão) pelo nome, nas barras de um modo e no Hold.
 
-    def __init__(self, job: dict, shared: dict) -> None:
+    Com o plugin: Set 5, toque duplo, Hold. Sem o plugin: Set 1, toque duplo, Hold.
+    """
+
+    def __init__(self, job: dict, shared: dict, mode: str) -> None:
         self.by_name: dict[str, list[tuple[str, dict]]] = {}
         sets = obj(job.get("sets"))
-        for set_name, (_, _, triggers) in SETS.items():
+        for set_name in MODE_SETS[mode]:
+            triggers = SETS[set_name][2]
             self._add(obj(sets.get(set_name)), triggers)
         self._add(shared, SHARED_TRIGGERS)
         self.by_version: dict[str, str] = {}
@@ -422,12 +443,16 @@ def bar(page: Page, slots: dict, triggers: tuple[str, str], manual: set[str],
 
 def bar_card(page: Page, title: str, hint: str, slots: dict,
              triggers: tuple[str, str], manual: set[str],
-             levels: list[int] | None = None, ident: str = "") -> str:
+             levels: list[int] | None = None, ident: str = "",
+             mode: str = "", twin: str = "") -> str:
     badge = by_level(levels, lambda level, attrs: (
         f'<span class="synced" {attrs}>Sincronizado no {level}</span>' if level < MAX_LEVEL
         else f'<span class="synced off" {attrs}></span>')) if levels else ""
     attr = f' id="{ident}"' if ident else ""
-    return (f'<article class="bar-card"{attr}><header><h3>{title}</h3><p>{hint}</p>{badge}</header>'
+    if mode:  # cartão de um modo só; `twin` é o equivalente no outro
+        attr += f' data-twin="{twin}"'
+    cls = f"bar-card only-{mode}" if mode else "bar-card"
+    return (f'<article class="{cls}"{attr}><header><h3>{title}</h3><p>{hint}</p>{badge}</header>'
             f"{bar(page, slots, triggers, manual, levels)}</article>")
 
 
@@ -451,16 +476,19 @@ def control_bar(job: dict, levels: list[int] | None) -> str:
                        [("on", "Ligado"), ("off", "Desligado")], "on")
     level_part = status_part = ""
     if levels:
-        slots = job_slots(job)
-        total = len(slots)
+        def count_for(mode):
+            slots = job_slots(job, mode)
 
-        def status(level, attrs):
-            count = sum(level_of(a.get("lvl")) <= level for _, a in slots)
-            return f'<span {attrs}><b>{count}</b> de {total} botões disponíveis</span>'
+            def status(level, attrs):
+                count = sum(level_of(a.get("lvl")) <= level for _, a in slots)
+                return f'<span {attrs}><b>{count}</b> de {len(slots)} botões disponíveis</span>'
+
+            return by_level(levels, status)
 
         label = 'Nível <span class="long">sincronizado</span>'
         level_part = level_options("nivel-" + job_id, levels, MAX_LEVEL, label)
-        status_part = f'<p class="picker-status" aria-live="polite">{by_level(levels, status)}</p>'
+        status_part = (f'<p class="picker-status" aria-live="polite">'
+                       f'{by_mode(count_for("on"), count_for("off"))}</p>')
     return f'<div class="level-picker">{level_part}{plugin}{status_part}</div>'
 
 
@@ -508,10 +536,10 @@ LEGEND_LEVELS = ('<li><i class="key-locked">Lv</i><span>Ainda não aprendido</sp
 # ---------------------------------------------------------------- blocos do guia
 
 class Guide:
-    def __init__(self, page: Page, lookup: Lookup, job_id: str,
+    def __init__(self, page: Page, lookups: dict[str, Lookup], job_id: str,
                  levels: list[int] | None = None, has_bands: bool = False) -> None:
         self.page = page
-        self.lookup = lookup
+        self.lookups = lookups  # "on" e "off"
         self.job_id = job_id
         self.levels = levels  # níveis do seletor; None se o layout não tem "lvl"
         self.has_bands = has_bands
@@ -528,13 +556,43 @@ class Guide:
         return block(title, body, extra, ident=self.anchor(group, slug, short or title),
                      fold=slug if fold else "", closed=closed)
 
-    def resolve(self, item: dict, check: bool = True, level: int | None = None):
-        """Acha item['acao'] no layout: (nome, botão, ação ou None)."""
+    def find(self, name: str, mode: str) -> tuple[list[tuple[str, dict]], bool]:
+        """(entradas, está nas barras do modo). Fora delas, usa o outro modo só
+        para ter o ícone."""
+        found = self.lookups[mode].find(name)
+        if found:
+            return found, True
+        return self.lookups["off" if mode == "on" else "on"].find(name), False
+
+    def buttons(self, name: str, off_button: str = "") -> tuple[str, dict | None, str]:
+        """Botão da ação nos dois modos: (HTML, ação, âncora do plugin).
+
+        `off_button` é o botão escrito no guia para o modo sem plugin, quando há.
+        """
+        shown = {}
+        actions = {}
+        for mode in ("on", "off"):
+            found = self.lookups[mode].find(name)
+            actions[mode] = found[0][1] if found else None
+            if mode == "off" and off_button:
+                shown[mode] = chip(off_button)
+            elif found:
+                shown[mode] = chip(found[0][0])
+            else:
+                other = "sem" if mode == "on" else "com o"
+                shown[mode] = f'<span class="off-bar">só {other} plugin</span>'
+        anchor = text(obj(actions["on"]).get("anchor"))
+        return by_mode(shown["on"], shown["off"]), actions["off"] or actions["on"], anchor
+
+    def resolve(self, item: dict, mode: str = "off", check: bool = True,
+                level: int | None = None):
+        """Acha item['acao'] nas barras do modo: (nome, botão, ação ou None)."""
         name = text(item.get("acao"))
         raw_button = text(item.get("btn"))
-        found = self.lookup.find(name) if name else []
-        if not found and level is not None and norm(name) in self.lookup.by_version:
-            found = self.lookup.by_name[self.lookup.by_version[norm(name)]]
+        found, inside = self.find(name, mode) if name else ([], True)
+        lookup = self.lookups[mode]
+        if not found and level is not None and norm(name) in lookup.by_version:
+            found, inside = lookup.by_name[lookup.by_version[norm(name)]], True
             final = text(found[0][1].get("name"))
             warn(f"{self.job_id}: niveis[{level}].rotacao usa {name!r}; "
                  f"o esperado é o nome do slot, {final!r}")
@@ -545,17 +603,20 @@ class Guide:
             if name:
                 warn(f"{self.job_id}: ação sem ícone (fora do layout): {name!r}")
             return name, "", None
+        if not inside:
+            warn(f"{self.job_id}: {name!r} não está nas barras do modo {MODE_NAMES[mode]}")
         button, action = found[0]
         # com mais de um botão para a mesma ação, vale o citado no guia
         for candidate, other in found:
             if parse_button(candidate) == parse_button(raw_button):
                 button, action = candidate, other
         parsed = parse_button(raw_button)
-        if check and parsed and parsed[1]:
+        if check and inside and parsed and parsed[1]:
             expected = [parse_button(b) for b, _ in found]
             if parsed not in expected:
                 options = " / ".join(b for b, _ in found)
-                warn(f"{self.job_id}: {name!r} aparece em {raw_button}, mas no layout está em {options}")
+                warn(f"{self.job_id}: {name!r} aparece em {raw_button}, mas {MODE_NAMES[mode]} "
+                     f"está em {options}")
         return name, button, action
 
     @staticmethod
@@ -568,10 +629,11 @@ class Guide:
         suffix = name[len(final):] if norm(name).startswith(norm(final)) else ""
         return text(shown.get("name")) + suffix, shown
 
-    def icon(self, name: str, action: dict | None, button: str) -> str:
+    def icon(self, name: str, action: dict | None, button: str,
+             button_html: str = "", anchor: str | None = None) -> str:
         if action is None:
             return ""
-        key = self.page.tip_key(action, button)
+        key = self.page.tip_key(action, button, button_html, anchor)
         return (f'<span class="list-icon" tabindex="0" role="img" aria-label="{esc(name)}" '
                 f'data-tip="{key}">{self.page.art(action)}</span>')
 
@@ -652,16 +714,17 @@ class Guide:
                 + (f"<p>{esc(note)}</p>" if note else "")
                 + "</div></li>")
 
-    def entries(self, items) -> list:
+    def entries(self, items, mode: str = "off") -> list:
         out = []
         for item in dicts(items):
-            name, button, action = self.resolve(item)
+            name, button, action = self.resolve(item, mode)
             out.append(((item, name, button, action), action))
         return out
 
-    def listing(self, items, detail: str, cls: str = "rows", tag: str = "ul") -> str:
+    def listing(self, items, detail: str, cls: str = "rows", tag: str = "ul",
+                mode: str = "off") -> str:
         """Lista que acompanha o seletor de nível."""
-        entries = self.entries(items)
+        entries = self.entries(items, mode)
         if not entries:
             return ""
         main, rest, learned_at = self.leveled(
@@ -737,8 +800,8 @@ class Guide:
     def plugin_on(self, data) -> str:
         data = obj(data)
         parts = []
-        main = self.listing(data.get("principais"), "texto")
-        manual = self.listing(data.get("manuais"), "texto")
+        main = self.listing(data.get("principais"), "texto", mode="on")
+        manual = self.listing(data.get("manuais"), "texto", mode="on")
         if main:
             parts.append(self.block("ligado", "principais", "Botões principais", main))
         if manual:
@@ -751,7 +814,7 @@ class Guide:
         return "".join(parts)
 
     def action_chip(self, entry, level: int | None, attrs: str) -> str:
-        name, button, action = entry
+        name, (button_html, anchor), action = entry
         if action is None:
             return ('<li class="action-chip missing">'
                     '<span class="list-icon none" aria-hidden="true"></span>'
@@ -759,20 +822,21 @@ class Guide:
         name, action = self.view(name, action, level)
         seal = (f'<span class="lv-tag">Lv {level_of(action.get("lvl"))}</span>'
                 if action.get("locked") else "")
-        return (f'<li class="action-chip{self.state(action)}" tabindex="0" '
-                f'data-tip="{self.page.tip_key(action, button)}" {attrs}>'
+        if action.get("locked"):
+            anchor = ""
+        key = self.page.tip_key(action, "", button_html, anchor)
+        return (f'<li class="action-chip{self.state(action)}" tabindex="0" data-tip="{key}" {attrs}>'
                 f'<span class="list-icon" aria-hidden="true">{self.page.art(action)}</span>'
-                f'{chip(button)}<span class="chip-name" lang="en">{esc(name)}</span>{seal}</li>')
+                f'{button_html}<span class="chip-name" lang="en">{esc(name)}</span>{seal}</li>')
 
     def action_chips(self, names, where: str) -> str:
-        """[ícone][botão] nome, com o botão tirado do layout do job."""
+        """[ícone][botão] nome, com o botão tirado do layout, nos dois modos."""
         entries = []
         for name in strings(names):
-            found = self.lookup.find(name)
-            if not found:
+            button_html, action, anchor = self.buttons(name)
+            if action is None:
                 warn(f"{self.job_id}: {where}: ação fora do layout: {name!r}")
-            button, action = found[0] if found else ("", None)
-            entries.append(((name, button, action), action))
+            entries.append(((name, (button_html, anchor), action), action))
         if not entries:
             return ""
         main, rest, learned_at = self.leveled(entries, self.action_chip, hide=True)
@@ -872,13 +936,9 @@ class Guide:
         """'Temperance → Divine Caress' vira uma sequência com ícones."""
         parts = []
         for name in (p for p in re.split(r"\s*(?:→|->)\s*", value) if p):
-            found = self.lookup.find(name)
-            icon = ""
-            if found:
-                button, action = found[0]
-                icon = (f'<span class="list-icon" tabindex="0" role="img" aria-label="{esc(name)}" '
-                        f'data-tip="{self.page.tip_key(action, button)}">{self.page.art(action)}</span>')
-            lang = ' lang="en"' if found else ""
+            button_html, action, anchor = self.buttons(name)
+            icon = self.icon(name, action, "", button_html, anchor)
+            lang = ' lang="en"' if action else ""
             parts.append(f'<span class="link">{icon}<span{lang}>{esc(name)}</span></span>')
         return '<span class="then" aria-label="depois">→</span>'.join(parts)
 
@@ -886,10 +946,15 @@ class Guide:
         rows = []
         for item in dicts(items):
             name, button, action = self.resolve(item)
-            icon = self.icon(name, action, button)
+            # a tabela aparece nos dois modos: o botão acompanha o toggle
+            if action:
+                button_html, _, anchor = self.buttons(name, text(item.get("btn")))
+            else:
+                button_html, anchor = chip(item.get("btn")), ""
+            icon = self.icon(name, action, button, button_html, anchor)
             becomes = self.chain(text(item.get("vira")))
             rows.append(
-                f'<tr><td data-label="Botão">{chip(item.get("btn"))}</td>'
+                f'<tr><td data-label="Botão">{button_html}</td>'
                 f'<td data-label="Ação"><span class="cell-action">{icon}<span lang="en">{esc(name)}</span></span></td>'
                 f'<td data-label="Vira"><span class="cell-action">{becomes}</span></td>'
                 f'<td data-label="Quando">{esc(item.get("quando"))}</td></tr>')
@@ -901,10 +966,10 @@ class Guide:
                 f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
-def new_in_band(page: Page, job: dict, previous: int, level: int) -> str:
-    """Botões aprendidos ou melhorados em previous < Lv <= level."""
+def new_in_band(page: Page, job: dict, previous: int, level: int, mode: str) -> str:
+    """Botões das barras do modo aprendidos ou melhorados em previous < Lv <= level."""
     fresh = []
-    for button, action in job_slots(job):
+    for button, action in job_slots(job, mode):
         learned = level_of(action.get("lvl"))
         upgrades = [v for v in versions_of(action)
                     if previous < level_of(v.get("lvl")) <= level]
@@ -952,7 +1017,6 @@ def levels_section(page: Page, render: "Guide", job: dict,
     if not entries:
         return ""
     job_id = esc(job.get("id"))
-    slots = job_slots(job)
     panels = []
     previous = None
     for index, (level, entry) in enumerate(entries):
@@ -961,11 +1025,16 @@ def levels_section(page: Page, render: "Guide", job: dict,
             (b for b in brackets if b < level), default=None)
         previous = level
         if before is None:
-            count = sum(level_of(a.get("lvl")) <= level for _, a in slots)
-            changes = (f'<p class="available">Botões disponíveis: <b>{count}</b> de {len(slots)}</p>')
+            def available(mode):
+                slots = job_slots(job, mode)
+                count = sum(level_of(a.get("lvl")) <= level for _, a in slots)
+                return f'<p class="available">Botões disponíveis: <b>{count}</b> de {len(slots)}</p>'
+
+            changes = by_mode(available("on"), available("off"), "div")
         else:
             changes = (f'<h4>Novo nesta faixa <small>depois do {before}</small></h4>'
-                       f"{new_in_band(page, job, before, level)}")
+                       + by_mode(new_in_band(page, job, before, level, "on"),
+                                 new_in_band(page, job, before, level, "off"), "div"))
         summary = text(entry.get("resumo"))
         rotation = render.band_priority(entry.get("rotacao"), level)
         tips = "".join(f"<li>{esc(t)}</li>" for t in strings(entry.get("dicas")))
@@ -1014,11 +1083,11 @@ def macro_slots(slots: dict) -> list[tuple[str, str, dict]]:
 
 def job_macro(job: dict, level: int) -> tuple[list[str], int, int]:
     """(linhas, botões que entram, botões ainda não aprendidos) no nível."""
-    lines = ["/chotbar share 1 off", "/chotbar share 2 off",
-             "/chotbar remove 1 all", "/chotbar remove 2 all"]
+    lines = ([f"/chotbar share {n} off" for n in SET_NUMBERS.values()]
+             + [f"/chotbar remove {n} all" for n in SET_NUMBERS.values()])
     placed = missing = 0
     sets = obj(job.get("sets"))
-    for number, set_name in enumerate(SETS, 1):  # principal = Set 1, duplo = Set 2
+    for set_name, number in SET_NUMBERS.items():
         for _, slot, action in macro_slots(obj(sets.get(set_name))):
             shown = at_level(action, level)
             if shown["locked"]:
@@ -1044,20 +1113,67 @@ def shared_macro(shared: dict) -> tuple[list[str], list[tuple[str, str]]]:
     return lines, by_hand
 
 
-def macro_blocks(lines: list[str]) -> str:
-    chunks = [lines[i:i + MACRO_LINES] for i in range(0, len(lines), MACRO_LINES)]
-    out = []
-    for number, chunk in enumerate(chunks, 1):
-        # o destaque dos nomes é só visual: o texto copiado é exatamente o das linhas
-        code = re.sub(r'"([^"\n]*)"', r'"<b>\1</b>"',
-                      html.escape("\n".join(chunk), quote=False))
-        title = f"Macro {number}/{len(chunks)}"
-        out.append(
-            f'<li class="macro"><header><h3>{title}</h3>'
+def macro_card(title: str, lines: list[str], note: str = "", heading: str = "h3") -> str:
+    # o destaque dos nomes é só visual: o texto copiado é exatamente o das linhas
+    code = re.sub(r'"([^"\n]*)"', r'"<b>\1</b>"',
+                  html.escape("\n".join(lines), quote=False))
+    footer = f'<p class="macro-note">{esc(note)}</p>' if note else ""
+    return (f'<li class="macro"><header><{heading} class="macro-title">{title}</{heading}>'
             f'<button type="button" class="copy"><span class="copy-label">Copiar</span>'
             f'<span class="sr"> {title}</span></button></header>'
-            f'<pre tabindex="0"><code translate="no">{code}</code></pre></li>')
-    return f'<ol class="macros">{"".join(out)}</ol>'
+            f'<pre tabindex="0"><code translate="no">{code}</code></pre>{footer}</li>')
+
+
+def macro_blocks(lines: list[str]) -> str:
+    chunks = [lines[i:i + MACRO_LINES] for i in range(0, len(lines), MACRO_LINES)]
+    cards = "".join(macro_card(f"Macro {number}/{len(chunks)}", chunk)
+                    for number, chunk in enumerate(chunks, 1))
+    return f'<ol class="macros">{cards}</ol>'
+
+
+def menu_section(menu: dict) -> tuple[str, list[tuple[str, str]]]:
+    """Seção "Menu de barras normais" e as entradas (âncora, título) das barras."""
+    bars = dicts(menu.get("barras"))
+    macros = dicts(menu.get("macros"))
+    if not (bars or macros or strings(menu.get("passos"))):
+        return "", []
+    title = esc(menu.get("titulo")) or "Menu de barras normais"
+    out = [f'<div class="section-head"><h2 id="h-menu-barras">{title}</h2></div>']
+    intro = paragraphs(menu.get("intro"))
+    if intro:
+        out.append(f'<div class="prose">{intro}</div>')
+    steps = strings(menu.get("passos"))
+    if steps:
+        out.append(steps_list([esc(step) for step in steps], "stack"))
+    if bars:
+        rows = "".join(
+            f'<tr><td>{esc(b.get("numero"))}</td><td>{esc(b.get("nome"))}</td>'
+            f'<td>{esc(b.get("conteudo"))}</td></tr>' for b in bars)
+        out.append('<div class="table-wrap menu-table"><table><thead><tr><th scope="col">Barra</th>'
+                   '<th scope="col">Nome</th><th scope="col">Conteúdo</th></tr></thead>'
+                   f"<tbody>{rows}</tbody></table></div>")
+    # grupos na ordem da tabela; barras que só aparecem nos macros vêm depois
+    order = [text(b.get("numero")) for b in bars]
+    order += [n for n in dict.fromkeys(text(m.get("barra")) for m in macros) if n not in order]
+    names = {text(b.get("numero")): text(b.get("nome")) for b in bars}
+    entries = []
+    for number in order:
+        cards = "".join(
+            macro_card(f'Barra {esc(number)} · {esc(m.get("nome"))}', strings(m.get("linhas")),
+                       text(m.get("nota")), "h4")
+            for m in macros if text(m.get("barra")) == number and strings(m.get("linhas")))
+        if not cards:
+            continue
+        ident = f"menu-barra-{re.sub(r'[^0-9A-Za-z-]', '', number)}"
+        label = f"Barra {esc(number)}" + (f": {esc(names[number])}" if names.get(number) else "")
+        entries.append((ident, label))
+        out.append(f'<div class="menu-group" id="{ident}"><h3>{label}</h3>'
+                   f'<ol class="macros">{cards}</ol></div>')
+    notes = "".join(f"<li>{esc(n)}</li>" for n in strings(menu.get("notas")))
+    if notes:
+        out.append(f'<ul class="notes menu-notes">{notes}</ul>')
+    return (f'<section class="section" id="menu-barras" aria-labelledby="h-menu-barras">'
+            f'{"".join(out)}</section>'), entries
 
 
 def job_macros(job: dict, levels: list[int] | None) -> str:
@@ -1075,8 +1191,8 @@ def job_macros(job: dict, levels: list[int] | None) -> str:
     return by_level(levels, draw) if levels else draw(MAX_LEVEL, "")
 
 
-def steps_list(items: list[str]) -> str:
-    return f'<ol class="how-to">{"".join(f"<li>{item}</li>" for item in items)}</ol>'
+def steps_list(items: list[str], extra: str = "") -> str:
+    return f'<ol class="how-to {extra}">{"".join(f"<li>{item}</li>" for item in items)}</ol>'
 
 
 def job_macro_section(job: dict, levels: list[int] | None) -> str:
@@ -1085,7 +1201,8 @@ def job_macro_section(job: dict, levels: list[int] | None) -> str:
         'O cliente do jogo precisa estar <b>em inglês</b>.',
         "Saia de combate e fique em uma área PvE.",
         "Abra <b>User Macros</b>, cole cada bloco em uma macro e execute em ordem.",
-        f"O primeiro bloco <b>apaga os Sets 1 e 2 atuais</b> do {job_id}.",
+        f"O primeiro bloco <b>apaga os Sets 1, 2 e 5 atuais</b> do {job_id} "
+        "(barra principal, toque duplo e barra do plugin).",
         "Rode de novo quando subir de nível. Abaixo de 100, ações ainda não aprendidas ficam de "
         "fora, e versões antigas sobem sozinhas no jogo quando você aprende a melhoria.",
     ])
@@ -1125,9 +1242,13 @@ def toc(entries: list[tuple], label: str) -> str:
     def link(anchor, title):
         return f'<a href="#{anchor}">{title}</a>'
 
+    def child(anchor, title, cls=""):
+        attr = f' class="{cls}"' if cls else ""
+        return f"<li{attr}>{link(anchor, title)}</li>"
+
     items = []
     for anchor, title, children, cls in entries:
-        sub = "".join(f"<li>{link(*child)}</li>" for child in children)
+        sub = "".join(child(*entry) for entry in children)
         attr = f' class="{cls}"' if cls else ""
         items.append(f"<li{attr}>{link(anchor, title)}" + (f"<ol>{sub}</ol>" if sub else "") + "</li>")
     return (f'<nav class="toc" aria-label="{label}"><p class="toc-title">Nesta página</p>'
@@ -1167,24 +1288,31 @@ def job_panel(page: Page, job: dict, shared: dict, guide: dict, is_mock: bool) -
     job_id = text(job.get("id"))
     safe_id = esc(job_id)
     role = text(job.get("role"))
-    lookup = Lookup(job, shared)
+    lookups = {mode: Lookup(job, shared, mode) for mode in MODE_SETS}
     brackets = job_brackets(job)
-    levels = brackets if any("lvl" in a for _, a in job_slots(job)) else None
+    levels = brackets if any("lvl" in a for mode in MODE_SETS
+                             for _, a in job_slots(job, mode)) else None
     entries = level_entries(job_id, guide, brackets)
-    render = Guide(page, lookup, job_id, levels, bool(entries))
+    render = Guide(page, lookups, job_id, levels, bool(entries))
 
     manual: set[str] = set()
     for item in dicts(obj(guide.get("plugin_on")).get("manuais")):
         name = text(item.get("acao"))
         if name:
-            found = lookup.find(name)
+            found = lookups["on"].find(name)
             manual.update(norm(text(action.get("name"))) for _, action in found)
 
     sets = obj(job.get("sets"))
-    bars = "".join(
-        bar_card(page, title, hint, obj(sets.get(set_name)), triggers, manual, levels,
-                 ident=f"{safe_id}-barra-{set_name}")
-        for set_name, (title, hint, triggers) in SETS.items())
+    bars = ""
+    # Set 5 e Set 1 ocupam o mesmo lugar: um para cada modo do plugin
+    for set_name, mode, twin in (("plugin", "on", "principal"),
+                                 ("principal", "off", "plugin"), ("duplo", "", "")):
+        title, hint, triggers = SETS[set_name]
+        # as marcas "M" só fazem sentido nas barras usadas com o plugin
+        marks = manual if set_name in MODE_SETS["on"] else set()
+        bars += bar_card(page, title, hint, obj(sets.get(set_name)), triggers, marks, levels,
+                         ident=f"{safe_id}-barra-{set_name}", mode=mode,
+                         twin=f"{safe_id}-barra-{twin}" if twin else "")
     legend = LEGEND.format(manual=LEGEND_MANUAL if manual else "",
                            levels=LEGEND_LEVELS if levels else "")
     cut = strings(job.get("cut"))
@@ -1214,7 +1342,8 @@ def job_panel(page: Page, job: dict, shared: dict, guide: dict, is_mock: bool) -
         body.append(folding_section("iniciante", "Guia para iniciantes",
                                     f'<div class="beginner">{beginner}</div>'))
     index.append((f"{safe_id}-barras", "Barras",
-                  [(f"{safe_id}-barra-{name}", title) for name, (title, _, _) in SETS.items()]
+                  [(f"{safe_id}-barra-{name}", SETS[name][0], cls) for name, cls in
+                   (("plugin", "only-on"), ("principal", "only-off"), ("duplo", ""))]
                   + [(f"{safe_id}-hold", "Hold")], ""))
     body.append(
         f'<section class="section" id="{safe_id}-barras" aria-labelledby="{safe_id}-h-barras">'
@@ -1305,13 +1434,25 @@ def setup_panel(page: Page, setup: dict, shared: dict) -> str:
               f"{shared_macro_section(shared)}</section>")
     title = esc(setup.get("titulo")) or "Configuração"
     intro = text(setup.get("intro"))
+    mode = obj(setup.get("modo_plugin"))
+    mode_text = "".join(f"<p>{esc(t)}</p>" for t in strings(mode.get("texto")))
+    mode_card = ""
+    if mode_text:
+        mode_title = esc(mode.get("titulo")) or "Barra do plugin"
+        mode_card = (f'<article class="block mode-card" id="modo-plugin"><h2>{mode_title}</h2>'
+                     f'<div class="prose">{mode_text}</div></article>')
+    menu, menu_entries = menu_section(obj(setup.get("menu")))
     index = []
+    if mode_card:
+        index.append(("modo-plugin", "Barra do plugin", [], ""))
     if cards:
         index.append(("ajustes", "Ajustes", cards, ""))
     if table:
         index.append(("padrao", "Padrão comum", [], ""))
     index += [("hold", "Hold compartilhado", [], ""),
               ("macros-compartilhado", "Macro do Set 3", [], "")]
+    if menu:
+        index.append(("menu-barras", "Menu de barras", menu_entries, ""))
     if notes_html:
         index.append(("notas", "Notas", [], ""))
     return (f'<section class="panel setup" id="p-config" data-panel="config" aria-labelledby="h-config">'
@@ -1319,8 +1460,8 @@ def setup_panel(page: Page, setup: dict, shared: dict) -> str:
             f'<header class="hero"><p class="role-tag">Antes de começar</p><h1 id="h-config">{title}</h1>'
             + (f'<p class="summary">{esc(intro)}</p>' if intro else "")
             + "</header>"
-            f'<div class="setup-grid" id="ajustes">{"".join(sections)}</div>'
-            f"{table}{hold}{macros}{notes_html}</div></section>")
+            f'{mode_card}<div class="setup-grid" id="ajustes">{"".join(sections)}</div>'
+            f"{table}{hold}{macros}{menu}{notes_html}</div></section>")
 
 
 def tabs(jobs: list[dict]) -> str:

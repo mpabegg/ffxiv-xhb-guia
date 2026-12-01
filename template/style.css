@@ -226,7 +226,7 @@ html[data-plugin="off"] .beginner-extras { grid-template-columns: minmax(0, 1fr)
 .segmented input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
 .panel.job { overflow-anchor: none; } /* o app.js mantém a posição ao trocar de nível */
 .panel.setup { --picker: 0px; }
-.panel :is(.section, .block, .bar-card, .mini-hold, .sources, .setup-grid) { scroll-margin-top: calc(var(--top) + var(--picker) + 14px); }
+.panel :is(.section, .block, .bar-card, .mini-hold, .sources, .setup-grid, .menu-group) { scroll-margin-top: calc(var(--top) + var(--picker) + 14px); }
 .plugin-options legend { margin-right: 10px; }
 .plugin-options label span { padding: 0 14px; }
 .picker-status { margin-left: auto; }
@@ -357,9 +357,10 @@ html:not(.js) .level-picker, html:not(.js) .faixa-options, html:not(.js) .to-bar
 .macros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; align-items: start; }
 .macro { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #070a11; transition: border-color .2s; }
 .macro > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line-soft); background: var(--ink-3); }
-.macro h3 { font-size: 17px; }
+.macro-title { font-size: 17px; }
 .macro.was-copied { border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
-.macro.was-copied h3::after { content: " ✓"; color: var(--accent); }
+.macro.was-copied .macro-title::after { content: " ✓"; color: var(--accent); }
+.macro-note { padding: 10px 16px 12px; border-top: 1px solid var(--line-soft); color: var(--text-2); font-size: 13px; line-height: 1.5; }
 .macro pre { margin: 0; padding: 12px 16px 14px; overflow-x: auto; font: 12.5px/1.7 ui-monospace, "Cascadia Mono", "JetBrains Mono", "Source Code Pro", Consolas, "DejaVu Sans Mono", monospace; color: var(--text-2); tab-size: 2; }
 .macro code { font: inherit; }
 .macro code b { color: var(--text); font-weight: 600; }
@@ -373,6 +374,26 @@ html:not(.js) .copy { display: none; }
 .macro-warning b { color: var(--y); }
 .by-hand { white-space: nowrap; }
 .setup .macros { grid-template-columns: minmax(0, 520px); }
+
+/* ---------- configuração: modo plugin e menu de barras ---------- */
+.mode-card { margin-top: 32px; border-color: color-mix(in srgb, var(--accent) 45%, var(--line-soft)); background: linear-gradient(105deg, color-mix(in srgb, var(--accent) 11%, var(--ink-2)), var(--ink-2) 65%); }
+.mode-card h2 { font-size: 22px; margin-bottom: 10px; }
+.mode-card .prose { max-width: 80ch; font-size: 15px; line-height: 1.65; }
+.mode-card + .setup-grid { margin-top: 18px; }
+#menu-barras > .prose { max-width: 75ch; font-size: 15.5px; }
+.how-to.stack { grid-template-columns: minmax(0, 1fr); max-width: 88ch; margin-top: 18px; }
+.menu-table { margin-top: 22px; max-width: 720px; }
+.menu-table td:first-child { width: 90px; font: 600 18px var(--display); color: var(--accent); }
+.menu-group { margin-top: 28px; }
+.menu-group > h3 { font-size: 20px; margin-bottom: 12px; }
+.setup .menu-group .macros { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+.menu-notes { margin-top: 28px; }
+
+/* ---------- botões que mudam com o toggle Plugin ---------- */
+.nojs { display: none; }
+html:not(.js) .nojs { display: inline; margin-right: 4px; color: var(--text-3); font-size: 11px; }
+.off-bar { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px dashed var(--line); border-radius: 99px; color: var(--text-3); font-size: 11px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+html[data-plugin="off"] .bar-card.only-on + .bar-card { margin-top: 0; }
 
 /* ---------- blocos de texto ---------- */
 .blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
@@ -696,6 +717,9 @@ html.menu-open { overflow: hidden; }
   .glyph.dpad { background: #10131a; color: #fff; }
   .blocks { display: block; }
   .macro { background: #fff; break-inside: avoid; }
+  .mode-card { background: #fff; }
+  .macro-warning b { color: #7a5200; }
+  .menu-group > h3 { break-after: avoid; }
   .macro > header { background: #fff; }
   .macro pre { white-space: pre-wrap; font-size: 9pt; }
   .copy { display: none; }

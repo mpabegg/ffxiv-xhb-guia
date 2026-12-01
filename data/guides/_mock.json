@@ -32,17 +32,17 @@
    },
    {
     "acao": "Temperance",
-    "btn": "RT+←",
+    "btn": "RT+Y",
     "texto": "Antes de dano pesado no grupo."
    },
    {
     "acao": "Raise",
-    "btn": "LT×2+Y",
+    "btn": "LT+Y",
     "texto": "Com a feature, vira Swiftcast → Raise."
    },
    {
     "acao": "Aetherial Shift",
-    "btn": "RT×2+A",
+    "btn": "RT+←",
     "texto": "Para reposicionar."
    },
    {
@@ -96,7 +96,7 @@
     },
     {
      "acao": "Assize",
-     "btn": "RT×2+X",
+     "btn": "RT+←",
      "nota": "Weave"
     },
     {
@@ -129,7 +129,7 @@
    },
    {
     "acao": "Assize",
-    "btn": "RT×2+X",
+    "btn": "RT+←",
     "regra": "Sempre que estiver disponível."
    },
    {
@@ -148,7 +148,7 @@
    "prioridade": [
     {
      "acao": "Assize",
-     "btn": "RT×2+X",
+     "btn": "RT+←",
      "regra": "No cooldown."
     },
     {
@@ -259,7 +259,7 @@
      },
      {
       "acao": "Cure II",
-      "btn": "LT+↓",
+      "btn": "LT+A",
       "regra": "Último recurso em GCD."
      }
     ]
@@ -269,7 +269,7 @@
     "prioridade": [
      {
       "acao": "Assize",
-      "btn": "RT×2+X",
+      "btn": "RT+←",
       "regra": "Cura junto com o dano."
      },
      {
@@ -284,7 +284,7 @@
      },
      {
       "acao": "Medica III",
-      "btn": "RT+↓",
+      "btn": "RT+A",
       "regra": "Se o efeito ainda não estiver ativo."
      },
      {
@@ -299,13 +299,13 @@
  "transformacoes": [
   {
    "acao": "Medica III",
-   "btn": "RT+↓",
+   "btn": "RT+A",
    "vira": "Medica III",
    "quando": "Após o nível 96."
   },
   {
    "acao": "Temperance",
-   "btn": "RT+←",
+   "btn": "RT×2+X",
    "vira": "Divine Caress",
    "quando": "Durante o buff Divine Grace."
   },
@@ -366,7 +366,7 @@
     },
     {
      "acao": "Assize",
-     "btn": "RT×2+X",
+     "btn": "RT+←",
      "regra": "No cooldown."
     },
     {

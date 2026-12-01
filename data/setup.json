@@ -1,6 +1,6 @@
 {
  "titulo": "Configuração",
- "intro": "Faça isso uma vez. Depois cada job usa a mesma estrutura: barra principal (jogável sem plugin), toque duplo (resto do kit do job) e Hold compartilhado (ações globais).",
+ "intro": "Faça isso uma vez. Depois cada job usa a mesma estrutura: barra principal (jogável sem plugin), barra do plugin (Set 5, com o WrathCombo ligado), toque duplo (resto do kit do job) e Hold compartilhado (ações globais).",
  "secoes": [
   {
    "titulo": "No jogo",
