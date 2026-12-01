@@ -19,6 +19,18 @@
     return panel ? { panel, target } : null;
   }
 
+  // posição de leitura de cada aba, para voltar ao mesmo lugar
+  const positions = new Map();
+
+  // abre o que estiver recolhido em volta (ou dentro) do destino
+  function reveal(target) {
+    for (let node = target; node && !node.classList.contains('panel'); node = node.parentElement) {
+      if (node.tagName === 'DETAILS') node.open = true;
+    }
+    const inner = target.querySelector(':scope > details.fold');
+    if (inner) inner.open = true;
+  }
+
   function route(initial) {
     let found = resolve(location.hash);
     if (!found) {
@@ -31,6 +43,7 @@
     hideTip();
     setTop();
     if (changed) {
+      if (current) positions.set(current, window.scrollY);
       current = panel;
       panels.forEach(p => p.classList.toggle('active', p === panel));
       tabs.forEach(t => {
@@ -52,10 +65,15 @@
     if (need && need !== root.dataset.plugin) applyMode(need);
     measurePicker(panel);
     if (target) {
-      requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+      reveal(target);
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ block: 'start' });
+        spy();
+      });
     } else if (changed && !initial) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: positions.get(panel) || 0, behavior: 'instant' });
     }
+    requestAnimationFrame(spy);
   }
 
   /* ---------- nível sincronizado (barras) e faixas do guia ---------- */
@@ -108,6 +126,7 @@
       const delta = anchor.getBoundingClientRect().top - before;
       if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: 'instant' });
     }
+    requestAnimationFrame(spy);
   }
 
   /* ---------- plugin ligado / desligado (vale para todos os jobs) ---------- */
@@ -115,6 +134,7 @@
 
   function applyMode(mode) {
     root.dataset.plugin = mode;
+    requestAnimationFrame(() => spy());
     document.querySelectorAll(`.plugin-options input[value="${mode}"]`)
       .forEach(input => { input.checked = true; });
     document.querySelectorAll('[data-label-off]').forEach(node => {
@@ -199,6 +219,198 @@
     if (current) measurePicker(current);
   });
   document.querySelectorAll('.topbar, .level-picker').forEach(node => sizes.observe(node));
+
+  /* ---------- trechos recolhíveis (estado lembrado) ---------- */
+  function readStore(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+  function writeStore(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* sem armazenamento */ }
+  }
+
+  const FOLDS = 'xhb-folds';
+  const folds = readStore(FOLDS, {});
+  document.querySelectorAll('details.fold').forEach(node => {
+    const saved = folds[node.dataset.fold];
+    node.open = typeof saved === 'boolean' ? saved : node.dataset.default !== 'closed';
+  });
+  // só o clique (ou Enter/Espaço) do usuário é lembrado; saltos e impressão não
+  document.addEventListener('click', e => {
+    const summary = e.target.closest('details.fold > summary');
+    if (!summary) return;
+    const node = summary.parentElement;
+    setTimeout(() => {
+      const key = node.dataset.fold;
+      folds[key] = node.open;
+      writeStore(FOLDS, folds);
+      document.querySelectorAll(`details.fold[data-fold="${key}"]`)
+        .forEach(other => { other.open = node.open; });
+      spy();
+    });
+  });
+
+  /* ---------- índice lateral: destaca onde você está ---------- */
+  let pinned = null; // destino do último salto, para blocos lado a lado
+  let spied = '';
+
+  function tocTargets(panel) {
+    return [...panel.querySelectorAll('.toc a')]
+      .map(link => document.getElementById(link.getAttribute('href').slice(1)))
+      .filter(node => node && node.getClientRects().length);
+  }
+
+  function readingTarget(panel) {
+    const picker = panel.querySelector('.level-picker');
+    const fixed = picker ? picker.getBoundingClientRect().bottom
+      : document.querySelector('.topbar').offsetHeight;
+    const line = fixed + 48;
+    const targets = tocTargets(panel);
+    let best = null;
+    let bestTop = -Infinity;
+    targets.forEach(node => {
+      const top = node.getBoundingClientRect().top;
+      // entre blocos na mesma altura vale o primeiro
+      if (top <= line && top > bestTop + 4) { best = node; bestTop = top; }
+    });
+    const pin = targets.includes(pinned) ? pinned.getBoundingClientRect().top : null;
+    if (window.innerHeight + window.scrollY >= root.scrollHeight - 4) {
+      // fim da página: os últimos trechos não chegam ao topo
+      if (pin !== null && pin < window.innerHeight) return pinned;
+      return targets.at(-1) || best;
+    }
+    if (pin !== null && best && Math.abs(pin - bestTop) < 8) return pinned;
+    return best;
+  }
+
+  function markCurrent(container, id) {
+    container.querySelectorAll('a').forEach(link => {
+      if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function spy() {
+    if (!current) return;
+    const nav = current.querySelector('.toc');
+    if (!nav) return;
+    const target = readingTarget(current);
+    spied = target ? target.id : '';
+    markCurrent(nav, spied);
+    // mantém o item atual visível dentro do índice, sem rolar a página
+    const link = nav.querySelector('[aria-current]');
+    if (link && nav.clientHeight) {
+      const box = link.getBoundingClientRect();
+      const frame = nav.getBoundingClientRect();
+      if (box.top < frame.top + 8) nav.scrollTop -= frame.top + 8 - box.top;
+      else if (box.bottom > frame.bottom - 8) nav.scrollTop += box.bottom - frame.bottom + 8;
+    }
+    toTop.hidden = window.scrollY < 700;
+  }
+
+  let queued = false;
+  window.addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; spy(); });
+  }, { passive: true });
+  window.addEventListener('resize', () => spy());
+
+  /* ---------- menu "Seções" (telas estreitas) ---------- */
+  const menu = document.getElementById('menu');
+  const menuButton = document.querySelector('.menu-button');
+  const toTop = document.querySelector('.to-top');
+
+  menuButton.addEventListener('click', () => {
+    const nav = current.querySelector('.toc');
+    if (!nav) return;
+    hideTip();
+    spy();
+    const list = nav.querySelector('.toc-list').cloneNode(true);
+    menu.querySelector('.sheet-list').replaceChildren(list);
+    const name = current.dataset.panel === 'config' ? 'Configuração' : current.dataset.panel;
+    menu.querySelector('h2').textContent = `Seções · ${name}`;
+    root.classList.add('menu-open');
+    menuButton.setAttribute('aria-expanded', 'true');
+    menu.showModal();
+    const active = list.querySelector('[aria-current]') || list.querySelector('a');
+    active.focus({ preventScroll: true });
+    active.scrollIntoView({ block: 'nearest' });
+  });
+
+  function closeMenu() {
+    if (menu.open) menu.close();
+  }
+  menu.addEventListener('close', () => {
+    root.classList.remove('menu-open');
+    menuButton.setAttribute('aria-expanded', 'false');
+  });
+  menu.addEventListener('click', e => {
+    // o próprio <dialog> só recebe cliques fora do conteúdo
+    if (e.target === menu || e.target.closest('.sheet-close')) closeMenu();
+  });
+  window.matchMedia('(min-width: 1280px)').addEventListener('change', closeMenu);
+
+  // salto pelo índice ou pelo menu: leva o foco junto e marca o destino
+  document.addEventListener('click', e => {
+    const link = e.target.closest('.toc a, .sheet-list a');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const target = document.getElementById(link.getAttribute('href').slice(1));
+    if (!target) return;
+    pinned = target;
+    root.classList.remove('menu-open');
+    closeMenu();
+    const same = link.getAttribute('href') === location.hash;
+    setTimeout(() => {
+      if (same) route(false);
+      requestAnimationFrame(() => {
+        target.setAttribute('tabindex', '-1');
+        target.classList.add('landed');
+        target.focus({ preventScroll: true });
+        spy();
+        setTimeout(() => target.classList.remove('landed'), 1400);
+      });
+    });
+  });
+
+  toTop.addEventListener('click', () => {
+    pinned = null;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.getElementById('conteudo').focus({ preventScroll: true });
+  });
+
+  // tocar na aba em que você já está volta ao topo dela
+  document.addEventListener('click', e => {
+    const tab = e.target.closest('.tab, .brand');
+    if (!tab || !current) return;
+    const name = tab.dataset.tab || 'config';
+    if (name === current.dataset.panel) {
+      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    }
+  });
+
+  /* ---------- atalhos: 0 = Configuração, 1–5 = jobs ---------- */
+  const SHORTCUTS = 'xhb-shortcuts';
+  let shortcuts = readStore(SHORTCUTS, true) !== false;
+  const boxes = document.querySelectorAll('.shortcuts-toggle');
+  boxes.forEach(box => {
+    box.checked = shortcuts;
+    box.addEventListener('change', () => {
+      shortcuts = box.checked;
+      writeStore(SHORTCUTS, shortcuts);
+      boxes.forEach(other => { other.checked = shortcuts; });
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (!shortcuts || e.ctrlKey || e.metaKey || e.altKey || e.repeat || menu.open) return;
+    if (e.target.closest('input:not([type="radio"]):not([type="checkbox"]), textarea, select, [contenteditable]')) return;
+    if (!/^[0-9]$/.test(e.key) || !tabs[Number(e.key)]) return;
+    e.preventDefault();
+    location.hash = tabs[Number(e.key)].getAttribute('href');
+  });
 
   window.addEventListener('hashchange', () => route(false));
   applyMode(savedMode());
@@ -340,12 +552,15 @@
     }, done ? 2000 : 6000));
   });
 
-  /* ---------- impressão: abre as fontes ---------- */
-  let closed = [];
+  /* ---------- impressão: abre o que estiver recolhido ---------- */
+  const closed = new Set(); // acumula: o navegador pode avisar mais de uma vez
   window.addEventListener('beforeprint', () => {
-    closed = [...document.querySelectorAll('details:not([open])')];
-    closed.forEach(d => { d.open = true; });
+    document.querySelectorAll('details:not([open])').forEach(d => { closed.add(d); d.open = true; });
+    closeMenu();
     hideTip();
   });
-  window.addEventListener('afterprint', () => closed.forEach(d => { d.open = false; }));
+  window.addEventListener('afterprint', () => {
+    closed.forEach(d => { d.open = false; });
+    closed.clear();
+  });
 })();

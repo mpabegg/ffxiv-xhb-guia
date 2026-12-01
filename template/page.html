@@ -22,12 +22,22 @@
       <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span><b>Barras de controle</b><small>FFXIV · cross hotbar</small></span>
     </a>
+    <button type="button" class="menu-button" aria-haspopup="dialog" aria-controls="menu">
+      <span class="menu-icon" aria-hidden="true"></span>Seções
+    </button>
     <nav class="tabs" aria-label="Páginas do guia">{{TABS}}</nav>
   </div>
 </header>
 <main id="conteudo" tabindex="-1">
 {{PANELS}}
 </main>
+<button type="button" class="to-top" aria-label="Voltar ao topo" hidden><span aria-hidden="true">↑</span></button>
+<dialog id="menu" class="sheet" aria-labelledby="menu-title">
+  <div class="sheet-body">
+    <header><h2 id="menu-title">Seções</h2><button type="button" class="sheet-close">Fechar</button></header>
+    <nav class="sheet-list" aria-labelledby="menu-title"></nav>
+  </div>
+</dialog>
 <div id="tooltip" role="tooltip" hidden></div>
 <script type="application/json" id="tips">{{TIPS}}</script>
 <script>

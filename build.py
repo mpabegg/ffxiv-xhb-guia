@@ -422,11 +422,12 @@ def bar(page: Page, slots: dict, triggers: tuple[str, str], manual: set[str],
 
 def bar_card(page: Page, title: str, hint: str, slots: dict,
              triggers: tuple[str, str], manual: set[str],
-             levels: list[int] | None = None) -> str:
+             levels: list[int] | None = None, ident: str = "") -> str:
     badge = by_level(levels, lambda level, attrs: (
         f'<span class="synced" {attrs}>Sincronizado no {level}</span>' if level < MAX_LEVEL
         else f'<span class="synced off" {attrs}></span>')) if levels else ""
-    return (f'<article class="bar-card"><header><h3>{title}</h3><p>{hint}</p>{badge}</header>'
+    attr = f' id="{ident}"' if ident else ""
+    return (f'<article class="bar-card"{attr}><header><h3>{title}</h3><p>{hint}</p>{badge}</header>'
             f"{bar(page, slots, triggers, manual, levels)}</article>")
 
 
@@ -463,7 +464,7 @@ def control_bar(job: dict, levels: list[int] | None) -> str:
     return f'<div class="level-picker">{level_part}{plugin}{status_part}</div>'
 
 
-def mini_hold(page: Page, shared: dict) -> str:
+def mini_hold(page: Page, shared: dict, ident: str = "") -> str:
     halves = []
     for side, trigger in zip(("LT", "RT"), SHARED_TRIGGERS):
         diamonds = []
@@ -484,7 +485,8 @@ def mini_hold(page: Page, shared: dict) -> str:
             diamonds.append(f'<span class="mini-diamond">{"".join(cells)}</span>')
         halves.append(f'<div class="mini-side">{chip_one(trigger, None)}'
                       f'<div class="mini-diamonds">{"".join(diamonds)}</div></div>')
-    return ('<aside class="mini-hold"><div class="mini-copy"><h3>Hold compartilhado</h3>'
+    attr = f' id="{ident}"' if ident else ""
+    return (f'<aside class="mini-hold"{attr}><div class="mini-copy"><h3>Hold compartilhado</h3>'
             "<p>Igual em todos os jobs.</p>"
             '<a class="more" href="#hold">Ver com os nomes <span aria-hidden="true">→</span></a></div>'
             f'{"".join(halves)}</aside>')
@@ -513,6 +515,18 @@ class Guide:
         self.job_id = job_id
         self.levels = levels  # níveis do seletor; None se o layout não tem "lvl"
         self.has_bands = has_bands
+        # índice: grupo ("ligado" ou "sem") -> [(âncora, título)]
+        self.toc: dict[str, list[tuple[str, str]]] = {"ligado": [], "sem": []}
+
+    def anchor(self, group: str, slug: str, title: str) -> str:
+        ident = f"{esc(self.job_id)}-{slug}"
+        self.toc[group].append((ident, title))
+        return ident
+
+    def block(self, group: str, slug: str, title: str, body: str, extra: str = "",
+              short: str = "", fold: bool = False, closed: bool = False) -> str:
+        return block(title, body, extra, ident=self.anchor(group, slug, short or title),
+                     fold=slug if fold else "", closed=closed)
 
     def resolve(self, item: dict, check: bool = True, level: int | None = None):
         """Acha item['acao'] no layout: (nome, botão, ação ou None)."""
@@ -686,7 +700,8 @@ class Guide:
                 + (f"<p>{esc(note)}</p>" if note else "")
                 + "</li>")
 
-    def sequence_block(self, data, title: str, hide: bool, notice: str = "") -> str:
+    def sequence_block(self, data, slug: str, title: str, hide: bool, notice: str = "",
+                       short: str = "", fold: bool = False) -> str:
         data = obj(data)
         note = text(data.get("nota"))
         entries = self.entries(data.get("passos"))
@@ -698,7 +713,7 @@ class Guide:
             out += (f'<ol class="timeline">{main}</ol>'
                     + self.none_yet(len(entries), learned_at)
                     + self.later(f'<ol class="timeline">{rest}</ol>' if rest else "", learned_at))
-        return block(title, notice + out, "wide")
+        return self.block("sem", slug, title, notice + out, "wide", short, fold)
 
     def opener_notice(self) -> str:
         if not self.levels:
@@ -725,13 +740,14 @@ class Guide:
         main = self.listing(data.get("principais"), "texto")
         manual = self.listing(data.get("manuais"), "texto")
         if main:
-            parts.append(block("Botões principais", main))
+            parts.append(self.block("ligado", "principais", "Botões principais", main))
         if manual:
-            parts.append(block("Aperte você mesmo", manual))
+            parts.append(self.block("ligado", "manuais", "Aperte você mesmo", manual))
         tips = strings(data.get("dicas"))
         if tips:
             items = "".join(f"<li>{esc(t)}</li>" for t in tips)
-            parts.append(block("Dicas", f'<ul class="tips">{items}</ul>', "wide"))
+            parts.append(self.block("ligado", "dicas", "Dicas", f'<ul class="tips">{items}</ul>',
+                                    "wide", fold=True))
         return "".join(parts)
 
     def action_chip(self, entry, level: int | None, attrs: str) -> str:
@@ -809,7 +825,8 @@ class Guide:
             return ""
         lead = f'<p class="lead">{esc(note)}</p>' if note else ""
         body = f'<div class="cure-columns">{"".join(columns)}</div>' if columns else ""
-        return (f'<article class="block wide cure" id="{esc(self.job_id)}-cura">'
+        ident = self.anchor("sem", "cura", "Cura")
+        return (f'<article class="block wide cure" id="{ident}">'
                 f"<h3>Prioridade de cura</h3>{lead}{body}</article>")
 
     def plugin_off(self, data) -> str:
@@ -817,32 +834,38 @@ class Guide:
         parts = []
         overview = paragraphs(data.get("visao_geral"))
         if overview:
-            parts.append(block("Como a rotação funciona",
-                               f'<div class="prose">{overview}</div>', "wide overview"))
-        parts.append(self.sequence_block(data.get("opener"), "Abertura (opener)",
-                                         hide=False, notice=self.opener_notice()))
+            parts.append(self.block("sem", "visao", "Como a rotação funciona",
+                                    f'<div class="prose">{overview}</div>', "wide overview",
+                                    short="Como funciona"))
+        parts.append(self.sequence_block(data.get("opener"), "abertura", "Abertura (opener)",
+                                         hide=False, notice=self.opener_notice(),
+                                         short="Abertura", fold=True))
         single = self.priority(data.get("st"))
         if single:
-            parts.append(block("Prioridade: alvo único", single))
+            parts.append(self.block("sem", "st", "Prioridade: alvo único", single,
+                                    short="Alvo único"))
         aoe = obj(data.get("aoe"))
         when = text(aoe.get("quando"))
         priority = self.priority(aoe.get("prioridade"))
         if when or priority:
             lead = f'<p class="lead">{esc(when)}</p>' if when else ""
-            parts.append(block("Prioridade: área (AoE)", lead + priority))
-        parts.append(self.sequence_block(data.get("burst"), "Burst", hide=True))
+            parts.append(self.block("sem", "aoe", "Prioridade: área (AoE)", lead + priority,
+                                    short="Área (AoE)"))
+        parts.append(self.sequence_block(data.get("burst"), "burst", "Burst", hide=True))
         parts.append(self.healing(data.get("cura")))
         defense = obj(data.get("defesa"))
         rows = self.listing(defense.get("itens"), "regra", "rows two-up")
         if rows:
             title = esc(defense.get("titulo")) or "Defesa"
-            parts.append(block(title, rows, "wide"))
+            parts.append(self.block("sem", "defesa", title, rows, "wide", fold=True))
         cards = "".join(
             f'<li><h4>{esc(r.get("nome"))}</h4><p>{esc(r.get("texto"))}</p></li>'
             for r in dicts(data.get("recursos"))
             if text(r.get("nome")) or text(r.get("texto")))
         if cards:
-            parts.append(block("Recursos", f'<ul class="resources">{cards}</ul>', "wide"))
+            parts.append(self.block("sem", "recursos", "Recursos",
+                                    f'<ul class="resources">{cards}</ul>', "wide",
+                                    fold=True, closed=True))
         return "".join(parts)
 
     def chain(self, value: str) -> str:
@@ -1088,11 +1111,40 @@ def shared_macro_section(shared: dict) -> str:
     return f'{how}{warning}<div class="macro-set">{macro_blocks(lines)}</div>'
 
 
-def block(title: str, body: str, extra: str = "") -> str:
-    return f'<article class="block {extra}"><h3>{title}</h3>{body}</article>'
+def foldable(key: str, heading: str, body: str, closed: bool = False, summary_class: str = "") -> str:
+    """Trecho recolhível. Sai aberto no HTML (sem JavaScript tudo fica visível);
+    o app.js fecha os marcados como fechados por padrão e lembra a escolha."""
+    default = ' data-default="closed"' if closed else ""
+    cls = f' class="{summary_class}"' if summary_class else ""
+    return (f'<details class="fold" data-fold="{key}"{default} open><summary{cls}>{heading}'
+            f'<span class="fold-hint" aria-hidden="true"></span></summary>{body}</details>')
 
 
-def sources(items) -> str:
+def toc(entries: list[tuple], label: str) -> str:
+    """Índice da página. entries: [(âncora, título, [(âncora, título)], classe)]."""
+    def link(anchor, title):
+        return f'<a href="#{anchor}">{title}</a>'
+
+    items = []
+    for anchor, title, children, cls in entries:
+        sub = "".join(f"<li>{link(*child)}</li>" for child in children)
+        attr = f' class="{cls}"' if cls else ""
+        items.append(f"<li{attr}>{link(anchor, title)}" + (f"<ol>{sub}</ol>" if sub else "") + "</li>")
+    return (f'<nav class="toc" aria-label="{label}"><p class="toc-title">Nesta página</p>'
+            f'<ol class="toc-list">{"".join(items)}</ol>'
+            '<label class="shortcuts"><input type="checkbox" class="shortcuts-toggle" checked> '
+            "Teclas 0–5 trocam de página</label></nav>")
+
+
+def block(title: str, body: str, extra: str = "", ident: str = "",
+          fold: str = "", closed: bool = False) -> str:
+    attr = f' id="{ident}"' if ident else ""
+    inner = (foldable(fold, f"<h3>{title}</h3>", body, closed)
+             if fold else f"<h3>{title}</h3>{body}")
+    return f'<article class="block {extra}"{attr}>{inner}</article>'
+
+
+def sources(items, ident: str = "") -> str:
     entries = []
     for source in strings(items):
         escaped = html.escape(source, quote=True)
@@ -1104,7 +1156,8 @@ def sources(items) -> str:
         entries.append(f"<li>{linked}</li>")
     if not entries:
         return ""
-    return (f'<details class="sources"><summary>Fontes ({len(entries)})</summary>'
+    attr = f' id="{ident}"' if ident else ""
+    return (f'<details class="sources"{attr}><summary>Fontes ({len(entries)})</summary>'
             f'<ul>{"".join(entries)}</ul></details>')
 
 
@@ -1129,7 +1182,8 @@ def job_panel(page: Page, job: dict, shared: dict, guide: dict, is_mock: bool) -
 
     sets = obj(job.get("sets"))
     bars = "".join(
-        bar_card(page, title, hint, obj(sets.get(set_name)), triggers, manual, levels)
+        bar_card(page, title, hint, obj(sets.get(set_name)), triggers, manual, levels,
+                 ident=f"{safe_id}-barra-{set_name}")
         for set_name, (title, hint, triggers) in SETS.items())
     legend = LEGEND.format(manual=LEGEND_MANUAL if manual else "",
                            levels=LEGEND_LEVELS if levels else "")
@@ -1146,21 +1200,27 @@ def job_panel(page: Page, job: dict, shared: dict, guide: dict, is_mock: bool) -
     bands = levels_section(page, render, job, entries, brackets)
     picker = control_bar(job, levels)
 
-    nav = []
-    # o seletor é filho direto do painel para ficar fixo na aba inteira
+    def folding_section(anchor, title, content, closed=False, mode=""):
+        heading = f'<h2 id="{safe_id}-h-{anchor}">{title}</h2>'
+        return (f'<section class="section {mode}" id="{safe_id}-{anchor}" '
+                f'aria-labelledby="{safe_id}-h-{anchor}">'
+                f'{foldable(anchor, heading, content, closed, "section-head")}</section>')
+
+    index = []  # entradas do índice lateral
+    # o seletor é filho direto do conteúdo para ficar fixo na aba inteira
     body = [picker]
     if beginner:
-        nav.append(("iniciante", "Iniciante"))
-        body.append(
-            f'<section class="section" id="{safe_id}-iniciante" aria-labelledby="{safe_id}-h-iniciante">'
-            f'<div class="section-head"><h2 id="{safe_id}-h-iniciante">Guia para iniciantes</h2></div>'
-            f'<div class="beginner">{beginner}</div></section>')
-    nav.append(("barras", "Barras"))
+        index.append((f"{safe_id}-iniciante", "Iniciante", [], ""))
+        body.append(folding_section("iniciante", "Guia para iniciantes",
+                                    f'<div class="beginner">{beginner}</div>'))
+    index.append((f"{safe_id}-barras", "Barras",
+                  [(f"{safe_id}-barra-{name}", title) for name, (title, _, _) in SETS.items()]
+                  + [(f"{safe_id}-hold", "Hold")], ""))
     body.append(
         f'<section class="section" id="{safe_id}-barras" aria-labelledby="{safe_id}-h-barras">'
         f'<div class="section-head"><h2 id="{safe_id}-h-barras">Barras</h2>{legend}</div>'
-        f'{bars}{mini_hold(page, shared)}{cut_note}</section>')
-    nav.append(("macros", "Macros"))
+        f'{bars}{mini_hold(page, shared, safe_id + "-hold")}{cut_note}</section>')
+    index.append((f"{safe_id}-macros", "Macros", [], ""))
     body.append(
         f'<section class="section" id="{safe_id}-macros" aria-labelledby="{safe_id}-h-macros">'
         f'<div class="section-head"><h2 id="{safe_id}-h-macros">Aplicar no jogo (macros)</h2></div>'
@@ -1168,63 +1228,71 @@ def job_panel(page: Page, job: dict, shared: dict, guide: dict, is_mock: bool) -
     # o que só aparece com o plugin ligado ou desligado
     modes = {"ligado": "only-on", "sem": "only-off", "cura": "only-off"}
     for anchor, title, short, content, wrapper in (
-            ("ligado", "Com o plugin ligado", "Plugin ligado", on, "blocks"),
-            ("sem", "Sem o plugin", "Sem plugin", off, "blocks"),
-            ("niveis", "Níveis mais baixos", "Níveis", bands, ""),
+            ("ligado", "Com o plugin ligado", "Com o plugin", on, "blocks"),
+            ("sem", "Sem o plugin", "Sem o plugin", off, "blocks"),
+            ("niveis", "Níveis mais baixos", "Níveis mais baixos", bands, ""),
             ("transformacoes", "Transformações de botões", "Transformações", transforms, "")):
         if not content:
             continue
-        nav.append((anchor, short))
-        if anchor == "sem" and f'id="{safe_id}-cura"' in content:
-            nav.append(("cura", "Cura"))
+        mode = modes.get(anchor, "")
+        index.append((f"{safe_id}-{anchor}", short, render.toc.get(anchor, []), mode))
+        if anchor in ("niveis", "transformacoes"):
+            body.append(folding_section(anchor, title, content,
+                                        closed=anchor == "transformacoes"))
+            continue
         inner = f'<div class="{wrapper}">{content}</div>' if wrapper else content
         if anchor == "sem":
             inner = render.level_notice() + inner
         body.append(
-            f'<section class="section {modes.get(anchor, "")}" id="{safe_id}-{anchor}" '
+            f'<section class="section {mode}" id="{safe_id}-{anchor}" '
             f'aria-labelledby="{safe_id}-h-{anchor}">'
             f'<div class="section-head"><h2 id="{safe_id}-h-{anchor}">{title}</h2></div>{inner}</section>')
     if not (beginner or on or off or bands or transforms):
         body.append('<p class="pending">O texto do guia deste job ainda não foi escrito. '
                     "As barras acima já estão completas.</p>")
-    body.append(sources(guide.get("fontes")))
+    references = sources(guide.get("fontes"), f"{safe_id}-fontes")
+    if references:
+        index.append((f"{safe_id}-fontes", "Fontes", [], ""))
+    body.append(references)
 
     summary = text(guide.get("resumo"))
-    links = "".join(f'<a class="{modes.get(a, "")}" href="#{safe_id}-{a}">{t}</a>' for a, t in nav)
     mock = ('<p class="mock-flag">Dados de teste (mock). Gere sem <code>--mock</code> '
             "para a versão final.</p>") if is_mock else ""
     return (
         f'<section class="panel job role-{esc(role)}" id="p-{safe_id}" data-panel="{safe_id}" '
         f'aria-labelledby="h-{safe_id}">'
+        f'{toc(index, "Seções de " + safe_id)}<div class="content">'
         f'<header class="hero"><span class="hero-abbr" aria-hidden="true">{safe_id}</span>'
         f'<p class="role-tag">{esc(ROLES.get(role, role))}</p>'
         f'<h1 id="h-{safe_id}"><span lang="en">{esc(job.get("name"))}</span> <small>{safe_id}</small></h1>'
         + (f'<p class="summary">{esc(summary)}</p>' if summary else "")
         + mock
-        + (f'<nav class="jump" aria-label="Seções de {safe_id}">{links}</nav>' if len(nav) > 1 else "")
         + "</header>"
         + "".join(body)
-        + "</section>")
+        + "</div></section>")
 
 
 def setup_panel(page: Page, setup: dict, shared: dict) -> str:
     sections = []
+    cards = []
     for number, section in enumerate(dicts(setup.get("secoes")), 1):
         items = "".join(f"<li>{esc(i)}</li>" for i in strings(section.get("itens")))
         tone = " avoid" if norm(text(section.get("titulo"))) == "evite" else ""
-        sections.append(f'<article class="block setup-card{tone}"><h2>{esc(section.get("titulo"))}</h2>'
+        cards.append((f"config-{number}", esc(section.get("titulo"))))
+        sections.append(f'<article class="block setup-card{tone}" id="config-{number}">'
+                        f'<h2>{esc(section.get("titulo"))}</h2>'
                         f"<ul>{items}</ul></article>")
     rows = "".join(
         f'<tr><td>{chip(r.get("btn"))}</td><td>{esc(r.get("funcao"))}</td></tr>'
         for r in dicts(setup.get("padrao")))
     table = ""
     if rows:
-        table = ('<section class="section"><div class="section-head"><h2>Padrão comum</h2>'
+        table = ('<section class="section" id="padrao"><div class="section-head"><h2>Padrão comum</h2>'
                  "<p>O mesmo botão faz o mesmo tipo de coisa em todos os jobs.</p></div>"
                  '<div class="table-wrap"><table class="pattern"><thead><tr><th scope="col">Botão</th>'
                  f'<th scope="col">Função</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
     notes = "".join(f"<li>{esc(n)}</li>" for n in strings(setup.get("notas")))
-    notes_html = (f'<section class="section"><div class="section-head"><h2>Notas</h2></div>'
+    notes_html = (f'<section class="section" id="notas"><div class="section-head"><h2>Notas</h2></div>'
                   f'<ul class="notes">{notes}</ul></section>') if notes else ""
     hold = ('<section class="section" id="hold"><div class="section-head"><h2>Hold compartilhado</h2>'
             "<p>Aperte um gatilho e depois o outro, mantendo os dois. "
@@ -1237,17 +1305,26 @@ def setup_panel(page: Page, setup: dict, shared: dict) -> str:
               f"{shared_macro_section(shared)}</section>")
     title = esc(setup.get("titulo")) or "Configuração"
     intro = text(setup.get("intro"))
+    index = []
+    if cards:
+        index.append(("ajustes", "Ajustes", cards, ""))
+    if table:
+        index.append(("padrao", "Padrão comum", [], ""))
+    index += [("hold", "Hold compartilhado", [], ""),
+              ("macros-compartilhado", "Macro do Set 3", [], "")]
+    if notes_html:
+        index.append(("notas", "Notas", [], ""))
     return (f'<section class="panel setup" id="p-config" data-panel="config" aria-labelledby="h-config">'
+            f'{toc(index, "Seções da configuração")}<div class="content">'
             f'<header class="hero"><p class="role-tag">Antes de começar</p><h1 id="h-config">{title}</h1>'
             + (f'<p class="summary">{esc(intro)}</p>' if intro else "")
-            + '<nav class="jump" aria-label="Seções da configuração"><a href="#hold">Hold compartilhado</a>'
-            '<a href="#macros-compartilhado">Macro do Set 3</a></nav>'
             + "</header>"
-            f'<div class="setup-grid">{"".join(sections)}</div>{table}{hold}{macros}{notes_html}</section>')
+            f'<div class="setup-grid" id="ajustes">{"".join(sections)}</div>'
+            f"{table}{hold}{macros}{notes_html}</div></section>")
 
 
 def tabs(jobs: list[dict]) -> str:
-    out = ['<a class="tab setup-tab" href="#config" data-tab="config"><b>Configuração</b></a>']
+    out = ['<a class="tab setup-tab" href="#config" data-tab="config"><b>Config<span class="rest">uração</span></b></a>']
     for job in jobs:
         job_id = esc(job.get("id"))
         out.append(f'<a class="tab role-{esc(job.get("role"))}" href="#{job_id}" data-tab="{job_id}">'
