@@ -10,7 +10,7 @@
 /chotbar set "Fast Blade" 1 LAL
 /chotbar set "Riot Blade" 1 LAU
 /chotbar set "Royal Authority" 1 LAR
-/chotbar set "Holy Sheltron" 1 LAD
+/chotbar set "Fight or Flight" 1 LAD
 /chotbar set "Atonement" 1 LDU
 /chotbar set "Holy Spirit" 1 LDR
 /chotbar set "Goring Blade" 1 LDD
@@ -20,16 +20,16 @@
 /chotbar set "Holy Circle" 1 RAR
 
 ===== Macro 2/3 =====
-/chotbar set "Divine Veil" 1 RAD
+/chotbar set "Holy Sheltron" 1 RAD
 /chotbar set "Imperator" 1 RDU
 /chotbar set "Circle of Scorn" 1 RDR
 /chotbar set "Expiacion" 1 RDD
-/chotbar set "Rampart" 1 RDL
+/chotbar set "Intervene" 1 RDL
 /chotbar set "Provoke" 2 LAL
 /chotbar set "Shirk" 2 LAU
-/chotbar set "Intervention" 2 LAR
+/chotbar set "Iron Will" 2 LAR
 /chotbar set "Shield Lob" 2 LAD
-/chotbar set "Fight or Flight" 2 LDU
+/chotbar set "Arm's Length" 2 LDU
 /chotbar set "Clemency" 2 LDR
 /chotbar set "Low Blow" 2 LDD
 /chotbar set "Interject" 2 LDL
@@ -37,9 +37,9 @@
 /chotbar set "Hallowed Ground" 2 RAU
 
 ===== Macro 3/3 =====
-/chotbar set "Reprisal" 2 RAR
-/chotbar set "Intervene" 2 RAD
-/chotbar set "Arm's Length" 2 RDU
+/chotbar set "Rampart" 2 RAR
+/chotbar set "Bulwark" 2 RAD
+/chotbar set "Divine Veil" 2 RDU
 /chotbar set "Passage of Arms" 2 RDR
-/chotbar set "Iron Will" 2 RDD
-/chotbar set "Bulwark" 2 RDL
+/chotbar set "Intervention" 2 RDD
+/chotbar set "Reprisal" 2 RDL

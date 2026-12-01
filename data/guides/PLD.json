@@ -14,19 +14,19 @@
     "texto": "Rotação AoE completa: Total Eclipse → Prominence, Holy Circle com Divine Might, Confiteor e os oGCDs."
    },
    {
-    "btn": "LT+A",
+    "btn": "RT+A",
     "acao": "Holy Sheltron",
     "texto": "O Simple já usa com 50+ de Oath; aperte à mão antes de um golpe forte."
    },
    {
-    "btn": "RT+A",
+    "btn": "RT×2+↑",
     "acao": "Divine Veil",
     "texto": "O Simple usa em dano de grupo; apertar à mão é opcional."
    }
   ],
   "manuais": [
    {
-    "btn": "RT×2+↓",
+    "btn": "LT×2+B",
     "acao": "Iron Will",
     "texto": "Ligue antes do pull (stance de tank); o plugin não gerencia."
    },
@@ -41,7 +41,7 @@
     "texto": "Fecha a troca de tank; com Shirk Retargeting vai sozinho para o outro tank."
    },
    {
-    "btn": "LT×2+B",
+    "btn": "RT×2+↓",
     "acao": "Intervention",
     "texto": "Escudo em um aliado antes de dano pesado nele."
    },
@@ -70,7 +70,7 @@
   ]
  },
  "plugin_off": {
-  "visao_geral": "O Paladin repete o combo Fast Blade → Riot Blade → Royal Authority. O Royal Authority libera a cadeia de 3 Atonement (no mesmo botão) e um Divine Might, que deixa o próximo Holy Spirit instantâneo e mais forte. A cada 60s, o Fight or Flight abre a janela de burst: o Imperator libera o Confiteor e as 3 Blades, e entram também Goring Blade, Circle of Scorn, Expiacion e as 2 cargas de Intervene. Na defesa, use Holy Sheltron sempre que o Oath passar de 50 e reveze os cooldowns grandes (Rampart, Guardian, Bulwark) entre os pulls e os tank busters.",
+  "visao_geral": "O Paladin repete o combo Fast Blade → Riot Blade → Royal Authority. O Royal Authority libera a cadeia de 3 Atonement (no mesmo botão) e um Divine Might, que deixa o próximo Holy Spirit instantâneo e mais forte. A cada 60s, o Fight or Flight abre a janela de burst: o Imperator libera o Confiteor e as 3 Blades, e entram também Goring Blade, Circle of Scorn, Expiacion e as 2 cargas de Intervene. Na defesa, use Holy Sheltron sempre que o Oath passar de 50 e reveze os cooldowns grandes (Rampart, Guardian, Bulwark) entre os pulls e os tank busters. Toda a defesa fica no RT: Holy Sheltron no RT+A e os cooldowns no RT duas vezes, com os pessoais nos botões (X, Y, B, A) e os de grupo e aliado nas setas.",
   "opener": {
    "nota": "Opener Lv100 do Wrath: Fight or Flight, Imperator, Circle of Scorn e Expiacion prontos. Comece o Holy Spirit ~1,75s antes do pull (pule se já estiver colado no inimigo).",
    "passos": [
@@ -96,7 +96,7 @@
     },
     {
      "acao": "Fight or Flight",
-     "btn": "LT×2+↑",
+     "btn": "LT+A",
      "nota": "Weave; libera o Goring Blade."
     },
     {
@@ -126,7 +126,7 @@
     },
     {
      "acao": "Intervene",
-     "btn": "RT×2+A",
+     "btn": "RT+←",
      "nota": "1ª carga."
     },
     {
@@ -136,7 +136,7 @@
     },
     {
      "acao": "Intervene",
-     "btn": "RT×2+A",
+     "btn": "RT+←",
      "nota": "2ª carga."
     },
     {
@@ -189,7 +189,7 @@
    },
    {
     "acao": "Fight or Flight",
-    "btn": "LT×2+↑",
+    "btn": "LT+A",
     "regra": "Weave a cada 60s; libera o Goring Blade."
    },
    {
@@ -224,7 +224,7 @@
    },
    {
     "acao": "Intervene",
-    "btn": "RT×2+A",
+    "btn": "RT+←",
     "regra": "Guarde as 2 cargas para a janela do Fight or Flight."
    },
    {
@@ -283,7 +283,7 @@
    "passos": [
     {
      "acao": "Fight or Flight",
-     "btn": "LT×2+↑",
+     "btn": "LT+A",
      "nota": "Weave."
     },
     {
@@ -308,7 +308,7 @@
     },
     {
      "acao": "Intervene",
-     "btn": "RT×2+A",
+     "btn": "RT+←",
      "nota": "2 cargas, entre as Blades."
     },
     {
@@ -338,17 +338,17 @@
    "itens": [
     {
      "acao": "Iron Will",
-     "btn": "RT×2+↓",
+     "btn": "LT×2+B",
      "regra": "Ligue antes do pull se você for o tank principal."
     },
     {
      "acao": "Holy Sheltron",
-     "btn": "LT+A",
+     "btn": "RT+A",
      "regra": "Mitigação curta: use com 50+ de Oath sempre que for apanhar; não deixe o Oath em 100."
     },
     {
      "acao": "Rampart",
-     "btn": "RT+←",
+     "btn": "RT×2+B",
      "regra": "Tank buster ou pull grande (90s)."
     },
     {
@@ -358,7 +358,7 @@
     },
     {
      "acao": "Bulwark",
-     "btn": "RT×2+←",
+     "btn": "RT×2+A",
      "regra": "Quando Rampart e Guardian estiverem em cooldown."
     },
     {
@@ -368,12 +368,12 @@
     },
     {
      "acao": "Reprisal",
-     "btn": "RT×2+B",
+     "btn": "RT×2+←",
      "regra": "Antes de raidwide ou em pull grande."
     },
     {
      "acao": "Divine Veil",
-     "btn": "RT+A",
+     "btn": "RT×2+↑",
      "regra": "Escudo no grupo antes de raidwide."
     },
     {
@@ -383,12 +383,12 @@
     },
     {
      "acao": "Arm's Length",
-     "btn": "RT×2+↑",
+     "btn": "LT×2+↑",
      "regra": "Antes de knockback, ou em pull grande pelo slow."
     },
     {
      "acao": "Intervention",
-     "btn": "LT×2+B",
+     "btn": "RT×2+↓",
      "regra": "Proteção em um aliado (ex.: o outro tank)."
     },
     {
@@ -466,7 +466,7 @@
   },
   {
    "acao": "Iron Will",
-   "btn": "RT×2+↓",
+   "btn": "LT×2+B",
    "vira": "Release Iron Will",
    "quando": "Com a stance ligada."
   },
@@ -508,7 +508,7 @@
     },
     {
      "acao": "Fight or Flight",
-     "btn": "LT×2+↑",
+     "btn": "LT+A",
      "regra": "No pull e sempre que voltar: aumenta o dano."
     },
     {
@@ -528,13 +528,13 @@
     },
     {
      "acao": "Holy Sheltron",
-     "btn": "LT+A",
+     "btn": "RT+A",
      "regra": "Sheltron: gaste o Oath (50) antes de chegar a 100."
     }
    ],
    "dicas": [
     "Ainda não existem Goring Blade, Holy Spirit, Requiescat nem Confiteor.",
-    "Mitigação: Rampart (RT+←), Sentinel (RT×2+X) e Hallowed Ground (RT×2+Y) na emergência."
+    "A defesa fica toda no RT: Sheltron (RT+A) no dia a dia; Rampart (RT×2+B), Sentinel (RT×2+X) e Hallowed Ground (RT×2+Y) na emergência."
    ],
    "explicacao": "Combo 1-2-3 (Fast Blade, Riot Blade, Rage of Halone) com Fight or Flight, Circle of Scorn e Spirits Within nos weaves. Sheltron é a mitigação de uso frequente; Rampart, Sentinel e Hallowed Ground ficam para os golpes fortes."
   },
@@ -559,7 +559,7 @@
     },
     {
      "acao": "Fight or Flight",
-     "btn": "LT×2+↑",
+     "btn": "LT+A",
      "regra": "No pull e sempre que voltar; libera o Goring Blade."
     },
     {
@@ -584,7 +584,7 @@
     }
    ],
    "dicas": [
-    "Bulwark (RT×2+←) e Divine Veil (RT+A) entram para mitigação."
+    "Bulwark (RT×2+A) e Divine Veil (RT×2+↑) entram para mitigação."
    ],
    "explicacao": "O Royal Authority substitui o Rage of Halone e o Goring Blade entra; ele só fica disponível depois do Fight or Flight, então coloque-o dentro da janela. Bulwark e Divine Veil reforçam a defesa."
   },
@@ -609,7 +609,7 @@
     },
     {
      "acao": "Fight or Flight",
-     "btn": "LT×2+↑",
+     "btn": "LT+A",
      "regra": "Abre a janela."
     },
     {
@@ -634,7 +634,7 @@
     }
    ],
    "dicas": [
-    "Intervene (RT×2+A) fecha distância; Intervention (LT×2+B) e Passage of Arms (RT×2+→) protegem aliados."
+    "Intervene (RT+←) fecha distância e entra no burst; Intervention (RT×2+↓) e Passage of Arms (RT×2+→) protegem aliados."
    ],
    "explicacao": "A janela do Fight or Flight ganha o Requiescat, que deixa o Holy Spirit instantâneo e forte. Intervene fecha distância, e Passage of Arms protege o grupo."
   },
@@ -664,7 +664,7 @@
     },
     {
      "acao": "Fight or Flight",
-     "btn": "LT×2+↑",
+     "btn": "LT+A",
      "regra": "Abre a janela."
     },
     {
@@ -719,7 +719,7 @@
     },
     {
      "acao": "Fight or Flight",
-     "btn": "LT×2+↑",
+     "btn": "LT+A",
      "regra": "Abre a janela."
     },
     {
@@ -744,7 +744,7 @@
     }
    ],
    "dicas": [
-    "Holy Sheltron (LT+A) é a mitigação curta; Sentinel (RT×2+X) ainda é a versão antiga do Guardian."
+    "Holy Sheltron (RT+A) é a mitigação curta; Sentinel (RT×2+X) ainda é a versão antiga do Guardian."
    ],
    "explicacao": "Quase o 100: o Confiteor agora encadeia as 3 Blades, e o Expiacion substitui o Spirits Within. Ainda são Requiescat e Sentinel."
   }

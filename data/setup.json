@@ -46,13 +46,14 @@
   {"btn": "RT+X", "funcao": "Rotação AoE (botão do plugin)"},
   {"btn": "LT+A", "funcao": "Healers: cura ST do plugin"},
   {"btn": "RT+A", "funcao": "Healers: cura AoE do plugin"},
-  {"btn": "LT×2+↑", "funcao": "Buff de burst (Presence of Mind, Chain Stratagem, Searing Light, Fight or Flight, Devilment)"},
+  {"btn": "LT×2+↑", "funcao": "Buff de burst (Presence of Mind, Chain Stratagem, Searing Light, Devilment; PLD: Fight or Flight no LT+A)"},
   {"btn": "LT×2+A", "funcao": "GCD extra/proc (Glare IV, Ruin II, Ruin IV, Shield Lob, Last Dance)"},
   {"btn": "LT×2+X", "funcao": "Swiftcast (PLD: Provoke; DNC: Closed Position)"},
   {"btn": "LT×2+Y", "funcao": "Raise (PLD: Shirk)"},
-  {"btn": "RT×2+A", "funcao": "Mobilidade (Aetherial Shift, Expedient, Intervene, En Avant)"},
-  {"btn": "RT×2+↑", "funcao": "Anti-knockback (Surecast / Arm's Length)"},
-  {"btn": "RT×2+B", "funcao": "Mitigação de grupo da role (Addle, Reprisal, Shield Samba)"},
+  {"btn": "RT×2+A", "funcao": "Mobilidade (Aetherial Shift, Expedient, En Avant; PLD: Intervene no RT+←, porque também é dano no burst)"},
+  {"btn": "RT×2+↑", "funcao": "Anti-knockback (Surecast / Arm's Length; PLD: Arm's Length no LT×2+↑)"},
+  {"btn": "RT×2+B", "funcao": "Mitigação de grupo da role (Addle, Shield Samba; PLD: Reprisal no RT×2+←)"},
+  {"btn": "RT+A / RT×2", "funcao": "Tanks: toda a defesa no RT. Mitigação curta no RT+A (Holy Sheltron); no RT×2, as pessoais nos botões e as de grupo/aliado nas setas"},
   {"btn": "LT→RT / RT→LT", "funcao": "Hold compartilhado: Sprint, Limit Break, Duty Actions, montaria, Teleport, Return"}
  ],
  "notas": [
