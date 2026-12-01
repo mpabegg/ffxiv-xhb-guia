@@ -1,0 +1,40 @@
+# Menu de barras normais: um macro por bloco (não rode em sequência).
+# Crie cada um em User Macros e arraste para a barra indicada.
+
+===== Barra 10: Jobs =====
+/hotbar display 8 off
+/hotbar display 9
+
+===== Barra 10: Modo =====
+/hotbar display 9 off
+/hotbar display 8
+
+===== Barra 9: Paladin =====
+/micon "Soul of the Paladin" item
+/gs change 1
+/hotbar display 9 off
+
+===== Barra 9: White Mage =====
+/micon "Soul of the White Mage" item
+/gs change 5
+/hotbar display 9 off
+
+===== Barra 9: Scholar =====
+/micon "Soul of the Scholar" item
+/gs change 6
+/hotbar display 9 off
+
+===== Barra 9: Summoner =====
+/micon "Soul of the Summoner" item
+/gs change 20
+/hotbar display 9 off
+
+===== Barra 8: Plugin ligado =====
+/wrath combo on
+/chotbar change 5
+/hotbar display 8 off
+
+===== Barra 8: Plugin desligado =====
+/wrath combo off
+/chotbar change 1
+/hotbar display 8 off

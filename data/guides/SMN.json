@@ -16,38 +16,38 @@
   ],
   "manuais": [
    {
-    "btn": "LT×2+Y",
+    "btn": "LT+Y",
     "acao": "Resurrection",
     "texto": "O Simple nunca levanta ninguém: Swiftcast e depois Resurrection."
    },
    {
-    "btn": "LT×2+X",
+    "btn": "LT+A",
     "acao": "Swiftcast",
     "texto": "O Simple nunca usa Swiftcast; guarde para o Resurrection."
    },
    {
-    "btn": "LT×2+B",
+    "btn": "LT+B",
     "acao": "Physick",
     "texto": "Cura de emergência; o plugin não usa."
    },
    {
-    "btn": "RT×2+↑",
+    "btn": "RT+↑",
     "acao": "Surecast",
     "texto": "Antes de knockback, para não perder o cast."
    },
    {
-    "btn": "LT×2+↓",
+    "btn": "LT+↓",
     "acao": "Sleep",
     "texto": "Só em conteúdo solo com adds; o plugin não usa."
    }
   ],
   "dicas": [
-   "Com o plugin, LT+X e RT+X fazem tudo; os outros botões existem para jogar sem o plugin.",
+   "Com o plugin, LT+X e RT+X fazem tudo; a barra do plugin só tem o que você ainda aperta à mão.",
    "A troca ST ↔ AoE é sua: o Wrath não conta alvos. Use RT+X a partir de 3 inimigos.",
    "O Simple não faz opener: no pull, só comece apertando LT+X.",
    "No Simple, o Crimson Cyclone (dash do Ifrit) só sai com o alvo a até 3y (Safe Mode). Dá para trocar para Standard Rotation nas opções do Simple se você quiser o dash de longe.",
    "O Slipstream (Garuda) tem cast; o Simple só usa parado, porque não gasta Swiftcast nele.",
-   "Com Magical Ranged DPS: Raise Feature + Retarget Raises, o LT×2+Y vira Swiftcast → Resurrection e mira no aliado morto."
+   "Com Magical Ranged DPS: Raise Feature + Retarget Raises, o LT+Y (e o LT×2+Y) vira Swiftcast → Resurrection e mira no aliado morto."
   ]
  },
  "plugin_off": {
@@ -225,7 +225,7 @@
    },
    {
     "acao": "Lucid Dreaming",
-    "btn": "RT×2+A",
+    "btn": "RT×2+←",
     "regra": "Com MP em 6.500 ou menos."
    },
    {

@@ -99,7 +99,7 @@
   ],
   "manuais": [
    {
-    "btn": "LT×2+Y",
+    "btn": "LT+Y",
     "acao": "Resurrection",
     "texto": "Nenhum Simple ressuscita: Swiftcast e depois Resurrection."
    },
@@ -109,12 +109,12 @@
     "texto": "Antes do Resurrection; o Simple nunca usa Swiftcast."
    },
    {
-    "btn": "RT×2+↑",
+    "btn": "RT+↑",
     "acao": "Surecast",
     "texto": "Antes de knockback, para não perder o cast."
    },
    {
-    "btn": "LT×2+→",
+    "btn": "LT+→",
     "acao": "Deployment Tactics",
     "texto": "Espalha o escudo de um Adloquium no grupo; o Simple não usa."
    },
@@ -124,7 +124,7 @@
     "texto": "Antes de Adloquium para garantir o crítico (bom antes do Deployment Tactics)."
    },
    {
-    "btn": "RT×2+A",
+    "btn": "RT+←",
     "acao": "Expedient",
     "texto": "Sprint + mitigação para o grupo em mecânicas de movimento; o Simple só usa ao detectar raidwide."
    }
@@ -134,13 +134,13 @@
    "Em chefes, o LT+A não usa a fada, Sacred Soil nem Expedient; para dano em grupo use o RT+A ou aperte manualmente para se antecipar.",
    "O RT+A solta Indomitability sempre que ela está pronta em combate, sem checar o HP do grupo.",
    "Inclua Lowest HP% na Heal Stack do Wrath; sem isso o LT+A cura você quando o alvo atual é o boss.",
-   "Com Healer: Raise Feature + Retarget Raises, o LT×2+Y vira Swiftcast → Resurrection e mira no aliado morto."
+   "Com Healer: Raise Feature + Retarget Raises, o LT+Y (e o LT×2+Y) vira Swiftcast → Resurrection e mira no aliado morto."
   ]
  },
  "plugin_off": {
   "visao_geral": "O Scholar conjura Broil IV e mantém o Biolysis a cada 30s; em movimento, usa Ruin II (ou Art of War II, instantâneo, em área). A cada 60s o Aetherflow dá 3 stacks, que pagam as curas fortes: Lustrate, Excogitation, Indomitability e Sacred Soil. A fada cura sozinha e tem habilidades próprias (Whispering Dawn, Fey Illumination, Fey Blessing), e Summon Seraph dá 2 Consolations a cada 2 minutos. O dano extra vem a cada 2 minutos com Chain Stratagem + Baneful Impaction. A ideia do job é pôr escudo antes do dano (Adloquium, Concitation, Sacred Soil), em vez de curar depois.",
   "opener": {
-   "nota": "Opener Lv100 do Wrath (só em chefes): Eos em campo e Chain Stratagem pronta. O Wrath abre com Dissipation e gasta as stacks em Energy Drain; como os dois foram cortados, use Aetherflow no lugar e guarde as stacks para cura.",
+   "nota": "Opener Lv100 do Wrath (só em chefes): Eos em campo e Chain Stratagem pronta. O Wrath abre com Dissipation e gasta as stacks em Energy Drain; como o Dissipation ficou fora das barras, use Aetherflow no lugar e gaste em Energy Drain só as stacks que não forem para cura.",
    "passos": [
     {
      "acao": "Summon Eos",
@@ -178,6 +178,11 @@
      "nota": "Weave quando aparecer Impact Imminent."
     },
     {
+     "acao": "Energy Drain",
+     "btn": "LT×2+↓",
+     "nota": "Weave na janela do Chain Stratagem, com as stacks que não forem para cura."
+    },
+    {
      "acao": "Broil IV",
      "btn": "LT+X",
      "nota": "Filler até o Biolysis vencer."
@@ -206,6 +211,11 @@
     "regra": "Weave assim que estiver pronta e você estiver sem stacks."
    },
    {
+    "acao": "Energy Drain",
+    "btn": "LT×2+↓",
+    "regra": "Weave com as stacks que sobrarem: antes do Aetherflow voltar ou dentro do Chain Stratagem."
+   },
+   {
     "acao": "Chain Stratagem",
     "btn": "LT×2+↑",
     "regra": "Weave depois dos 3 primeiros GCDs, se o alvo não tiver o debuff."
@@ -228,6 +238,11 @@
      "acao": "Aetherflow",
      "btn": "RT×2+→",
      "regra": "Sem stacks."
+    },
+    {
+     "acao": "Energy Drain",
+     "btn": "LT×2+↓",
+     "regra": "Stacks que sobrarem, antes do Aetherflow voltar."
     },
     {
      "acao": "Baneful Impaction",
@@ -257,7 +272,7 @@
    ]
   },
   "burst": {
-   "nota": "A janela abre a cada 2 minutos com Chain Stratagem. Sem Energy Drain na barra, o dano extra da janela vem do Baneful Impaction; as stacks de Aetherflow ficam para cura.",
+   "nota": "A janela abre a cada 2 minutos com Chain Stratagem. O dano extra vem do Baneful Impaction e do Energy Drain, com as stacks de Aetherflow que não forem para cura.",
    "passos": [
     {
      "acao": "Chain Stratagem",
@@ -268,6 +283,11 @@
      "acao": "Baneful Impaction",
      "btn": "RT+Y",
      "nota": "Weave no proc de Impact Imminent."
+    },
+    {
+     "acao": "Energy Drain",
+     "btn": "LT×2+↓",
+     "nota": "Weave com as stacks que sobrarem."
     },
     {
      "acao": "Broil IV",
@@ -303,11 +323,6 @@
      "acao": "Deployment Tactics",
      "btn": "LT×2+→",
      "regra": "Logo depois do Adloquium crítico: espalha o escudo para o grupo."
-    },
-    {
-     "acao": "Emergency Tactics",
-     "btn": "LT×2+↓",
-     "regra": "Antes de Adloquium/Concitation quando você precisa de cura pura, não de escudo."
     },
     {
      "acao": "Protraction",
@@ -386,7 +401,7 @@
      },
      {
       "acao": "Lustrate",
-      "btn": "LT+↑",
+      "btn": "LT+A",
       "regra": "Alvo com 55% ou menos (1 Aetherflow)."
      },
      {
@@ -416,7 +431,7 @@
      },
      {
       "acao": "Physick",
-      "btn": "LT+A",
+      "btn": "LT+↑",
       "regra": "Quando tudo acima estiver em cooldown."
      }
     ]
@@ -548,7 +563,7 @@
     },
     {
      "acao": "Lustrate",
-     "btn": "LT+↑",
+     "btn": "LT+A",
      "regra": "Cura instantânea com o alvo em ~50%."
     },
     {
@@ -570,7 +585,7 @@
   },
   {
    "nivel": 60,
-   "resumo": "Entram Indomitability, Deployment Tactics e Emergency Tactics: dá para cobrir o grupo com escudo espalhado e cura de Aetherflow.",
+   "resumo": "Entram Indomitability e Deployment Tactics (o Emergency Tactics também, mas ficou fora das barras): dá para cobrir o grupo com escudo espalhado e cura de Aetherflow.",
    "rotacao": [
     {
      "acao": "Biolysis",
@@ -609,10 +624,10 @@
     }
    ],
    "dicas": [
-    "Emergency Tactics transforma o próximo escudo em cura direta.",
+    "Energy Drain (LT×2+↓) gasta as stacks de Aetherflow que sobrarem antes de o Aetherflow voltar.",
     "Antes de dano grande: Fey Illumination e Succor."
    ],
-   "explicacao": "Mesmo dano (agora Broil), mas a cura ganha Indomitability e as táticas: um Adloquium crítico + Deployment Tactics espalha o escudo para o grupo, e Emergency Tactics troca o escudo por cura direta."
+   "explicacao": "Mesmo dano (agora Broil), mas a cura ganha Indomitability e as táticas: um Adloquium crítico + Deployment Tactics espalha o escudo para o grupo."
   },
   {
    "nivel": 70,

@@ -99,7 +99,7 @@
   ],
   "manuais": [
    {
-    "btn": "LT×2+Y",
+    "btn": "LT+Y",
     "acao": "Raise",
     "texto": "Nenhum modo Simple levanta aliados: Swiftcast e depois Raise."
    },
@@ -109,27 +109,27 @@
     "texto": "Antes do Raise; o Simple nunca usa Swiftcast."
    },
    {
-    "btn": "RT×2+↑",
+    "btn": "RT+↑",
     "acao": "Surecast",
     "texto": "Antes de knockback, para não perder o cast."
    },
    {
-    "btn": "RT×2+A",
+    "btn": "RT+←",
     "acao": "Aetherial Shift",
     "texto": "Dash para frente; segure o analógico na direção desejada."
    },
    {
-    "btn": "LT×2+↓",
+    "btn": "LT+↓",
     "acao": "Rescue",
     "texto": "Puxa um aliado para perto de você em mecânicas."
    },
    {
-    "btn": "RT+←",
+    "btn": "RT+Y",
     "acao": "Temperance",
     "texto": "Para se antecipar a um raidwide; o RT+A só usa quando o grupo já está machucado ou detecta o cast."
    },
    {
-    "btn": "RT×2+↓",
+    "btn": "RT+↓",
     "acao": "Liturgy of the Bell",
     "texto": "Coloque antes de dano contínuo em grupo; aperte de novo para soltar a cura acumulada."
    }
@@ -139,7 +139,7 @@
    "O LT+A aplica Divine Benison e gasta lily em Afflatus Solace mesmo com HP alto; não fique martelando com o grupo cheio.",
    "O RT+A usa Assize e Asylum mesmo sem dano no grupo, e Cure III só com 75% do grupo no alcance.",
    "Inclua Lowest HP% na Heal Stack do Wrath; sem isso o LT+A cura você quando o alvo atual é o boss.",
-   "Com Healer: Raise Feature + Retarget Raises, o LT×2+Y vira Swiftcast → Raise e mira no aliado morto."
+   "Com Healer: Raise Feature + Retarget Raises, o LT+Y (e o LT×2+Y) vira Swiftcast → Raise e mira no aliado morto."
   ]
  },
  "plugin_off": {
@@ -184,7 +184,7 @@
     },
     {
      "acao": "Assize",
-     "btn": "RT×2+X",
+     "btn": "RT+←",
      "nota": "Weave."
     },
     {
@@ -242,7 +242,7 @@
    },
    {
     "acao": "Assize",
-    "btn": "RT×2+X",
+    "btn": "RT+←",
     "regra": "Weave sempre que pronto, com o alvo a até 20 yalms."
    },
    {
@@ -261,7 +261,7 @@
    "prioridade": [
     {
      "acao": "Assize",
-     "btn": "RT×2+X",
+     "btn": "RT+←",
      "regra": "Sempre que pronto, inclusive em movimento."
     },
     {
@@ -316,7 +316,7 @@
     },
     {
      "acao": "Assize",
-     "btn": "RT×2+X",
+     "btn": "RT+←",
      "nota": "Se estiver pronto."
     }
    ]
@@ -326,7 +326,7 @@
    "itens": [
     {
      "acao": "Temperance",
-     "btn": "RT+←",
+     "btn": "RT×2+X",
      "regra": "Antes de raidwide: reduz o dano do grupo e aumenta a sua cura."
     },
     {
@@ -445,7 +445,7 @@
      },
      {
       "acao": "Temperance",
-      "btn": "RT+←",
+      "btn": "RT×2+X",
       "regra": "Alvo com 45% ou menos."
      },
      {
@@ -460,7 +460,7 @@
      },
      {
       "acao": "Cure II",
-      "btn": "LT+↓",
+      "btn": "LT+A",
       "regra": "Quando nada acima estiver pronto; use Thin Air (RT×2+→) antes se tiver 2 cargas."
      }
     ]
@@ -475,12 +475,12 @@
      },
      {
       "acao": "Temperance",
-      "btn": "RT+←",
+      "btn": "RT×2+X",
       "regra": "Grupo com 55% ou menos, ou antes de raidwide."
      },
      {
       "acao": "Assize",
-      "btn": "RT×2+X",
+      "btn": "RT+←",
       "regra": "Grupo com 80% ou menos (cura e dano juntos)."
      },
      {
@@ -510,7 +510,7 @@
      },
      {
       "acao": "Medica III",
-      "btn": "RT+↓",
+      "btn": "RT+A",
       "regra": "Grupo com 80% ou menos e sem o HoT de Medica ativo; Thin Air antes, se der."
      }
     ]
@@ -532,7 +532,7 @@
   },
   {
    "acao": "Medica III",
-   "btn": "RT+↓",
+   "btn": "RT+A",
    "vira": "Medica II",
    "quando": "Abaixo do nível 96."
   },
@@ -598,12 +598,12 @@
     },
     {
      "acao": "Cure II",
-     "btn": "LT+↓",
+     "btn": "LT+A",
      "regra": "Cura ST principal."
     },
     {
      "acao": "Medica III",
-     "btn": "RT+↓",
+     "btn": "RT+A",
      "regra": "Medica II para dano em grupo; Cure III (RT×2+B) com o grupo empilhado."
     },
     {
@@ -639,7 +639,7 @@
     },
     {
      "acao": "Assize",
-     "btn": "RT×2+X",
+     "btn": "RT+←",
      "regra": "Weave sempre que pronto: dano + cura."
     },
     {
@@ -689,7 +689,7 @@
     },
     {
      "acao": "Assize",
-     "btn": "RT×2+X",
+     "btn": "RT+←",
      "regra": "Weave sempre que pronto."
     },
     {
@@ -744,7 +744,7 @@
     },
     {
      "acao": "Assize",
-     "btn": "RT×2+X",
+     "btn": "RT+←",
      "regra": "Weave sempre que pronto."
     },
     {
@@ -754,7 +754,7 @@
     },
     {
      "acao": "Temperance",
-     "btn": "RT+←",
+     "btn": "RT×2+X",
      "regra": "Antes de raidwide: reduz o dano do grupo e aumenta a sua cura."
     },
     {
@@ -794,7 +794,7 @@
     },
     {
      "acao": "Assize",
-     "btn": "RT×2+X",
+     "btn": "RT+←",
      "regra": "Weave sempre que pronto."
     },
     {

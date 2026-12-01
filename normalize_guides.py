@@ -23,18 +23,27 @@ for job in layout["jobs"]:
     if not path.exists():
         print(f"{job['id']}: guide missing")
         continue
-    btns = dict(shared)
-    for set_name, slots in job["sets"].items():
-        for slot, info in slots.items():
-            side, key = slot.split("_")
-            trig = side if set_name == "principal" else f"{side}×2"
-            btns[info["name"]] = f"{trig}+{GLYPH[key]}"
+    # A mesma ação pode estar em mais de um set. Com o plugin ligado a barra principal é o
+    # Set 5 ("plugin"); sem o plugin, o Set 1 ("principal"). O toque duplo (Set 2) vale nos dois.
+    def mapping(order):
+        out = {}
+        for set_name in order:
+            for slot, info in job["sets"].get(set_name, {}).items():
+                side, key = slot.split("_")
+                trig = f"{side}×2" if set_name == "duplo" else side
+                out.setdefault(info["name"], f"{trig}+{GLYPH[key]}")
+        for name, btn in shared.items():
+            out.setdefault(name, btn)
+        return out
+
+    maps = {"on": mapping(("plugin", "duplo")), "off": mapping(("principal", "duplo"))}
     guide = json.loads(path.read_text(encoding="utf-8"))
     fixed = 0
 
     def walk(node, where):
         global problems
         nonlocal_fixed = 0
+        btns = maps["on" if where == "plugin_on" else "off"]
         if isinstance(node, dict):
             if "acao" in node:
                 name = node["acao"]

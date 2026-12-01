@@ -8,7 +8,8 @@
     "Character Configuration → Hotbar Settings → Custom → Expanded Hold Controls: LT→RT = Cross Hotbar Set 3 (lado esquerdo); RT→LT = Set 3 (lado direito).",
     "Na mesma aba, ative o WXHB (toque duplo): LT duplo = Set 2 (lado esquerdo); RT duplo = Set 2 (lado direito).",
     "Marque o Cross Hotbar Set 3 como compartilhado (Shared) para ele aparecer em todos os jobs.",
-    "Barra principal = Set 1 de cada job. Arraste as ações pelo menu Actions & Traits; versões melhoradas (Glare III, Holy Sheltron etc.) aparecem sozinhas conforme o nível."
+    "Barra principal = Set 1 de cada job. Arraste as ações pelo menu Actions & Traits; versões melhoradas (Glare III, Holy Sheltron etc.) aparecem sozinhas conforme o nível.",
+    "Barra do plugin = Set 5 de cada job. Os macros Plugin ligado e Plugin desligado (seção Menu) trocam a barra principal entre o Set 5 e o Set 1 e ligam ou desligam o WrathCombo junto. O toque duplo (Set 2) e o Hold (Set 3) são os mesmos nos dois modos."
    ]
   },
   {
@@ -17,7 +18,7 @@
     "Ative Simple Mode – Single Target e Simple Mode – AoE em todos os jobs; nos healers, ative também Simple Healing Mode – Single Target e AoE.",
     "Deixe desligados os “Rotation Buttons” da aba Custom Actions. Se ligados, o plugin para de substituir as ações nativas.",
     "Em Heal Retargeting, inclua Lowest HP% na Heal Stack padrão. Sem isso, a cura ST do Simple cura você mesmo quando o alvo atual é um inimigo.",
-    "Use a ação original nos botões que o plugin substitui: Cure (não Cure II), Medica, Physick, Succor/Concitation, Fast Blade, Total Eclipse, Cascade, Windmill, Ruin III, Tri-disaster."
+    "Na barra do plugin (Set 5) ficam as ações originais que o plugin substitui: Glare III, Holy III, Cure e Medica (WHM); Broil IV, Art of War II, Physick e Concitation (SCH); Ruin III e Tri-disaster (SMN); Fast Blade e Total Eclipse (PLD); Cascade e Windmill (DNC). A barra principal (Set 1) não depende do plugin."
    ]
   },
   {
@@ -44,20 +45,128 @@
  "padrao": [
   {"btn": "LT+X", "funcao": "Rotação single target (botão do plugin)"},
   {"btn": "RT+X", "funcao": "Rotação AoE (botão do plugin)"},
-  {"btn": "LT+A", "funcao": "Healers: cura ST do plugin"},
-  {"btn": "RT+A", "funcao": "Healers: cura AoE do plugin"},
-  {"btn": "LT×2+↑", "funcao": "Buff de burst (Presence of Mind, Chain Stratagem, Searing Light, Devilment; PLD: Fight or Flight no LT+A)"},
+  {"btn": "LT+A", "funcao": "Healers: cura ST principal (sem plugin: Cure II, Lustrate; na barra do plugin: Cure, Physick)"},
+  {"btn": "RT+A", "funcao": "Healers: cura AoE principal (sem plugin: Medica III, Concitation; na barra do plugin: Medica, Concitation)"},
+  {"btn": "LT×2+↑", "funcao": "Buff de burst (Presence of Mind, Chain Stratagem, Searing Light, Devilment; PLD: Fight or Flight no LT+↑)"},
   {"btn": "LT×2+A", "funcao": "GCD extra/proc (Glare IV, Ruin II, Ruin IV, Shield Lob, Last Dance)"},
   {"btn": "LT×2+X", "funcao": "Swiftcast (PLD: Provoke; DNC: Closed Position)"},
   {"btn": "LT×2+Y", "funcao": "Raise (PLD: Shirk)"},
-  {"btn": "RT×2+A", "funcao": "Mobilidade (Aetherial Shift, Expedient, En Avant; PLD: Intervene no RT+←, porque também é dano no burst)"},
+  {"btn": "RT×2+A", "funcao": "Mobilidade (Aetherial Shift, Expedient, En Avant; PLD: Intervene no RT+←, porque também é dano no burst). Na barra do plugin dos healers, o avanço fica no RT+←"},
   {"btn": "RT×2+↑", "funcao": "Anti-knockback (Surecast / Arm's Length; PLD: Arm's Length no LT×2+↑)"},
   {"btn": "RT×2+B", "funcao": "Mitigação de grupo da role (Addle, Shield Samba; PLD: Reprisal no RT×2+←)"},
+  {"btn": "RT×2+←", "funcao": "Recuperação (Lucid Dreaming, Second Wind; PLD: Reprisal)"},
   {"btn": "RT+A / RT×2", "funcao": "Tanks: toda a defesa no RT. Mitigação curta no RT+A (Holy Sheltron); no RT×2, as pessoais nos botões e as de grupo/aliado nas setas"},
   {"btn": "LT→RT / RT→LT", "funcao": "Hold compartilhado: Sprint, Limit Break, Duty Actions, montaria, Teleport, Return"}
  ],
  "notas": [
   "Poção de atributo (tincture) é diferente por job, então não cabe no Hold compartilhado; use os slots livres do SMN/DNC se quiser.",
   "Occult Crescent: as Phantom Actions I–V são separadas dos Duty Actions; dá para colocá-las nos slots livres do RT→LT."
- ]
+ ],
+ "modo_plugin": {
+  "titulo": "Barra do plugin (Set 5)",
+  "texto": [
+   "É a barra principal do modo plugin. Cada botão que o plugin já faz sozinho dá lugar ao que está no mesmo botão do toque duplo. Fica o que você ainda aperta à mão: emergência e preparo antes do dano.",
+   "Iguais nos dois modos: LT+X (rotação ST) e RT+X (rotação AoE). Nos healers, LT+A e RT+A viram os botões de cura do plugin (Cure/Medica, Physick/Concitation).",
+   "O que não coube no mesmo botão: Temperance e Fey Illumination no RT+Y; avanço no RT+← (Aetherial Shift, Expedient, Intervene); Provoke no LT+←; Swiftcast do SMN no LT+A. Guardian, Bulwark, Reprisal e Provoke continuam também no toque duplo."
+  ]
+ },
+ "menu": {
+  "titulo": "Menu de barras normais (mouse)",
+  "intro": "Três barras normais compartilhadas, operadas com o mouse: a barra 10 fica sempre visível (doca) e abre a barra 9 (jobs) ou a barra 8 (modo). Cada menu fecha quando você escolhe um item.",
+  "passos": [
+   "Character Configuration → Hotbar Settings: marque as barras 8, 9 e 10 como compartilhadas (Shared) e deixe a 10 visível. Se essas barras já estiverem em uso, troque os números nos macros.",
+   "Em HUD Layout, posicione a 9 e a 8 ao lado da doca e escolha o formato de cada uma (por exemplo, 1×4 em coluna). Enquanto monta, desmarque a opção de esconder slots vazios.",
+   "Crie cada macro em User Macros (aba Shared, para valer em todos os personagens, ou Individual) e arraste para a barra indicada. O jogo não aceita colocar macros na barra por comando.",
+   "Feche os menus uma vez com /hotbar display 9 off e /hotbar display 8 off.",
+   "Opcional, para o controle: arraste Plugin ligado e Plugin desligado para slots livres do Hold (por exemplo RT→LT + → e RT→LT + ←)."
+  ],
+  "barras": [
+   {"numero": 10, "nome": "Doca", "conteudo": "Jobs, Modo"},
+   {"numero": 9, "nome": "Jobs", "conteudo": "Paladin, White Mage, Scholar, Summoner"},
+   {"numero": 8, "nome": "Modo", "conteudo": "Plugin ligado, Plugin desligado"}
+  ],
+  "macros": [
+   {
+    "barra": 10,
+    "nome": "Jobs",
+    "linhas": [
+     "/hotbar display 8 off",
+     "/hotbar display 9"
+    ],
+    "nota": "Abre ou fecha a barra 9. Escolha o ícone no editor de macro."
+   },
+   {
+    "barra": 10,
+    "nome": "Modo",
+    "linhas": [
+     "/hotbar display 9 off",
+     "/hotbar display 8"
+    ],
+    "nota": "Abre ou fecha a barra 8."
+   },
+   {
+    "barra": 9,
+    "nome": "Paladin",
+    "linhas": [
+     "/micon \"Soul of the Paladin\" item",
+     "/gs change 1",
+     "/hotbar display 9 off"
+    ]
+   },
+   {
+    "barra": 9,
+    "nome": "White Mage",
+    "linhas": [
+     "/micon \"Soul of the White Mage\" item",
+     "/gs change 5",
+     "/hotbar display 9 off"
+    ]
+   },
+   {
+    "barra": 9,
+    "nome": "Scholar",
+    "linhas": [
+     "/micon \"Soul of the Scholar\" item",
+     "/gs change 6",
+     "/hotbar display 9 off"
+    ]
+   },
+   {
+    "barra": 9,
+    "nome": "Summoner",
+    "linhas": [
+     "/micon \"Soul of the Summoner\" item",
+     "/gs change 20",
+     "/hotbar display 9 off"
+    ]
+   },
+   {
+    "barra": 8,
+    "nome": "Plugin ligado",
+    "linhas": [
+     "/wrath combo on",
+     "/chotbar change 5",
+     "/hotbar display 8 off"
+    ],
+    "nota": "Liga o WrathCombo e mostra a barra do plugin (Set 5)."
+   },
+   {
+    "barra": 8,
+    "nome": "Plugin desligado",
+    "linhas": [
+     "/wrath combo off",
+     "/chotbar change 1",
+     "/hotbar display 8 off"
+    ],
+    "nota": "Desliga o WrathCombo e volta para a barra principal (Set 1)."
+   }
+  ],
+  "notas": [
+   "Gearsets: 1 Paladin, 5 White Mage, 6 Scholar, 20 Summoner. Para o Dancer, copie um macro de job e troque o cristal (Soul of the Dancer) e o número.",
+   "Para trocar também o layout de HUD, acrescente /hudlayout N (1 a 4) no macro do job.",
+   "Trocar de job não muda o modo: se a barra não vier no modo certo, use Plugin ligado ou Plugin desligado.",
+   "São dois botões porque macros não têm condição (se ligado, então...).",
+   "Ainda não testado no jogo: /wrath dentro de macro e /chotbar change em combate."
+  ]
+ }
 }

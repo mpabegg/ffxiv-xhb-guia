@@ -1,12 +1,15 @@
-# SMN: Sets 1 e 2 (rode no SMN, nível 100)
+# SMN: Sets 1, 2 e 5 (rode no SMN, nível 100)
 # Cole cada bloco em uma macro do jogo (User Macros) e execute em ordem.
-# Os dois primeiros comandos de remove apagam os Sets 1 e 2 atuais deste job.
+# Os comandos de remove apagam os Sets 1, 2 e 5 atuais deste job.
+# Set 1 = barra principal (sem plugin), Set 2 = toque duplo, Set 5 = barra do plugin.
 
 ===== Macro 1/3 =====
 /chotbar share 1 off
 /chotbar share 2 off
+/chotbar share 5 off
 /chotbar remove 1 all
 /chotbar remove 2 all
+/chotbar remove 5 all
 /chotbar set "Ruin III" 1 LAL
 /chotbar set "Gemshine" 1 LAU
 /chotbar set "Necrotize" 1 LAR
@@ -16,10 +19,10 @@
 /chotbar set "Summon Titan II" 1 LDD
 /chotbar set "Summon Garuda II" 1 LDL
 /chotbar set "Tri-disaster" 1 RAL
-/chotbar set "Precious Brilliance" 1 RAU
-/chotbar set "Painflare" 1 RAR
 
 ===== Macro 2/3 =====
+/chotbar set "Precious Brilliance" 1 RAU
+/chotbar set "Painflare" 1 RAR
 /chotbar set "Energy Siphon" 1 RAD
 /chotbar set "Enkindle Bahamut" 1 RDU
 /chotbar set "Astral Flow" 1 RDR
@@ -33,8 +36,18 @@
 /chotbar set "Sleep" 2 LDD
 /chotbar set "Lux Solaris" 2 RAU
 /chotbar set "Addle" 2 RAR
-/chotbar set "Lucid Dreaming" 2 RAD
-/chotbar set "Surecast" 2 RDU
 
 ===== Macro 3/3 =====
+/chotbar set "Surecast" 2 RDU
 /chotbar set "Summon Carbuncle" 2 RDD
+/chotbar set "Lucid Dreaming" 2 RDL
+/chotbar set "Ruin III" 5 LAL
+/chotbar set "Resurrection" 5 LAU
+/chotbar set "Physick" 5 LAR
+/chotbar set "Swiftcast" 5 LAD
+/chotbar set "Sleep" 5 LDD
+/chotbar set "Tri-disaster" 5 RAL
+/chotbar set "Addle" 5 RAR
+/chotbar set "Surecast" 5 RDU
+/chotbar set "Summon Carbuncle" 5 RDD
+/chotbar set "Radiant Aegis" 5 RDL

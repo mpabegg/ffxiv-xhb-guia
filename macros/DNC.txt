@@ -1,12 +1,15 @@
-# DNC: Sets 1 e 2 (rode no DNC, nível 100)
+# DNC: Sets 1, 2 e 5 (rode no DNC, nível 100)
 # Cole cada bloco em uma macro do jogo (User Macros) e execute em ordem.
-# Os dois primeiros comandos de remove apagam os Sets 1 e 2 atuais deste job.
+# Os comandos de remove apagam os Sets 1, 2 e 5 atuais deste job.
+# Set 1 = barra principal (sem plugin), Set 2 = toque duplo, Set 5 = barra do plugin.
 
-===== Macro 1/3 =====
+===== Macro 1/4 =====
 /chotbar share 1 off
 /chotbar share 2 off
+/chotbar share 5 off
 /chotbar remove 1 all
 /chotbar remove 2 all
+/chotbar remove 5 all
 /chotbar set "Cascade" 1 LAL
 /chotbar set "Fountain" 1 LAU
 /chotbar set "Reverse Cascade" 1 LAR
@@ -16,28 +19,42 @@
 /chotbar set "Standard Step" 1 LDD
 /chotbar set "Saber Dance" 1 LDL
 /chotbar set "Windmill" 1 RAL
+
+===== Macro 2/4 =====
 /chotbar set "Bladeshower" 1 RAU
 /chotbar set "Rising Windmill" 1 RAR
-
-===== Macro 2/3 =====
 /chotbar set "Bloodshower" 1 RAD
 /chotbar set "Fan Dance II" 1 RDU
 /chotbar set "Fan Dance IV" 1 RDR
 /chotbar set "Technical Step" 1 RDD
 /chotbar set "Starfall Dance" 1 RDL
 /chotbar set "Closed Position" 2 LAL
+/chotbar set "Flourish" 2 LAR
 /chotbar set "Last Dance" 2 LAD
 /chotbar set "Devilment" 2 LDU
 /chotbar set "Foot Graze" 2 LDR
 /chotbar set "Leg Graze" 2 LDD
 /chotbar set "Head Graze" 2 LDL
-/chotbar set "Flourish" 2 RAL
 /chotbar set "Curing Waltz" 2 RAU
+
+===== Macro 3/4 =====
 /chotbar set "Shield Samba" 2 RAR
 /chotbar set "En Avant" 2 RAD
-
-===== Macro 3/3 =====
 /chotbar set "Arm's Length" 2 RDU
 /chotbar set "Peloton" 2 RDR
 /chotbar set "Improvisation" 2 RDD
 /chotbar set "Second Wind" 2 RDL
+/chotbar set "Cascade" 5 LAL
+/chotbar set "Foot Graze" 5 LDR
+/chotbar set "Leg Graze" 5 LDD
+/chotbar set "Head Graze" 5 LDL
+/chotbar set "Windmill" 5 RAL
+/chotbar set "Curing Waltz" 5 RAU
+/chotbar set "Shield Samba" 5 RAR
+/chotbar set "En Avant" 5 RAD
+/chotbar set "Arm's Length" 5 RDU
+
+===== Macro 4/4 =====
+/chotbar set "Peloton" 5 RDR
+/chotbar set "Improvisation" 5 RDD
+/chotbar set "Second Wind" 5 RDL

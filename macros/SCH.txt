@@ -1,25 +1,28 @@
-# SCH: Sets 1 e 2 (rode no SCH, nível 100)
+# SCH: Sets 1, 2 e 5 (rode no SCH, nível 100)
 # Cole cada bloco em uma macro do jogo (User Macros) e execute em ordem.
-# Os dois primeiros comandos de remove apagam os Sets 1 e 2 atuais deste job.
+# Os comandos de remove apagam os Sets 1, 2 e 5 atuais deste job.
+# Set 1 = barra principal (sem plugin), Set 2 = toque duplo, Set 5 = barra do plugin.
 
-===== Macro 1/3 =====
+===== Macro 1/4 =====
 /chotbar share 1 off
 /chotbar share 2 off
+/chotbar share 5 off
 /chotbar remove 1 all
 /chotbar remove 2 all
+/chotbar remove 5 all
 /chotbar set "Broil IV" 1 LAL
 /chotbar set "Biolysis" 1 LAU
 /chotbar set "Adloquium" 1 LAR
-/chotbar set "Physick" 1 LAD
-/chotbar set "Lustrate" 1 LDU
+/chotbar set "Lustrate" 1 LAD
+/chotbar set "Physick" 1 LDU
 /chotbar set "Aetherpact" 1 LDR
 /chotbar set "Protraction" 1 LDD
 /chotbar set "Excogitation" 1 LDL
 /chotbar set "Art of War II" 1 RAL
+
+===== Macro 2/4 =====
 /chotbar set "Baneful Impaction" 1 RAU
 /chotbar set "Indomitability" 1 RAR
-
-===== Macro 2/3 =====
 /chotbar set "Concitation" 1 RAD
 /chotbar set "Fey Blessing" 1 RDU
 /chotbar set "Sacred Soil" 1 RDR
@@ -31,15 +34,33 @@
 /chotbar set "Ruin II" 2 LAD
 /chotbar set "Chain Stratagem" 2 LDU
 /chotbar set "Deployment Tactics" 2 LDR
-/chotbar set "Emergency Tactics" 2 LDD
+/chotbar set "Energy Drain" 2 LDD
 /chotbar set "Recitation" 2 LDL
+
+===== Macro 3/4 =====
 /chotbar set "Fey Illumination" 2 RAL
 /chotbar set "Consolation" 2 RAU
-
-===== Macro 3/3 =====
 /chotbar set "Seraphism" 2 RAR
 /chotbar set "Expedient" 2 RAD
 /chotbar set "Surecast" 2 RDU
 /chotbar set "Aetherflow" 2 RDR
 /chotbar set "Summon Eos" 2 RDD
 /chotbar set "Lucid Dreaming" 2 RDL
+/chotbar set "Broil IV" 5 LAL
+/chotbar set "Resurrection" 5 LAU
+/chotbar set "Adloquium" 5 LAR
+/chotbar set "Physick" 5 LAD
+/chotbar set "Lustrate" 5 LDU
+/chotbar set "Deployment Tactics" 5 LDR
+/chotbar set "Protraction" 5 LDD
+
+===== Macro 4/4 =====
+/chotbar set "Excogitation" 5 LDL
+/chotbar set "Art of War II" 5 RAL
+/chotbar set "Fey Illumination" 5 RAU
+/chotbar set "Seraphism" 5 RAR
+/chotbar set "Concitation" 5 RAD
+/chotbar set "Surecast" 5 RDU
+/chotbar set "Sacred Soil" 5 RDR
+/chotbar set "Whispering Dawn" 5 RDD
+/chotbar set "Expedient" 5 RDL

@@ -44,18 +44,7 @@
       "icon": "2646.png",
       "type": "GCD",
       "role": false,
-      "desc": "Deals unaspected damage with a potency of 350.",
-      "anchor": "Rotação ST"
-     },
-     "LT_A": {
-      "lvl": 2,
-      "versions": [],
-      "name": "Cure",
-      "icon": "405.png",
-      "type": "GCD",
-      "role": false,
-      "desc": "Restores target's HP.",
-      "anchor": "Cura ST"
+      "desc": "Deals unaspected damage with a potency of 350."
      },
      "LT_Y": {
       "lvl": 4,
@@ -91,6 +80,15 @@
       "role": false,
       "desc": "Restores target's HP."
      },
+     "LT_A": {
+      "lvl": 30,
+      "versions": [],
+      "name": "Cure II",
+      "icon": "406.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Restores target's HP."
+     },
      "LT_U": {
       "lvl": 60,
       "versions": [],
@@ -110,10 +108,10 @@
       "desc": "Grants healing over time effect to target."
      },
      "LT_D": {
-      "lvl": 30,
+      "lvl": 2,
       "versions": [],
-      "name": "Cure II",
-      "icon": "406.png",
+      "name": "Cure",
+      "icon": "405.png",
       "type": "GCD",
       "role": false,
       "desc": "Restores target's HP."
@@ -145,18 +143,7 @@
       "icon": "2647.png",
       "type": "GCD",
       "role": false,
-      "desc": "Deals unaspected damage with a potency of 150 to all nearby enemies.",
-      "anchor": "Rotação AoE"
-     },
-     "RT_A": {
-      "lvl": 10,
-      "versions": [],
-      "name": "Medica",
-      "icon": "408.png",
-      "type": "GCD",
-      "role": false,
-      "desc": "Restores own HP and the HP of all nearby party members.",
-      "anchor": "Cura AoE"
+      "desc": "Deals unaspected damage with a potency of 150 to all nearby enemies."
      },
      "RT_Y": {
       "lvl": 74,
@@ -172,6 +159,26 @@
       "versions": [],
       "name": "Afflatus Rapture",
       "icon": "2643.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Restores own HP and the HP of all nearby party members."
+     },
+     "RT_A": {
+      "lvl": 50,
+      "versions": [
+       {
+        "lvl": 50,
+        "name": "Medica II",
+        "icon": "409.png"
+       },
+       {
+        "lvl": 96,
+        "name": "Medica III",
+        "icon": "2127.png"
+       }
+      ],
+      "name": "Medica III",
+      "icon": "2127.png",
       "type": "GCD",
       "role": false,
       "desc": "Restores own HP and the HP of all nearby party members."
@@ -195,33 +202,22 @@
       "desc": "Envelops a designated area in a veil of succor, granting healing over time to self and any party members who enter."
      },
      "RT_D": {
-      "lvl": 50,
-      "versions": [
-       {
-        "lvl": 50,
-        "name": "Medica II",
-        "icon": "409.png"
-       },
-       {
-        "lvl": 96,
-        "name": "Medica III",
-        "icon": "2127.png"
-       }
-      ],
-      "name": "Medica III",
-      "icon": "2127.png",
+      "lvl": 10,
+      "versions": [],
+      "name": "Medica",
+      "icon": "408.png",
       "type": "GCD",
       "role": false,
       "desc": "Restores own HP and the HP of all nearby party members."
      },
      "RT_L": {
-      "lvl": 80,
+      "lvl": 56,
       "versions": [],
-      "name": "Temperance",
-      "icon": "2645.png",
+      "name": "Assize",
+      "icon": "2634.png",
       "type": "oGCD",
       "role": false,
-      "desc": "Increases healing magic potency by 20%, while reducing damage taken by self and all party members within a radius of 50 yalms by 10%."
+      "desc": "Deals unaspected damage with a potency of 400 to all nearby enemies."
      }
     },
     "duplo": {
@@ -298,13 +294,13 @@
       "desc": "Reduces damage taken by a party member or self by 15%."
      },
      "RT_X": {
-      "lvl": 56,
+      "lvl": 80,
       "versions": [],
-      "name": "Assize",
-      "icon": "2634.png",
+      "name": "Temperance",
+      "icon": "2645.png",
       "type": "oGCD",
       "role": false,
-      "desc": "Deals unaspected damage with a potency of 400 to all nearby enemies."
+      "desc": "Increases healing magic potency by 20%, while reducing damage taken by self and all party members within a radius of 50 yalms by 10%."
      },
      "RT_Y": {
       "lvl": 100,
@@ -369,6 +365,198 @@
       "role": true,
       "desc": "Gradually restores own MP."
      }
+    },
+    "plugin": {
+     "LT_X": {
+      "lvl": 1,
+      "versions": [
+       {
+        "lvl": 1,
+        "name": "Stone",
+        "icon": "403.png"
+       },
+       {
+        "lvl": 18,
+        "name": "Stone II",
+        "icon": "404.png"
+       },
+       {
+        "lvl": 54,
+        "name": "Stone III",
+        "icon": "2631.png"
+       },
+       {
+        "lvl": 64,
+        "name": "Stone IV",
+        "icon": "2637.png"
+       },
+       {
+        "lvl": 72,
+        "name": "Glare",
+        "icon": "2642.png"
+       },
+       {
+        "lvl": 82,
+        "name": "Glare III",
+        "icon": "2646.png"
+       }
+      ],
+      "name": "Glare III",
+      "icon": "2646.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Deals unaspected damage with a potency of 350.",
+      "anchor": "Rotação ST"
+     },
+     "LT_Y": {
+      "lvl": 12,
+      "versions": [],
+      "name": "Raise",
+      "icon": "411.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Resurrects target to a weakened state."
+     },
+     "LT_B": {
+      "lvl": 10,
+      "versions": [],
+      "name": "Esuna",
+      "icon": "884.png",
+      "type": "GCD",
+      "role": true,
+      "desc": "Removes a single detrimental effect from target."
+     },
+     "LT_A": {
+      "lvl": 2,
+      "versions": [],
+      "name": "Cure",
+      "icon": "405.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Restores target's HP.",
+      "anchor": "Cura ST"
+     },
+     "LT_U": {
+      "lvl": 60,
+      "versions": [],
+      "name": "Tetragrammaton",
+      "icon": "2633.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Restores target's HP."
+     },
+     "LT_R": {
+      "lvl": 35,
+      "versions": [],
+      "name": "Regen",
+      "icon": "2628.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Grants healing over time effect to target."
+     },
+     "LT_D": {
+      "lvl": 48,
+      "versions": [],
+      "name": "Rescue",
+      "icon": "890.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Instantly draws target party member to your side. Cannot be used outside of combat or when target is suffering from certain enfeeblements."
+     },
+     "LT_L": {
+      "lvl": 50,
+      "versions": [],
+      "name": "Benediction",
+      "icon": "2627.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Restores all of a target's HP."
+     },
+     "RT_X": {
+      "lvl": 45,
+      "versions": [
+       {
+        "lvl": 45,
+        "name": "Holy",
+        "icon": "2629.png"
+       },
+       {
+        "lvl": 82,
+        "name": "Holy III",
+        "icon": "2647.png"
+       }
+      ],
+      "name": "Holy III",
+      "icon": "2647.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Deals unaspected damage with a potency of 150 to all nearby enemies.",
+      "anchor": "Rotação AoE"
+     },
+     "RT_Y": {
+      "lvl": 80,
+      "versions": [],
+      "name": "Temperance",
+      "icon": "2645.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Increases healing magic potency by 20%, while reducing damage taken by self and all party members within a radius of 50 yalms by 10%."
+     },
+     "RT_B": {
+      "lvl": 40,
+      "versions": [],
+      "name": "Cure III",
+      "icon": "407.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Restores own or target party member's HP and all party members nearby target."
+     },
+     "RT_A": {
+      "lvl": 10,
+      "versions": [],
+      "name": "Medica",
+      "icon": "408.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Restores own HP and the HP of all nearby party members.",
+      "anchor": "Cura AoE"
+     },
+     "RT_U": {
+      "lvl": 44,
+      "versions": [],
+      "name": "Surecast",
+      "icon": "869.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Spells can be cast without interruption."
+     },
+     "RT_R": {
+      "lvl": 52,
+      "versions": [],
+      "name": "Asylum",
+      "icon": "2632.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Envelops a designated area in a veil of succor, granting healing over time to self and any party members who enter."
+     },
+     "RT_D": {
+      "lvl": 90,
+      "versions": [],
+      "name": "Liturgy of the Bell",
+      "icon": "2649.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Places a healing blossom at the designated location and grants 5 stacks of Liturgy of the Bell to self."
+     },
+     "RT_L": {
+      "lvl": 40,
+      "versions": [],
+      "name": "Aetherial Shift",
+      "icon": "2125.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Quickly dash 15 yalms forward."
+     }
     }
    },
    "cut": [
@@ -423,18 +611,7 @@
       "icon": "2875.png",
       "type": "GCD",
       "role": false,
-      "desc": "Deals unaspected damage with a potency of 320.",
-      "anchor": "Rotação ST"
-     },
-     "LT_A": {
-      "lvl": 4,
-      "versions": [],
-      "name": "Physick",
-      "icon": "518.png",
-      "type": "GCD",
-      "role": false,
-      "desc": "Restores target's HP.",
-      "anchor": "Cura ST"
+      "desc": "Deals unaspected damage with a potency of 320."
      },
      "LT_Y": {
       "lvl": 2,
@@ -470,12 +647,21 @@
       "role": false,
       "desc": "Restores target's HP."
      },
-     "LT_U": {
+     "LT_A": {
       "lvl": 45,
       "versions": [],
       "name": "Lustrate",
       "icon": "2805.png",
       "type": "oGCD",
+      "role": false,
+      "desc": "Restores target's HP."
+     },
+     "LT_U": {
+      "lvl": 4,
+      "versions": [],
+      "name": "Physick",
+      "icon": "518.png",
+      "type": "GCD",
       "role": false,
       "desc": "Restores target's HP."
      },
@@ -524,8 +710,25 @@
       "icon": "2876.png",
       "type": "GCD",
       "role": false,
-      "desc": "Deals unaspected damage with a potency of 180 to all nearby enemies.",
-      "anchor": "Rotação AoE"
+      "desc": "Deals unaspected damage with a potency of 180 to all nearby enemies."
+     },
+     "RT_Y": {
+      "lvl": 92,
+      "versions": [],
+      "name": "Baneful Impaction",
+      "icon": "2879.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Deals unaspected damage over time to target and all enemies nearby it."
+     },
+     "RT_B": {
+      "lvl": 52,
+      "versions": [],
+      "name": "Indomitability",
+      "icon": "2806.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Restores own HP and the HP of all nearby party members."
      },
      "RT_A": {
       "lvl": 35,
@@ -544,25 +747,6 @@
       "name": "Concitation",
       "icon": "2880.png",
       "type": "GCD",
-      "role": false,
-      "desc": "Restores own HP and the HP of all nearby party members.",
-      "anchor": "Cura AoE"
-     },
-     "RT_Y": {
-      "lvl": 92,
-      "versions": [],
-      "name": "Baneful Impaction",
-      "icon": "2879.png",
-      "type": "oGCD",
-      "role": false,
-      "desc": "Deals unaspected damage over time to target and all enemies nearby it."
-     },
-     "RT_B": {
-      "lvl": 52,
-      "versions": [],
-      "name": "Indomitability",
-      "icon": "2806.png",
-      "type": "oGCD",
       "role": false,
       "desc": "Restores own HP and the HP of all nearby party members."
      },
@@ -659,13 +843,13 @@
       "desc": "Extends Galvanize effect cast on self or target party member to other nearby party members."
      },
      "LT_D": {
-      "lvl": 58,
+      "lvl": 45,
       "versions": [],
-      "name": "Emergency Tactics",
-      "icon": "2809.png",
+      "name": "Energy Drain",
+      "icon": "514.png",
       "type": "oGCD",
       "role": false,
-      "desc": "Transforms the next Galvanize and Catalyze statuses into HP recovery equaling the amount of damage reduction intended for the barrier."
+      "desc": "Deals unaspected damage with a potency of 100."
      },
      "LT_L": {
       "lvl": 74,
@@ -748,10 +932,208 @@
       "role": true,
       "desc": "Gradually restores own MP."
      }
+    },
+    "plugin": {
+     "LT_X": {
+      "lvl": 1,
+      "versions": [
+       {
+        "lvl": 1,
+        "name": "Ruin",
+        "icon": "501.png"
+       },
+       {
+        "lvl": 54,
+        "name": "Broil",
+        "icon": "2807.png"
+       },
+       {
+        "lvl": 64,
+        "name": "Broil II",
+        "icon": "2814.png"
+       },
+       {
+        "lvl": 72,
+        "name": "Broil III",
+        "icon": "2821.png"
+       },
+       {
+        "lvl": 82,
+        "name": "Broil IV",
+        "icon": "2875.png"
+       }
+      ],
+      "name": "Broil IV",
+      "icon": "2875.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Deals unaspected damage with a potency of 320.",
+      "anchor": "Rotação ST"
+     },
+     "LT_Y": {
+      "lvl": 12,
+      "versions": [],
+      "name": "Resurrection",
+      "icon": "511.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Resurrects target to a weakened state."
+     },
+     "LT_B": {
+      "lvl": 30,
+      "versions": [],
+      "name": "Adloquium",
+      "icon": "2801.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Restores target's HP."
+     },
+     "LT_A": {
+      "lvl": 4,
+      "versions": [],
+      "name": "Physick",
+      "icon": "518.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Restores target's HP.",
+      "anchor": "Cura ST"
+     },
+     "LT_U": {
+      "lvl": 45,
+      "versions": [],
+      "name": "Lustrate",
+      "icon": "2805.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Restores target's HP."
+     },
+     "LT_R": {
+      "lvl": 56,
+      "versions": [],
+      "name": "Deployment Tactics",
+      "icon": "2808.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Extends Galvanize effect cast on self or target party member to other nearby party members."
+     },
+     "LT_D": {
+      "lvl": 86,
+      "versions": [],
+      "name": "Protraction",
+      "icon": "2877.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Increases maximum HP of a party member or self by 10% and restores the amount increased."
+     },
+     "LT_L": {
+      "lvl": 62,
+      "versions": [],
+      "name": "Excogitation",
+      "icon": "2813.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Grants self or target party member the effect of Excogitation, restoring HP when member's HP falls to 50% or below, or upon effect duration expiration."
+     },
+     "RT_X": {
+      "lvl": 46,
+      "versions": [
+       {
+        "lvl": 46,
+        "name": "Art of War",
+        "icon": "2819.png"
+       },
+       {
+        "lvl": 82,
+        "name": "Art of War II",
+        "icon": "2876.png"
+       }
+      ],
+      "name": "Art of War II",
+      "icon": "2876.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Deals unaspected damage with a potency of 180 to all nearby enemies.",
+      "anchor": "Rotação AoE"
+     },
+     "RT_Y": {
+      "lvl": 40,
+      "versions": [],
+      "name": "Fey Illumination",
+      "icon": "2853.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Orders faerie to execute Fey Illumination. If Seraph is summoned, orders her to execute Seraphic Illumination."
+     },
+     "RT_B": {
+      "lvl": 100,
+      "versions": [],
+      "name": "Seraphism",
+      "icon": "2881.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Gradually restores the HP of self and all party members within a radius of 50 yalms."
+     },
+     "RT_A": {
+      "lvl": 35,
+      "versions": [
+       {
+        "lvl": 35,
+        "name": "Succor",
+        "icon": "2802.png"
+       },
+       {
+        "lvl": 96,
+        "name": "Concitation",
+        "icon": "2880.png"
+       }
+      ],
+      "name": "Concitation",
+      "icon": "2880.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Restores own HP and the HP of all nearby party members.",
+      "anchor": "Cura AoE"
+     },
+     "RT_U": {
+      "lvl": 44,
+      "versions": [],
+      "name": "Surecast",
+      "icon": "869.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Spells can be cast without interruption."
+     },
+     "RT_R": {
+      "lvl": 50,
+      "versions": [],
+      "name": "Sacred Soil",
+      "icon": "2804.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Creates a designated area in which party members will only suffer 90% of all damage inflicted."
+     },
+     "RT_D": {
+      "lvl": 20,
+      "versions": [],
+      "name": "Whispering Dawn",
+      "icon": "2852.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Orders faerie to execute Whispering Dawn. If Seraph is summoned, orders her to execute Angel's Whisper."
+     },
+     "RT_L": {
+      "lvl": 90,
+      "versions": [],
+      "name": "Expedient",
+      "icon": "2878.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Grants Expedience and Desperate Measures to all nearby party members."
+     }
     }
    },
    "cut": [
-    "Energy Drain",
+    "Emergency Tactics",
     "Dissipation",
     "Rescue",
     "Repose"
@@ -795,8 +1177,7 @@
       "icon": "2682.png",
       "type": "GCD",
       "role": false,
-      "desc": "Deals unaspected damage with a potency of 400.",
-      "anchor": "Rotação ST"
+      "desc": "Deals unaspected damage with a potency of 400."
      },
      "LT_Y": {
       "lvl": 6,
@@ -954,8 +1335,7 @@
       "icon": "2763.png",
       "type": "GCD",
       "role": false,
-      "desc": "Deals unaspected damage with a potency of 120 to target and all enemies nearby it.",
-      "anchor": "Rotação AoE"
+      "desc": "Deals unaspected damage with a potency of 120 to target and all enemies nearby it."
      },
      "RT_Y": {
       "lvl": 26,
@@ -1094,7 +1474,25 @@
       "role": true,
       "desc": "Lowers target's physical damage dealt by 5% and magic damage dealt by 10%."
      },
-     "RT_A": {
+     "RT_U": {
+      "lvl": 44,
+      "versions": [],
+      "name": "Surecast",
+      "icon": "869.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Spells can be cast without interruption."
+     },
+     "RT_D": {
+      "lvl": 2,
+      "versions": [],
+      "name": "Summon Carbuncle",
+      "icon": "516.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Summons Carbuncle to your side."
+     },
+     "RT_L": {
       "lvl": 14,
       "versions": [],
       "name": "Lucid Dreaming",
@@ -1102,6 +1500,100 @@
       "type": "oGCD",
       "role": true,
       "desc": "Gradually restores own MP."
+     }
+    },
+    "plugin": {
+     "LT_X": {
+      "lvl": 1,
+      "versions": [
+       {
+        "lvl": 1,
+        "name": "Ruin",
+        "icon": "501.png"
+       },
+       {
+        "lvl": 30,
+        "name": "Ruin II",
+        "icon": "502.png"
+       },
+       {
+        "lvl": 54,
+        "name": "Ruin III",
+        "icon": "2682.png"
+       }
+      ],
+      "name": "Ruin III",
+      "icon": "2682.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Deals unaspected damage with a potency of 400.",
+      "anchor": "Rotação ST"
+     },
+     "LT_Y": {
+      "lvl": 12,
+      "versions": [],
+      "name": "Resurrection",
+      "icon": "511.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Resurrects target to a weakened state."
+     },
+     "LT_B": {
+      "lvl": 4,
+      "versions": [],
+      "name": "Physick",
+      "icon": "518.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Restores target's HP."
+     },
+     "LT_A": {
+      "lvl": 18,
+      "versions": [],
+      "name": "Swiftcast",
+      "icon": "866.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Next spell is cast immediately."
+     },
+     "LT_D": {
+      "lvl": 10,
+      "versions": [],
+      "name": "Sleep",
+      "icon": "871.png",
+      "type": "GCD",
+      "role": true,
+      "desc": "Puts target and all nearby enemies to sleep."
+     },
+     "RT_X": {
+      "lvl": 26,
+      "versions": [
+       {
+        "lvl": 26,
+        "name": "Outburst",
+        "icon": "2698.png"
+       },
+       {
+        "lvl": 74,
+        "name": "Tri-disaster",
+        "icon": "2763.png"
+       }
+      ],
+      "name": "Tri-disaster",
+      "icon": "2763.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Deals unaspected damage with a potency of 120 to target and all enemies nearby it.",
+      "anchor": "Rotação AoE"
+     },
+     "RT_B": {
+      "lvl": 8,
+      "versions": [],
+      "name": "Addle",
+      "icon": "861.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Lowers target's physical damage dealt by 5% and magic damage dealt by 10%."
      },
      "RT_U": {
       "lvl": 44,
@@ -1120,6 +1612,15 @@
       "type": "GCD",
       "role": false,
       "desc": "Summons Carbuncle to your side."
+     },
+     "RT_L": {
+      "lvl": 2,
+      "versions": [],
+      "name": "Radiant Aegis",
+      "icon": "2750.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Orders Carbuncle to execute Radiant Aegis."
      }
     }
    },
@@ -1147,8 +1648,7 @@
       "icon": "158.png",
       "type": "GCD",
       "role": false,
-      "desc": "Delivers an attack with a potency of 220.",
-      "anchor": "Rotação ST"
+      "desc": "Delivers an attack with a potency of 220."
      },
      "LT_Y": {
       "lvl": 4,
@@ -1180,15 +1680,6 @@
       "desc": "Delivers an attack with a potency of 200."
      },
      "LT_A": {
-      "lvl": 2,
-      "versions": [],
-      "name": "Fight or Flight",
-      "icon": "166.png",
-      "type": "oGCD",
-      "role": false,
-      "desc": "Increases damage dealt by 25%."
-     },
-     "LT_U": {
       "lvl": 76,
       "versions": [],
       "name": "Atonement",
@@ -1196,6 +1687,15 @@
       "type": "GCD",
       "role": false,
       "desc": "Delivers an attack with a potency of 460."
+     },
+     "LT_U": {
+      "lvl": 2,
+      "versions": [],
+      "name": "Fight or Flight",
+      "icon": "166.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Increases damage dealt by 25%."
      },
      "LT_R": {
       "lvl": 64,
@@ -1231,8 +1731,7 @@
       "icon": "2511.png",
       "type": "GCD",
       "role": false,
-      "desc": "Delivers an attack with a potency of 120 to all nearby enemies.",
-      "anchor": "Rotação AoE"
+      "desc": "Delivers an attack with a potency of 120 to all nearby enemies."
      },
      "RT_Y": {
       "lvl": 40,
@@ -1487,6 +1986,165 @@
       "role": true,
       "desc": "Reduces damage dealt by nearby enemies by 10%."
      }
+    },
+    "plugin": {
+     "LT_X": {
+      "lvl": 1,
+      "versions": [],
+      "name": "Fast Blade",
+      "icon": "158.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Delivers an attack with a potency of 220.",
+      "anchor": "Rotação ST"
+     },
+     "LT_Y": {
+      "lvl": 48,
+      "versions": [],
+      "name": "Shirk",
+      "icon": "810.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Diverts 25% of enmity to target party member."
+     },
+     "LT_B": {
+      "lvl": 10,
+      "versions": [],
+      "name": "Iron Will",
+      "icon": "2505.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Significantly increases enmity generation."
+     },
+     "LT_A": {
+      "lvl": 15,
+      "versions": [],
+      "name": "Shield Lob",
+      "icon": "164.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Delivers a ranged attack with a potency of 100."
+     },
+     "LT_U": {
+      "lvl": 32,
+      "versions": [],
+      "name": "Arm's Length",
+      "icon": "822.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Nullifies most knockback and draw-in effects."
+     },
+     "LT_R": {
+      "lvl": 58,
+      "versions": [],
+      "name": "Clemency",
+      "icon": "2509.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Restores target's HP."
+     },
+     "LT_D": {
+      "lvl": 12,
+      "versions": [],
+      "name": "Low Blow",
+      "icon": "802.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Stuns target."
+     },
+     "LT_L": {
+      "lvl": 15,
+      "versions": [],
+      "name": "Provoke",
+      "icon": "803.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Gesture threateningly, placing yourself at the top of a target's enmity list while gaining additional enmity."
+     },
+     "RT_X": {
+      "lvl": 6,
+      "versions": [],
+      "name": "Total Eclipse",
+      "icon": "2511.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Delivers an attack with a potency of 120 to all nearby enemies.",
+      "anchor": "Rotação AoE"
+     },
+     "RT_Y": {
+      "lvl": 50,
+      "versions": [],
+      "name": "Hallowed Ground",
+      "icon": "2502.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Renders you impervious to most attacks."
+     },
+     "RT_B": {
+      "lvl": 8,
+      "versions": [],
+      "name": "Rampart",
+      "icon": "801.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Reduces damage taken by 20%."
+     },
+     "RT_A": {
+      "lvl": 35,
+      "versions": [
+       {
+        "lvl": 35,
+        "name": "Sheltron",
+        "icon": "2510.png"
+       },
+       {
+        "lvl": 82,
+        "name": "Holy Sheltron",
+        "icon": "2950.png"
+       }
+      ],
+      "name": "Holy Sheltron",
+      "icon": "2950.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Reduces damage taken by 15%."
+     },
+     "RT_U": {
+      "lvl": 56,
+      "versions": [],
+      "name": "Divine Veil",
+      "icon": "2508.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Creates a barrier around self and all party members near you that absorbs damage equivalent to 10% of your maximum HP."
+     },
+     "RT_R": {
+      "lvl": 70,
+      "versions": [],
+      "name": "Passage of Arms",
+      "icon": "2515.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Increases block rate to 100% and creates a designated area in a cone behind you in which party members will only suffer 85% of all damage inflicted."
+     },
+     "RT_D": {
+      "lvl": 62,
+      "versions": [],
+      "name": "Intervention",
+      "icon": "2512.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Reduces target party member's damage taken by 10%."
+     },
+     "RT_L": {
+      "lvl": 66,
+      "versions": [],
+      "name": "Intervene",
+      "icon": "2520.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Rushes target and delivers an attack with a potency of 150."
+     }
     }
    },
    "cut": [
@@ -1516,8 +2174,7 @@
       "icon": "3451.png",
       "type": "GCD",
       "role": false,
-      "desc": "Delivers an attack with a potency of 220.",
-      "anchor": "Rotação ST"
+      "desc": "Delivers an attack with a potency of 220."
      },
      "LT_Y": {
       "lvl": 2,
@@ -1589,8 +2246,7 @@
       "icon": "3453.png",
       "type": "GCD",
       "role": false,
-      "desc": "Delivers an attack with a potency of 120 to all nearby enemies.",
-      "anchor": "Rotação AoE"
+      "desc": "Delivers an attack with a potency of 120 to all nearby enemies."
      },
      "RT_Y": {
       "lvl": 25,
@@ -1666,6 +2322,15 @@
       "role": false,
       "desc": "Grants you Closed Position and designates a party member as your Dance Partner, allowing you to share the effects of Standard Finish, Curing Waltz, Devilment, a"
      },
+     "LT_B": {
+      "lvl": 72,
+      "versions": [],
+      "name": "Flourish",
+      "icon": "3475.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Grants you the effects of Flourishing Symmetry, Flourishing Flow, Threefold Fan Dance, Fourfold Fan Dance, and Finishing Move Ready."
+     },
      "LT_A": {
       "lvl": 92,
       "versions": [],
@@ -1711,14 +2376,117 @@
       "role": true,
       "desc": "Interrupts the use of a target's action."
      },
-     "RT_X": {
-      "lvl": 72,
+     "RT_Y": {
+      "lvl": 52,
       "versions": [],
-      "name": "Flourish",
-      "icon": "3475.png",
+      "name": "Curing Waltz",
+      "icon": "3468.png",
       "type": "oGCD",
       "role": false,
-      "desc": "Grants you the effects of Flourishing Symmetry, Flourishing Flow, Threefold Fan Dance, Fourfold Fan Dance, and Finishing Move Ready."
+      "desc": "Restores own HP and the HP of all nearby party members."
+     },
+     "RT_B": {
+      "lvl": 56,
+      "versions": [],
+      "name": "Shield Samba",
+      "icon": "3469.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Reduces damage taken by self and nearby party members by 15%."
+     },
+     "RT_A": {
+      "lvl": 50,
+      "versions": [],
+      "name": "En Avant",
+      "icon": "3467.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Quickly dash 10 yalms forward."
+     },
+     "RT_U": {
+      "lvl": 32,
+      "versions": [],
+      "name": "Arm's Length",
+      "icon": "822.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Nullifies most knockback and draw-in effects."
+     },
+     "RT_R": {
+      "lvl": 20,
+      "versions": [],
+      "name": "Peloton",
+      "icon": "844.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Increases movement speed of self and nearby party members."
+     },
+     "RT_D": {
+      "lvl": 80,
+      "versions": [],
+      "name": "Improvisation",
+      "icon": "3477.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Dance to the beat of your own drum, granting Rising Rhythm to self."
+     },
+     "RT_L": {
+      "lvl": 8,
+      "versions": [],
+      "name": "Second Wind",
+      "icon": "821.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Instantly restores own HP."
+     }
+    },
+    "plugin": {
+     "LT_X": {
+      "lvl": 1,
+      "versions": [],
+      "name": "Cascade",
+      "icon": "3451.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Delivers an attack with a potency of 220.",
+      "anchor": "Rotação ST"
+     },
+     "LT_R": {
+      "lvl": 10,
+      "versions": [],
+      "name": "Foot Graze",
+      "icon": "842.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Binds target."
+     },
+     "LT_D": {
+      "lvl": 6,
+      "versions": [],
+      "name": "Leg Graze",
+      "icon": "843.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Afflicts target with Heavy +40%."
+     },
+     "LT_L": {
+      "lvl": 24,
+      "versions": [],
+      "name": "Head Graze",
+      "icon": "848.png",
+      "type": "oGCD",
+      "role": true,
+      "desc": "Interrupts the use of a target's action."
+     },
+     "RT_X": {
+      "lvl": 15,
+      "versions": [],
+      "name": "Windmill",
+      "icon": "3453.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Delivers an attack with a potency of 120 to all nearby enemies.",
+      "anchor": "Rotação AoE"
      },
      "RT_Y": {
       "lvl": 52,

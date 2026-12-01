@@ -16,42 +16,42 @@
   ],
   "manuais": [
    {
-    "btn": "RT×2+A",
+    "btn": "RT+A",
     "acao": "En Avant",
     "texto": "Dash para frente; segure o analógico na direção desejada. O Wrath nunca usa."
    },
    {
-    "btn": "RT×2+↑",
+    "btn": "RT+↑",
     "acao": "Arm's Length",
     "texto": "Antes de knockback; o Wrath não usa."
    },
    {
-    "btn": "RT×2+↓",
+    "btn": "RT+↓",
     "acao": "Improvisation",
     "texto": "Cura em área em momentos sem dano a dar; aperte de novo para o Improvised Finish."
    },
    {
-    "btn": "RT×2+B",
+    "btn": "RT+B",
     "acao": "Shield Samba",
     "texto": "Mitigação do grupo; o RT+X (AoE) não usa sozinho."
    },
    {
-    "btn": "RT×2+Y",
+    "btn": "RT+Y",
     "acao": "Curing Waltz",
     "texto": "Cura em área; o RT+X (AoE) não usa sozinho."
    },
    {
-    "btn": "RT×2+→",
+    "btn": "RT+→",
     "acao": "Peloton",
     "texto": "Fora de combate, para o grupo correr mais rápido."
    },
    {
-    "btn": "LT×2+→",
+    "btn": "LT+→",
     "acao": "Foot Graze",
     "texto": "Prende um add no lugar."
    },
    {
-    "btn": "LT×2+↓",
+    "btn": "LT+↓",
     "acao": "Leg Graze",
     "texto": "Deixa um alvo lento."
    }
@@ -116,7 +116,7 @@
     },
     {
      "acao": "Flourish",
-     "btn": "RT×2+X",
+     "btn": "LT×2+B",
      "nota": "Weave."
     },
     {
@@ -174,7 +174,7 @@
    },
    {
     "acao": "Flourish",
-    "btn": "RT×2+X",
+    "btn": "LT×2+B",
     "regra": "Weave com Devilment em cooldown e sem procs pendentes."
    },
    {
@@ -293,7 +293,7 @@
     },
     {
      "acao": "Flourish",
-     "btn": "RT×2+X",
+     "btn": "LT×2+B",
      "nota": "Weave."
     },
     {
@@ -575,7 +575,7 @@
     },
     {
      "acao": "Flourish",
-     "btn": "RT×2+X",
+     "btn": "LT×2+B",
      "regra": "A cada 60s: dá Symmetry, Flow e Fan Dance III."
     },
     {
@@ -626,7 +626,7 @@
     },
     {
      "acao": "Flourish",
-     "btn": "RT×2+X",
+     "btn": "LT×2+B",
      "regra": "A cada 60s: libera Fan Dance III e IV e os procs."
     },
     {

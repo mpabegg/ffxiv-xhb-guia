@@ -19,44 +19,44 @@
     "texto": "O Simple já usa com 50+ de Oath; aperte à mão antes de um golpe forte."
    },
    {
-    "btn": "RT×2+↑",
+    "btn": "RT+↑",
     "acao": "Divine Veil",
     "texto": "O Simple usa em dano de grupo; apertar à mão é opcional."
    }
   ],
   "manuais": [
    {
-    "btn": "LT×2+B",
+    "btn": "LT+B",
     "acao": "Iron Will",
     "texto": "Ligue antes do pull (stance de tank); o plugin não gerencia."
    },
    {
-    "btn": "LT×2+X",
+    "btn": "LT+←",
     "acao": "Provoke",
     "texto": "Pega o aggro de um add solto ou abre a troca de tank."
    },
    {
-    "btn": "LT×2+Y",
+    "btn": "LT+Y",
     "acao": "Shirk",
     "texto": "Fecha a troca de tank; com Shirk Retargeting vai sozinho para o outro tank."
    },
    {
-    "btn": "RT×2+↓",
+    "btn": "RT+↓",
     "acao": "Intervention",
     "texto": "Escudo em um aliado antes de dano pesado nele."
    },
    {
-    "btn": "RT×2+→",
+    "btn": "RT+→",
     "acao": "Passage of Arms",
     "texto": "Antes de dano em área no grupo; fique parado canalizando."
    },
    {
-    "btn": "LT×2+→",
+    "btn": "LT+→",
     "acao": "Clemency",
     "texto": "Cura de emergência; o plugin não usa."
    },
    {
-    "btn": "RT×2+Y",
+    "btn": "RT+Y",
     "acao": "Hallowed Ground",
     "texto": "Invulnerabilidade quando você vai morrer; o Simple só usa com HP ≤20% ou 5+ adds."
    }
@@ -96,7 +96,7 @@
     },
     {
      "acao": "Fight or Flight",
-     "btn": "LT+A",
+     "btn": "LT+↑",
      "nota": "Weave; libera o Goring Blade."
     },
     {
@@ -156,7 +156,7 @@
     },
     {
      "acao": "Atonement",
-     "btn": "LT+↑",
+     "btn": "LT+A",
      "nota": "Atonement → Supplication → Sepulchre (3 GCDs no mesmo botão)."
     },
     {
@@ -179,7 +179,7 @@
    },
    {
     "acao": "Atonement",
-    "btn": "LT+↑",
+    "btn": "LT+A",
     "regra": "Com Atonement Ready, depois do Riot Blade: Atonement → Supplication → Sepulchre no mesmo botão."
    },
    {
@@ -189,7 +189,7 @@
    },
    {
     "acao": "Fight or Flight",
-    "btn": "LT+A",
+    "btn": "LT+↑",
     "regra": "Weave a cada 60s; libera o Goring Blade."
    },
    {
@@ -283,7 +283,7 @@
    "passos": [
     {
      "acao": "Fight or Flight",
-     "btn": "LT+A",
+     "btn": "LT+↑",
      "nota": "Weave."
     },
     {
@@ -323,7 +323,7 @@
     },
     {
      "acao": "Atonement",
-     "btn": "LT+↑",
+     "btn": "LT+A",
      "nota": "As 3 Atonement."
     },
     {
@@ -448,7 +448,7 @@
  "transformacoes": [
   {
    "acao": "Atonement",
-   "btn": "LT+↑",
+   "btn": "LT+A",
    "vira": "Supplication → Sepulchre",
    "quando": "Em sequência, no mesmo botão."
   },
@@ -508,7 +508,7 @@
     },
     {
      "acao": "Fight or Flight",
-     "btn": "LT+A",
+     "btn": "LT+↑",
      "regra": "No pull e sempre que voltar: aumenta o dano."
     },
     {
@@ -559,7 +559,7 @@
     },
     {
      "acao": "Fight or Flight",
-     "btn": "LT+A",
+     "btn": "LT+↑",
      "regra": "No pull e sempre que voltar; libera o Goring Blade."
     },
     {
@@ -609,7 +609,7 @@
     },
     {
      "acao": "Fight or Flight",
-     "btn": "LT+A",
+     "btn": "LT+↑",
      "regra": "Abre a janela."
     },
     {
@@ -659,12 +659,12 @@
     },
     {
      "acao": "Atonement",
-     "btn": "LT+↑",
+     "btn": "LT+A",
      "regra": "Com Atonement Ready: Atonement → Supplication → Sepulchre (mesmo botão)."
     },
     {
      "acao": "Fight or Flight",
-     "btn": "LT+A",
+     "btn": "LT+↑",
      "regra": "Abre a janela."
     },
     {
@@ -714,12 +714,12 @@
     },
     {
      "acao": "Atonement",
-     "btn": "LT+↑",
+     "btn": "LT+A",
      "regra": "Atonement → Supplication → Sepulchre."
     },
     {
      "acao": "Fight or Flight",
-     "btn": "LT+A",
+     "btn": "LT+↑",
      "regra": "Abre a janela."
     },
     {

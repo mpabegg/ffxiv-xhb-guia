@@ -3,6 +3,7 @@
 Saídas:
   ~/Documents/SND/XHB_Setup.lua          script para Something Need Doing 15+ (job atual ou lista de gearsets)
   macros/<JOB>.txt e macros/Compartilhado.txt  macros nativas (15 linhas cada), nomes do nível 100
+  macros/Menu.txt                        macros do menu de barras normais (data/setup.json → "menu")
 
 Uso: python3 make_macros.py
 """
@@ -19,7 +20,7 @@ SLOT = {
     "L": "DL", "U": "DU", "R": "DR", "D": "DD",
 }
 JOB_IDS = {"WHM": 24, "SCH": 28, "SMN": 27, "PLD": 19, "DNC": 38}
-SETS = {"principal": 1, "duplo": 2}
+SETS = {"principal": 1, "duplo": 2, "plugin": 5}
 SHARED_SET = 3
 ORDER = ["X", "Y", "B", "A", "U", "R", "D", "L"]
 
@@ -74,15 +75,26 @@ def write_macros(path, title, lines, notes):
 
 
 for abbr, _, entries in jobs:
-    lines = ["/chotbar share 1 off", "/chotbar share 2 off", "/chotbar remove 1 all", "/chotbar remove 2 all"]
+    lines = [f"/chotbar share {n} off" for n in SETS.values()] + [f"/chotbar remove {n} all" for n in SETS.values()]
     lines += [f'/chotbar set "{versions[-1][1]}" {set_no} {slot}' for set_no, slot, versions in entries]
-    write_macros(MACRO_DIR / f"{abbr}.txt", f"{abbr}: Sets 1 e 2 (rode no {abbr}, nível 100)", lines,
-                 ["# Os dois primeiros comandos de remove apagam os Sets 1 e 2 atuais deste job."])
+    write_macros(MACRO_DIR / f"{abbr}.txt", f"{abbr}: Sets 1, 2 e 5 (rode no {abbr}, nível 100)", lines,
+                 ["# Os comandos de remove apagam os Sets 1, 2 e 5 atuais deste job.",
+                  "# Set 1 = barra principal (sem plugin), Set 2 = toque duplo, Set 5 = barra do plugin."])
 
 shared_lines = [f"/chotbar share {SHARED_SET} on"]
 shared_lines += [f'/chotbar general "{name}" {SHARED_SET} {slot}' for slot, name in shared]
 write_macros(MACRO_DIR / "Compartilhado.txt", "Set 3 compartilhado (Hold) — basta rodar uma vez, em qualquer job",
              shared_lines, [f"# Arraste à mão (o jogo não aceita menus por comando): {', '.join(skipped_shared)} em RT→LT + A."])
+
+menu = json.loads((ROOT / "data/setup.json").read_text(encoding="utf-8")).get("menu") or {}
+menu_out = ["# Menu de barras normais: um macro por bloco (não rode em sequência).",
+            "# Crie cada um em User Macros e arraste para a barra indicada.", ""]
+for item in menu.get("macros", []):
+    menu_out.append(f"===== Barra {item['barra']}: {item['nome']} =====")
+    menu_out.extend(item["linhas"])
+    menu_out.append("")
+if menu.get("macros"):
+    (MACRO_DIR / "Menu.txt").write_text("\n".join(menu_out), encoding="utf-8")
 
 # ---------------------------------------------------------------- script SND
 job_rows = []
@@ -99,12 +111,12 @@ author: "Gerado por ~/Documents/ffxiv-xhb/make_macros.py"
 version: 1.0.0
 description: |
   Aplica as barras de controle do guia (cross hotbar) com o comando /chotbar do jogo.
-  Jobs: WHM, SCH, SMN, PLD, DNC. Set 1 = barra principal, Set 2 = toque duplo, Set 3 = Hold compartilhado.
+  Jobs: WHM, SCH, SMN, PLD, DNC. Set 1 = barra principal, Set 2 = toque duplo, Set 3 = Hold compartilhado, Set 5 = barra do plugin.
   Use fora de combate. Em nível baixo, cada botão recebe a versão que você já tem (ex.: Stone IV no 70).
   O cliente do jogo precisa estar em inglês (os nomes das ações são em inglês).
 configs:
   ClearJobBars:
-    description: Apaga os Sets 1 e 2 do job antes de aplicar (recomendado, evita sobras de layouts antigos).
+    description: Apaga os Sets 1, 2 e 5 do job antes de aplicar (recomendado, evita sobras de layouts antigos).
     default: true
   SetupShared:
     description: Marca o Set 3 como compartilhado e coloca Sprint, Limit Break, Duty Actions, montaria, Teleport e Return.
@@ -155,7 +167,7 @@ local function ApplyJob()
         return
     end
     local level = Player.Job.Level
-    for _, set in ipairs({{1, 2}}) do
+    for _, set in ipairs({{1, 2, 5}}) do
         Cmd("/chotbar share " .. set .. " off")
         if CFG.clear then Cmd("/chotbar remove " .. set .. " all") end
     end
@@ -173,7 +185,7 @@ local function ApplyJob()
             table.insert(missing, final[2] .. " (Lv " .. entry[3][1][1] .. ")")
         end
     end
-    Say(string.format("%s nível %d: %d botões aplicados nos Sets 1 e 2.", job.abbr, level, applied))
+    Say(string.format("%s nível %d: %d botões aplicados nos Sets 1, 2 e 5.", job.abbr, level, applied))
     if #missing > 0 then
         Say("Ainda não aprendidas, rode de novo quando subir: " .. table.concat(missing, ", "))
     end
