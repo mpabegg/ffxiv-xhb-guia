@@ -348,6 +348,34 @@ html:not(.js) .level-picker, html:not(.js) .faixa-options, html:not(.js) .to-bar
 .beginner-mistakes li::before { content: ""; position: absolute; left: 0; top: .24em; width: 17px; height: 15px; background: var(--y); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .beginner-mistakes li::after { content: "!"; position: absolute; left: 0; top: .24em; width: 17px; height: 15px; padding-top: 3px; text-align: center; font: 900 10px/12px var(--body); color: #080b11; }
 
+/* ---------- macros ---------- */
+.how-to { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 8px 32px; counter-reset: how; }
+.how-to li { counter-increment: how; position: relative; min-height: 24px; padding-left: 36px; color: var(--text-2); line-height: 1.55; }
+.how-to li::before { content: counter(how); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); border-radius: 50%; color: var(--accent); font: 700 12px/1 var(--body); }
+.how-to b { color: var(--text); }
+.macro-set { margin-top: 22px; }
+.macro-count { margin-bottom: 12px; color: var(--text-2); }
+.macro-count b { color: var(--accent); font-size: 17px; }
+.macros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; align-items: start; }
+.macro { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #070a11; transition: border-color .2s; }
+.macro > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line-soft); background: var(--ink-3); }
+.macro h3 { font-size: 17px; }
+.macro.was-copied { border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+.macro.was-copied h3::after { content: " ✓"; color: var(--accent); }
+.macro pre { margin: 0; padding: 12px 16px 14px; overflow-x: auto; font: 12.5px/1.7 ui-monospace, "Cascadia Mono", "JetBrains Mono", "Source Code Pro", Consolas, "DejaVu Sans Mono", monospace; color: var(--text-2); tab-size: 2; }
+.macro code { font: inherit; }
+.macro code b { color: var(--text); font-weight: 600; }
+.copy { flex: none; min-width: 104px; min-height: 34px; padding: 0 14px; border: 1px solid var(--accent); border-radius: 9px; background: var(--accent); color: #080b11; font: 700 13px var(--body); cursor: pointer; transition: filter .15s, background-color .15s, color .15s; }
+.copy:hover { filter: brightness(1.12); }
+.copy.done { background: transparent; color: var(--accent); }
+html:not(.js) .copy { display: none; }
+.copy-buffer { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; }
+.macro-shared { margin-top: 18px; color: var(--text-2); }
+.macro-warning { margin-top: 18px; padding: 12px 16px; border: 1px solid color-mix(in srgb, var(--y) 55%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--y) 9%, var(--ink-2)); line-height: 2; }
+.macro-warning b { color: var(--y); }
+.by-hand { white-space: nowrap; }
+.setup .macros { grid-template-columns: minmax(0, 520px); }
+
 /* ---------- blocos de texto ---------- */
 .blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .block { min-width: 0; padding: 20px 22px; border: 1px solid var(--line-soft); border-radius: var(--radius); background: rgb(17 22 34 / .88); }
@@ -513,6 +541,8 @@ td[data-label="Vira"] .cell-action { flex-wrap: wrap; }
   .block, .block.overview { padding: 16px 14px; }
   .block.cure { padding-left: 10px; padding-right: 10px; }
   .beginner-intro { font-size: 18px; }
+  .macro pre { padding: 10px; font-size: 11.5px; }
+  .macro > header { padding-left: 12px; }
   .lesson { grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 16px 12px 16px 8px; }
   .lesson::before { font-size: 32px; }
   .lesson h3 { font-size: 18px; }
@@ -591,6 +621,10 @@ td[data-label="Vira"] .cell-action { flex-wrap: wrap; }
   .trig, .trig.double, .trig.hold { background: #e6e8ef; color: #10131a; }
   .glyph.dpad { background: #10131a; color: #fff; }
   .blocks { display: block; }
+  .macro { background: #fff; break-inside: avoid; }
+  .macro > header { background: #fff; }
+  .macro pre { white-space: pre-wrap; font-size: 9pt; }
+  .copy { display: none; }
   .level-picker { position: static; box-shadow: none; background: #fff; margin-bottom: 8px; padding: 4px 8px; }
   .level-picker label:has(input:not(:checked)), .faixa-options, .to-bars { display: none; }
   .level-picker .segmented label span { height: 22px; border-radius: 6px; color: #fff; }

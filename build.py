@@ -969,6 +969,125 @@ def levels_section(page: Page, render: "Guide", job: dict,
     return f'{picker}{"".join(panels)}'
 
 
+# ---------------------------------------------------------------- macros
+# Mesma lógica e ordem de make_macros.py (que gera macros/*.txt no nível 100).
+
+GAME_SLOT = {"X": "AL", "Y": "AU", "B": "AR", "A": "AD",
+             "L": "DL", "U": "DU", "R": "DR", "D": "DD"}
+MACRO_ORDER = ("X", "Y", "B", "A", "U", "R", "D", "L")
+MACRO_LINES = 15  # limite de linhas de uma macro do jogo
+SHARED_SET = 3
+
+
+def macro_slots(slots: dict) -> list[tuple[str, str, dict]]:
+    """[(chave do layout, slot do /chotbar, ação)]: LT antes de RT, X Y B A ↑ → ↓ ←."""
+    out = []
+    for key, action in slots.items():
+        side, _, button = key.partition("_")
+        if isinstance(action, dict) and button in GAME_SLOT:
+            out.append((key, ("L" if side == "LT" else "R") + GAME_SLOT[button], action))
+    return sorted(out, key=lambda s: (s[0].split("_")[0], MACRO_ORDER.index(s[0].split("_")[1])))
+
+
+def job_macro(job: dict, level: int) -> tuple[list[str], int, int]:
+    """(linhas, botões que entram, botões ainda não aprendidos) no nível."""
+    lines = ["/chotbar share 1 off", "/chotbar share 2 off",
+             "/chotbar remove 1 all", "/chotbar remove 2 all"]
+    placed = missing = 0
+    sets = obj(job.get("sets"))
+    for number, set_name in enumerate(SETS, 1):  # principal = Set 1, duplo = Set 2
+        for _, slot, action in macro_slots(obj(sets.get(set_name))):
+            shown = at_level(action, level)
+            if shown["locked"]:
+                missing += 1
+                continue
+            lines.append(f'/chotbar set "{text(shown.get("name"))}" {number} {slot}')
+            placed += 1
+    return lines, placed, missing
+
+
+def shared_macro(shared: dict) -> tuple[list[str], list[tuple[str, str]]]:
+    """(linhas do Set 3, [(botão, nome)] que precisam ser arrastados à mão)."""
+    lines = [f"/chotbar share {SHARED_SET} on"]
+    by_hand = []
+    for key, slot, action in macro_slots(shared):
+        name = text(action.get("name"))
+        if text(action.get("type")) == "Geral" and name != "Duty Finder":
+            lines.append(f'/chotbar general "{name}" {SHARED_SET} {slot}')
+        else:
+            side, button = key.split("_")
+            trigger = SHARED_TRIGGERS[0] if side == "LT" else SHARED_TRIGGERS[1]
+            by_hand.append((f"{trigger}+{DPAD.get(button, button)}", name))
+    return lines, by_hand
+
+
+def macro_blocks(lines: list[str]) -> str:
+    chunks = [lines[i:i + MACRO_LINES] for i in range(0, len(lines), MACRO_LINES)]
+    out = []
+    for number, chunk in enumerate(chunks, 1):
+        # o destaque dos nomes é só visual: o texto copiado é exatamente o das linhas
+        code = re.sub(r'"([^"\n]*)"', r'"<b>\1</b>"',
+                      html.escape("\n".join(chunk), quote=False))
+        title = f"Macro {number}/{len(chunks)}"
+        out.append(
+            f'<li class="macro"><header><h3>{title}</h3>'
+            f'<button type="button" class="copy"><span class="copy-label">Copiar</span>'
+            f'<span class="sr"> {title}</span></button></header>'
+            f'<pre tabindex="0"><code translate="no">{code}</code></pre></li>')
+    return f'<ol class="macros">{"".join(out)}</ol>'
+
+
+def job_macros(job: dict, levels: list[int] | None) -> str:
+    def draw(level, attrs):
+        lines, placed, missing = job_macro(job, level)
+        if missing:
+            verb = "botão ficou" if missing == 1 else "botões ficaram"
+            count = (f"<b>{missing}</b> {verb} de fora no nível {level} (ainda não aprendidos); "
+                     f"{placed} entram.")
+        else:
+            count = f"Nível {level}: todos os <b>{placed}</b> botões entram, nenhum fica de fora."
+        return (f'<div class="macro-set" {attrs}><p class="macro-count">{count}</p>'
+                f"{macro_blocks(lines)}</div>")
+
+    return by_level(levels, draw) if levels else draw(MAX_LEVEL, "")
+
+
+def steps_list(items: list[str]) -> str:
+    return f'<ol class="how-to">{"".join(f"<li>{item}</li>" for item in items)}</ol>'
+
+
+def job_macro_section(job: dict, levels: list[int] | None) -> str:
+    job_id = esc(job.get("id"))
+    how = steps_list([
+        'O cliente do jogo precisa estar <b>em inglês</b>.',
+        "Saia de combate e fique em uma área PvE.",
+        "Abra <b>User Macros</b>, cole cada bloco em uma macro e execute em ordem.",
+        f"O primeiro bloco <b>apaga os Sets 1 e 2 atuais</b> do {job_id}.",
+        "Rode de novo quando subir de nível. Abaixo de 100, ações ainda não aprendidas ficam de "
+        "fora, e versões antigas sobem sozinhas no jogo quando você aprende a melhoria.",
+    ])
+    shared = ('<p class="macro-shared">Para o Hold, falta o Set 3. Rode uma vez, em qualquer job: '
+              '<a href="#macros-compartilhado">macro do Set 3 compartilhado</a>.</p>')
+    return f"{how}{job_macros(job, levels)}{shared}"
+
+
+def shared_macro_section(shared: dict) -> str:
+    lines, by_hand = shared_macro(shared)
+    how = steps_list([
+        'O cliente do jogo precisa estar <b>em inglês</b>.',
+        "Saia de combate e fique em uma área PvE.",
+        "Abra <b>User Macros</b>, cole o bloco em uma macro e execute.",
+        "Rode <b>uma vez, em qualquer job</b>: o Set 3 passa a ser compartilhado entre todos.",
+    ])
+    warning = ""
+    if by_hand:
+        items = " ".join(f'<span class="by-hand"><span lang="en">{esc(name)}</span> em {chip(button)}</span>'
+                         for button, name in by_hand)
+        warning = ('<p class="macro-warning"><b>Arraste à mão:</b> o jogo não aceita menus por '
+                   f"comando. {items}</p>")
+    return f'{how}{warning}<div class="macro-set">{macro_blocks(lines)}</div>'
+
+
 def block(title: str, body: str, extra: str = "") -> str:
     return f'<article class="block {extra}"><h3>{title}</h3>{body}</article>'
 
@@ -1041,6 +1160,11 @@ def job_panel(page: Page, job: dict, shared: dict, guide: dict, is_mock: bool) -
         f'<section class="section" id="{safe_id}-barras" aria-labelledby="{safe_id}-h-barras">'
         f'<div class="section-head"><h2 id="{safe_id}-h-barras">Barras</h2>{legend}</div>'
         f'{bars}{mini_hold(page, shared)}{cut_note}</section>')
+    nav.append(("macros", "Macros"))
+    body.append(
+        f'<section class="section" id="{safe_id}-macros" aria-labelledby="{safe_id}-h-macros">'
+        f'<div class="section-head"><h2 id="{safe_id}-h-macros">Aplicar no jogo (macros)</h2></div>'
+        f"{job_macro_section(job, levels)}</section>")
     # o que só aparece com o plugin ligado ou desligado
     modes = {"ligado": "only-on", "sem": "only-off", "cura": "only-off"}
     for anchor, title, short, content, wrapper in (
@@ -1107,14 +1231,19 @@ def setup_panel(page: Page, setup: dict, shared: dict) -> str:
             "A ordem escolhe a metade.</p></div>"
             f'{bar_card(page, "Ações globais", "LT→RT à esquerda, RT→LT à direita", shared, SHARED_TRIGGERS, set())}'
             "</section>")
+    macros = ('<section class="section" id="macros-compartilhado" aria-labelledby="h-macros-compartilhado">'
+              '<div class="section-head"><h2 id="h-macros-compartilhado">Aplicar no jogo (macro do Set 3)</h2>'
+              "<p>Coloca as ações globais no Hold compartilhado.</p></div>"
+              f"{shared_macro_section(shared)}</section>")
     title = esc(setup.get("titulo")) or "Configuração"
     intro = text(setup.get("intro"))
     return (f'<section class="panel setup" id="p-config" data-panel="config" aria-labelledby="h-config">'
             f'<header class="hero"><p class="role-tag">Antes de começar</p><h1 id="h-config">{title}</h1>'
             + (f'<p class="summary">{esc(intro)}</p>' if intro else "")
-            + '<nav class="jump" aria-label="Seções da configuração"><a href="#hold">Hold compartilhado</a></nav>'
+            + '<nav class="jump" aria-label="Seções da configuração"><a href="#hold">Hold compartilhado</a>'
+            '<a href="#macros-compartilhado">Macro do Set 3</a></nav>'
             + "</header>"
-            f'<div class="setup-grid">{"".join(sections)}</div>{table}{hold}{notes_html}</section>')
+            f'<div class="setup-grid">{"".join(sections)}</div>{table}{hold}{macros}{notes_html}</section>')
 
 
 def tabs(jobs: list[dict]) -> str:

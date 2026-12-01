@@ -23,7 +23,9 @@ Guia visual de barras para controle (Xbox) em **White Mage, Scholar, Summoner, P
 
 ## Aplicar as barras no jogo
 
-`macros/` tem macros `/chotbar` (um arquivo por job e um para o Set 3 compartilhado). Gere de novo com `python3 make_macros.py`.
+No site, cada job tem a seção **Aplicar no jogo (macros)**: blocos de macro `/chotbar` prontos (no formato oficial `/chotbar set`, até 15 linhas cada) com botão **Copiar**, ajustados ao nível escolhido no topo. O Set 3 compartilhado fica na aba Configuração.
+
+A pasta `macros/` tem os mesmos macros do nível 100 em texto (um arquivo por job e um para o Set 3). Gere de novo com `python3 make_macros.py`.
 
 ## Editar e gerar localmente
 

@@ -289,6 +289,57 @@
   }, { passive: true });
   window.addEventListener('resize', hideTip);
 
+  /* ---------- copiar macros ---------- */
+  const announcer = el('p', 'sr');
+  announcer.setAttribute('aria-live', 'polite');
+  document.body.append(announcer);
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch { /* sem permissão: tenta o método antigo */ }
+    const area = el('textarea', 'copy-buffer');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    document.body.append(area);
+    area.select();
+    let done = false;
+    try { done = document.execCommand('copy'); } catch { done = false; }
+    area.remove();
+    return done;
+  }
+
+  const timers = new WeakMap();
+
+  document.addEventListener('click', async e => {
+    const button = e.target.closest('.copy');
+    if (!button) return;
+    const block = button.closest('.macro');
+    const code = block.querySelector('code');
+    const done = await copyText(code.textContent);
+    button.focus({ preventScroll: true });
+    if (!done) {
+      // último recurso: deixa o texto selecionado para copiar com o teclado
+      getSelection().selectAllChildren(code);
+    }
+    const label = button.querySelector('.copy-label');
+    const title = block.querySelector('h3').textContent;
+    label.textContent = done ? 'Copiado!' : 'Selecionado: Ctrl+C';
+    button.classList.toggle('done', done);
+    // marca os blocos já copiados, para não se perder entre várias macros
+    if (done) block.classList.add('was-copied');
+    announcer.textContent = done ? `${title} copiada` : `${title} selecionada, pressione Ctrl+C`;
+    clearTimeout(timers.get(button));
+    timers.set(button, setTimeout(() => {
+      label.textContent = 'Copiar';
+      button.classList.remove('done');
+      announcer.textContent = '';
+    }, done ? 2000 : 6000));
+  });
+
   /* ---------- impressão: abre as fontes ---------- */
   let closed = [];
   window.addEventListener('beforeprint', () => {
