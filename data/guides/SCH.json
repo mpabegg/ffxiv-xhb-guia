@@ -1,0 +1,763 @@
+{
+ "job": "SCH",
+ "resumo": "Scholar é um healer de escudos: mantém Broil IV e Biolysis girando enquanto a fada cobre curas passivas. A força do job está em pôr escudo e mitigação antes do dano e gastar Aetherflow e a fada na hora certa.",
+ "iniciante": {
+  "intro": "Seu trabalho é manter o grupo vivo e causar dano. O Scholar cura principalmente com escudos, que bloqueiam o dano antes de ele acontecer, e com a fada, que cura sozinha.",
+  "passos": [
+   {
+    "titulo": "Comece com a fada em campo",
+    "texto": "Se a fada não estiver ao seu lado (por exemplo, depois de morrer), invoque com Summon Eos. Ela cura o grupo sozinha o tempo todo.",
+    "acoes": [
+     "Summon Eos"
+    ]
+   },
+   {
+    "titulo": "Na maior parte do tempo, ataque",
+    "texto": "Conjure Broil IV e renove o Biolysis a cada 30s. Andando, use Ruin II. Com 2 ou mais inimigos colados, use Art of War II.",
+    "acoes": [
+     "Broil IV",
+     "Biolysis",
+     "Ruin II",
+     "Art of War II"
+    ]
+   },
+   {
+    "titulo": "Aetherflow: suas curas fortes",
+    "texto": "O Aetherflow dá 3 cargas a cada 60s. Cada carga paga uma cura forte: Lustrate (cura rápida no tank), Excogitation (escudo que cura sozinho quando o tank cai), Indomitability (cura o grupo) ou Sacred Soil (área que protege o grupo).",
+    "acoes": [
+     "Aetherflow",
+     "Lustrate",
+     "Excogitation",
+     "Indomitability",
+     "Sacred Soil"
+    ]
+   },
+   {
+    "titulo": "Use a fada",
+    "texto": "Além de curar sozinha, você pode mandar a fada agir: Whispering Dawn e Fey Blessing curam o grupo; Fey Illumination aumenta a cura e reduz o dano mágico.",
+    "acoes": [
+     "Whispering Dawn",
+     "Fey Blessing",
+     "Fey Illumination"
+    ]
+   },
+   {
+    "titulo": "Escudo antes do dano",
+    "texto": "Adloquium coloca escudo e cura no tank. Antes de um ataque em área conhecido, Concitation coloca escudo em todo o grupo.",
+    "acoes": [
+     "Adloquium",
+     "Concitation"
+    ]
+   },
+   {
+    "titulo": "Alguém morreu?",
+    "texto": "Aperte Swiftcast e depois Resurrection no aliado caído.",
+    "acoes": [
+     "Swiftcast",
+     "Resurrection"
+    ]
+   },
+   {
+    "titulo": "MP acabando?",
+    "texto": "Use Lucid Dreaming quando o MP cair para cerca de 70%. As curas de Aetherflow e da fada não gastam MP, então prefira elas.",
+    "acoes": [
+     "Lucid Dreaming"
+    ]
+   }
+  ],
+  "plugin": "Com o plugin, você só decide entre atacar e curar: LT+X ataca, LT+A cura quem estiver mais machucado e RT+A cura e protege o grupo. Resurrection, Swiftcast e Surecast continuam por sua conta.",
+  "erros": [
+   "Esquecer o Aetherflow: as cargas voltam a cada 60s; se estiverem cheias, gaste.",
+   "Dar Adloquium em quem já tem escudo: escudos iguais não se somam.",
+   "Ficar sem a fada depois de morrer: invoque de novo com Summon Eos.",
+   "Curar com Physick: é a cura mais fraca; prefira Lustrate, a fada e Indomitability.",
+   "Em dungeons, guardar Sacred Soil e Indomitability: são as melhores curas para os pulls grandes."
+  ]
+ },
+ "plugin_on": {
+  "principais": [
+   {
+    "btn": "LT+X",
+    "acao": "Broil IV",
+    "texto": "Rotação ST completa: Biolysis, Chain Stratagem, Baneful Impaction, Aetherflow, Energy Drain, Ruin II no movimento e Lucid Dreaming."
+   },
+   {
+    "btn": "RT+X",
+    "acao": "Art of War II",
+    "texto": "Rotação AoE: Art of War II, Biolysis em até 4 alvos, Chain Stratagem, Baneful Impaction, Aetherflow, Energy Drain e Lucid."
+   },
+   {
+    "btn": "LT+A",
+    "acao": "Physick",
+    "texto": "Cura ST: Esuna, Aetherflow/Dissipation, Consolation, Excogitation e Lustrate (≤50%), Protraction no tank, Aetherpact, fada e Adloquium."
+   },
+   {
+    "btn": "RT+A",
+    "acao": "Concitation",
+    "texto": "Cura AoE: Expedient e Sacred Soil em raidwide, Consolation, Indomitability/Recitation, fada, Seraph, Seraphism e Concitation."
+   }
+  ],
+  "manuais": [
+   {
+    "btn": "LT×2+Y",
+    "acao": "Resurrection",
+    "texto": "Nenhum Simple ressuscita: Swiftcast e depois Resurrection."
+   },
+   {
+    "btn": "LT×2+X",
+    "acao": "Swiftcast",
+    "texto": "Antes do Resurrection; o Simple nunca usa Swiftcast."
+   },
+   {
+    "btn": "RT×2+↑",
+    "acao": "Surecast",
+    "texto": "Antes de knockback, para não perder o cast."
+   },
+   {
+    "btn": "LT×2+→",
+    "acao": "Deployment Tactics",
+    "texto": "Espalha o escudo de um Adloquium no grupo; o Simple não usa."
+   },
+   {
+    "btn": "LT×2+←",
+    "acao": "Recitation",
+    "texto": "Antes de Adloquium para garantir o crítico (bom antes do Deployment Tactics)."
+   },
+   {
+    "btn": "RT×2+A",
+    "acao": "Expedient",
+    "texto": "Sprint + mitigação para o grupo em mecânicas de movimento; o Simple só usa ao detectar raidwide."
+   }
+  ],
+  "dicas": [
+   "O Simple não faz opener: no pull, só comece apertando LT+X (ele invoca Eos se a fada não estiver em campo).",
+   "Em chefes, o LT+A não usa a fada, Sacred Soil nem Expedient; para dano em grupo use o RT+A ou aperte manualmente para se antecipar.",
+   "O RT+A solta Indomitability sempre que ela está pronta em combate, sem checar o HP do grupo.",
+   "Inclua Lowest HP% na Heal Stack do Wrath; sem isso o LT+A cura você quando o alvo atual é o boss.",
+   "Com Healer: Raise Feature + Retarget Raises, o LT×2+Y vira Swiftcast → Resurrection e mira no aliado morto."
+  ]
+ },
+ "plugin_off": {
+  "visao_geral": "O Scholar conjura Broil IV e mantém o Biolysis a cada 30s; em movimento, usa Ruin II (ou Art of War II, instantâneo, em área). A cada 60s o Aetherflow dá 3 stacks, que pagam as curas fortes: Lustrate, Excogitation, Indomitability e Sacred Soil. A fada cura sozinha e tem habilidades próprias (Whispering Dawn, Fey Illumination, Fey Blessing), e Summon Seraph dá 2 Consolations a cada 2 minutos. O dano extra vem a cada 2 minutos com Chain Stratagem + Baneful Impaction. A ideia do job é pôr escudo antes do dano (Adloquium, Concitation, Sacred Soil), em vez de curar depois.",
+  "opener": {
+   "nota": "Opener Lv100 do Wrath (só em chefes): Eos em campo e Chain Stratagem pronta. O Wrath abre com Dissipation e gasta as stacks em Energy Drain; como os dois foram cortados, use Aetherflow no lugar e guarde as stacks para cura.",
+   "passos": [
+    {
+     "acao": "Summon Eos",
+     "btn": "RT×2+↓",
+     "nota": "Antes do pull, se a fada não estiver em campo."
+    },
+    {
+     "acao": "Broil IV",
+     "btn": "LT+X",
+     "nota": "Pré-cast ~1,5s antes do fim do countdown."
+    },
+    {
+     "acao": "Biolysis",
+     "btn": "LT+Y",
+     "nota": "Logo no pull."
+    },
+    {
+     "acao": "Aetherflow",
+     "btn": "RT×2+→",
+     "nota": "Weave: 3 stacks para curas."
+    },
+    {
+     "acao": "Broil IV",
+     "btn": "LT+X",
+     "nota": "2 casts."
+    },
+    {
+     "acao": "Chain Stratagem",
+     "btn": "LT×2+↑",
+     "nota": "Weave depois dos 3 primeiros GCDs."
+    },
+    {
+     "acao": "Baneful Impaction",
+     "btn": "RT+Y",
+     "nota": "Weave quando aparecer Impact Imminent."
+    },
+    {
+     "acao": "Broil IV",
+     "btn": "LT+X",
+     "nota": "Filler até o Biolysis vencer."
+    }
+   ]
+  },
+  "st": [
+   {
+    "acao": "Biolysis",
+    "btn": "LT+Y",
+    "regra": "Reaplique com 3s ou menos restantes (em trash, só se o alvo tiver mais de 50% de HP)."
+   },
+   {
+    "acao": "Ruin II",
+    "btn": "LT×2+A",
+    "regra": "Só em movimento, para não perder GCD."
+   },
+   {
+    "acao": "Broil IV",
+    "btn": "LT+X",
+    "regra": "Filler em todos os outros casos."
+   },
+   {
+    "acao": "Aetherflow",
+    "btn": "RT×2+→",
+    "regra": "Weave assim que estiver pronta e você estiver sem stacks."
+   },
+   {
+    "acao": "Chain Stratagem",
+    "btn": "LT×2+↑",
+    "regra": "Weave depois dos 3 primeiros GCDs, se o alvo não tiver o debuff."
+   },
+   {
+    "acao": "Baneful Impaction",
+    "btn": "RT+Y",
+    "regra": "Weave enquanto Impact Imminent estiver ativo."
+   },
+   {
+    "acao": "Lucid Dreaming",
+    "btn": "RT×2+←",
+    "regra": "Com MP em 6.500 ou menos."
+   }
+  ],
+  "aoe": {
+   "quando": "O Wrath não troca sozinho: RT+X é um botão separado. Com 2+ inimigos Art of War II já rende mais que Broil IV; com até 4 vale manter Biolysis neles.",
+   "prioridade": [
+    {
+     "acao": "Aetherflow",
+     "btn": "RT×2+→",
+     "regra": "Sem stacks."
+    },
+    {
+     "acao": "Baneful Impaction",
+     "btn": "RT+Y",
+     "regra": "Com Impact Imminent."
+    },
+    {
+     "acao": "Chain Stratagem",
+     "btn": "LT×2+↑",
+     "regra": "Depois de 3 GCDs, se o alvo não tiver o debuff."
+    },
+    {
+     "acao": "Biolysis",
+     "btn": "LT+Y",
+     "regra": "Em até 4 inimigos com 30%+ de HP."
+    },
+    {
+     "acao": "Lucid Dreaming",
+     "btn": "RT×2+←",
+     "regra": "Com MP em 6.500 ou menos."
+    },
+    {
+     "acao": "Art of War II",
+     "btn": "RT+X",
+     "regra": "Filler (instantâneo, dá para usar andando)."
+    }
+   ]
+  },
+  "burst": {
+   "nota": "A janela abre a cada 2 minutos com Chain Stratagem. Sem Energy Drain na barra, o dano extra da janela vem do Baneful Impaction; as stacks de Aetherflow ficam para cura.",
+   "passos": [
+    {
+     "acao": "Chain Stratagem",
+     "btn": "LT×2+↑",
+     "nota": "Weave assim que estiver pronta."
+    },
+    {
+     "acao": "Baneful Impaction",
+     "btn": "RT+Y",
+     "nota": "Weave no proc de Impact Imminent."
+    },
+    {
+     "acao": "Broil IV",
+     "btn": "LT+X",
+     "nota": "Continue a rotação durante a janela."
+    }
+   ]
+  },
+  "defesa": {
+   "titulo": "Escudos, mitigação e utilidade",
+   "itens": [
+    {
+     "acao": "Sacred Soil",
+     "btn": "RT+→",
+     "regra": "Antes de raidwide ou dano contínuo, no meio do grupo (1 Aetherflow)."
+    },
+    {
+     "acao": "Expedient",
+     "btn": "RT×2+A",
+     "regra": "Antes de raidwide ou para correr com o grupo."
+    },
+    {
+     "acao": "Fey Illumination",
+     "btn": "RT×2+X",
+     "regra": "Antes de raidwide mágica."
+    },
+    {
+     "acao": "Recitation",
+     "btn": "LT×2+←",
+     "regra": "Antes de Adloquium para garantir o crítico."
+    },
+    {
+     "acao": "Deployment Tactics",
+     "btn": "LT×2+→",
+     "regra": "Logo depois do Adloquium crítico: espalha o escudo para o grupo."
+    },
+    {
+     "acao": "Emergency Tactics",
+     "btn": "LT×2+↓",
+     "regra": "Antes de Adloquium/Concitation quando você precisa de cura pura, não de escudo."
+    },
+    {
+     "acao": "Protraction",
+     "btn": "LT+↓",
+     "regra": "No tank antes de tank buster."
+    },
+    {
+     "acao": "Excogitation",
+     "btn": "LT+←",
+     "regra": "No tank antes de dano pesado: cura sozinho quando ele cai."
+    },
+    {
+     "acao": "Aetherflow",
+     "btn": "RT×2+→",
+     "regra": "Weave sempre que zerar as stacks."
+    },
+    {
+     "acao": "Summon Eos",
+     "btn": "RT×2+↓",
+     "regra": "Se a fada não estiver em campo."
+    },
+    {
+     "acao": "Lucid Dreaming",
+     "btn": "RT×2+←",
+     "regra": "Com MP em 6.500 ou menos."
+    },
+    {
+     "acao": "Esuna",
+     "btn": "LT×2+B",
+     "regra": "Alvo com debuff removível e 40%+ de HP."
+    },
+    {
+     "acao": "Resurrection",
+     "btn": "LT×2+Y",
+     "regra": "Depois de Swiftcast (LT×2+X)."
+    },
+    {
+     "acao": "Surecast",
+     "btn": "RT×2+↑",
+     "regra": "Antes de knockback conhecido."
+    }
+   ]
+  },
+  "recursos": [
+   {
+    "nome": "Aetherflow",
+    "texto": "3 stacks por uso: gaste em Lustrate, Excogitation, Indomitability ou Sacred Soil e reuse quando zerar."
+   },
+   {
+    "nome": "Faerie Gauge",
+    "texto": "Enche quando você gasta Aetherflow; Aetherpact consome enquanto cura."
+   },
+   {
+    "nome": "Seraph",
+    "texto": "Summon Seraph dá 2 cargas de Consolation enquanto ela estiver em campo."
+   },
+   {
+    "nome": "Galvanize",
+    "texto": "Escudo do Adloquium/Concitation; não se soma a ele mesmo."
+   }
+  ],
+  "cura": {
+   "nota": "Leia de cima para baixo: use o primeiro item que estiver pronto e cuja condição bata. A ordem e os limites de HP são os padrões do Wrath. Escudos e cura preventiva vêm primeiro, depois Aetherflow e a fada; Adloquium, Concitation e Physick custam GCD e MP.",
+   "st": {
+    "nota": "HP do alvo (normalmente o tank).",
+    "prioridade": [
+     {
+      "acao": "Protraction",
+      "btn": "LT+↓",
+      "regra": "No tank com 70% ou menos, ou antes de tank buster."
+     },
+     {
+      "acao": "Excogitation",
+      "btn": "LT+←",
+      "regra": "No tank com 70% ou menos (1 Aetherflow)."
+     },
+     {
+      "acao": "Lustrate",
+      "btn": "LT+↑",
+      "regra": "Alvo com 55% ou menos (1 Aetherflow)."
+     },
+     {
+      "acao": "Aetherpact",
+      "btn": "LT+→",
+      "regra": "Alvo com 50% ou menos e Faerie Gauge 50+; dissolva quando ele passar de ~90%."
+     },
+     {
+      "acao": "Adloquium",
+      "btn": "LT+B",
+      "regra": "Alvo com 70% ou menos, se ele não tiver Galvanize."
+     },
+     {
+      "acao": "Fey Blessing",
+      "btn": "RT+↑",
+      "regra": "Alvo com 55% ou menos (cura também o grupo)."
+     },
+     {
+      "acao": "Whispering Dawn",
+      "btn": "RT+↓",
+      "regra": "Alvo com 55% ou menos (HoT no grupo)."
+     },
+     {
+      "acao": "Consolation",
+      "btn": "RT×2+Y",
+      "regra": "Com Seraph em campo e o alvo com 55% ou menos."
+     },
+     {
+      "acao": "Physick",
+      "btn": "LT+A",
+      "regra": "Quando tudo acima estiver em cooldown."
+     }
+    ]
+   },
+   "aoe": {
+    "nota": "HP médio do grupo.",
+    "prioridade": [
+     {
+      "acao": "Fey Illumination",
+      "btn": "RT×2+X",
+      "regra": "Grupo com 80% ou menos (também mitiga dano mágico)."
+     },
+     {
+      "acao": "Whispering Dawn",
+      "btn": "RT+↓",
+      "regra": "Grupo com 80% ou menos."
+     },
+     {
+      "acao": "Fey Blessing",
+      "btn": "RT+↑",
+      "regra": "Grupo com 70% ou menos."
+     },
+     {
+      "acao": "Indomitability",
+      "btn": "RT+B",
+      "regra": "Grupo com 60% ou menos (1 Aetherflow; Recitation antes para não gastar)."
+     },
+     {
+      "acao": "Consolation",
+      "btn": "RT×2+Y",
+      "regra": "Grupo com 65% ou menos, com Seraph em campo."
+     },
+     {
+      "acao": "Summon Seraph",
+      "btn": "RT+←",
+      "regra": "Grupo com 50% ou menos."
+     },
+     {
+      "acao": "Seraphism",
+      "btn": "RT×2+B",
+      "regra": "Grupo com 50% ou menos; depois cure com Manifestation/Accession."
+     },
+     {
+      "acao": "Concitation",
+      "btn": "RT+A",
+      "regra": "Quando menos da metade do grupo tiver escudo."
+     }
+    ]
+   }
+  }
+ },
+ "transformacoes": [
+  {
+   "acao": "Aetherpact",
+   "btn": "LT+→",
+   "vira": "Dissolve Union",
+   "quando": "Enquanto a ligação estiver ativa."
+  },
+  {
+   "acao": "Adloquium",
+   "btn": "LT+B",
+   "vira": "Manifestation",
+   "quando": "Com Seraphism ativo."
+  },
+  {
+   "acao": "Concitation",
+   "btn": "RT+A",
+   "vira": "Accession",
+   "quando": "Com Seraphism ativo."
+  },
+  {
+   "acao": "Broil IV",
+   "btn": "LT+X",
+   "vira": "Ruin / Broil",
+   "quando": "Em conteúdo sincronizado abaixo do nível 82."
+  },
+  {
+   "acao": "Resurrection",
+   "btn": "LT×2+Y",
+   "vira": "Swiftcast → Resurrection",
+   "quando": "Com o plugin e Healer: Raise Feature ligada."
+  },
+  {
+   "acao": "Fey Blessing",
+   "btn": "RT+↑",
+   "vira": "Consolation",
+   "quando": "Opcional: com a feature Fey Blessing to Seraph's Consolation."
+  }
+ ],
+ "fontes": [
+  "SCH/SCH.cs:20-73 — Simple DPS ST",
+  "SCH/SCH.cs:75-122 — Simple DPS AoE (Biolysis 30% HP, até 4 alvos)",
+  "SCH/SCH.cs:127-210 — Simple Heal ST",
+  "SCH/SCH.cs:212-266 — Simple Heal AoE",
+  "SCH/SCH_Helper.cs:262-341 — opener Lv100",
+  "SCH/SCH_Helper.cs:44-49 — Dissolve Union em 95%",
+  "SCH/SCH_Config.cs:362-455 — thresholds padrão (Advanced)",
+  "ALL/ALL.cs — Healer: Raise Feature / Esuna Retargeting"
+ ],
+ "niveis": [
+  {
+   "nivel": 50,
+   "resumo": "Kit mínimo: Ruin de filler, Bio II de DoT e Art of War em área; Aetherflow só vai para Lustrate e Sacred Soil.",
+   "rotacao": [
+    {
+     "acao": "Biolysis",
+     "btn": "LT+Y",
+     "regra": "Bio II: reaplique com ~3s restantes."
+    },
+    {
+     "acao": "Broil IV",
+     "btn": "LT+X",
+     "regra": "Ruin de preenchimento."
+    },
+    {
+     "acao": "Ruin II",
+     "btn": "LT×2+A",
+     "regra": "Só em movimento."
+    },
+    {
+     "acao": "Art of War II",
+     "btn": "RT+X",
+     "regra": "Art of War (área ao seu redor) com 2+ inimigos colados."
+    },
+    {
+     "acao": "Aetherflow",
+     "btn": "RT×2+→",
+     "regra": "Weave quando zerar as stacks."
+    },
+    {
+     "acao": "Lustrate",
+     "btn": "LT+↑",
+     "regra": "Cura instantânea com o alvo em ~50%."
+    },
+    {
+     "acao": "Adloquium",
+     "btn": "LT+B",
+     "regra": "Escudo e cura no tank."
+    },
+    {
+     "acao": "Lucid Dreaming",
+     "btn": "RT×2+←",
+     "regra": "Com MP em 6.500 ou menos."
+    }
+   ],
+   "dicas": [
+    "Sem Excogitation, Indomitability e Chain Stratagem ainda.",
+    "Sacred Soil (50) e a fada são a sua mitigação de grupo."
+   ],
+   "explicacao": "Ruin de preenchimento, Bio II a cada 30s e Ruin II em movimento. O Aetherflow dá 3 stacks para Lustrate ou Sacred Soil. A fada faz boa parte da cura: Whispering Dawn e Fey Illumination antes de dano em grupo."
+  },
+  {
+   "nivel": 60,
+   "resumo": "Entram Indomitability, Deployment Tactics e Emergency Tactics: dá para cobrir o grupo com escudo espalhado e cura de Aetherflow.",
+   "rotacao": [
+    {
+     "acao": "Biolysis",
+     "btn": "LT+Y",
+     "regra": "Ainda Bio II."
+    },
+    {
+     "acao": "Broil IV",
+     "btn": "LT+X",
+     "regra": "Broil de preenchimento."
+    },
+    {
+     "acao": "Ruin II",
+     "btn": "LT×2+A",
+     "regra": "Só em movimento."
+    },
+    {
+     "acao": "Art of War II",
+     "btn": "RT+X",
+     "regra": "2+ inimigos colados."
+    },
+    {
+     "acao": "Aetherflow",
+     "btn": "RT×2+→",
+     "regra": "Weave quando zerar as stacks."
+    },
+    {
+     "acao": "Indomitability",
+     "btn": "RT+B",
+     "regra": "Cura de grupo instantânea com o grupo em ~60%."
+    },
+    {
+     "acao": "Deployment Tactics",
+     "btn": "LT×2+→",
+     "regra": "Depois de um Adloquium crítico, para espalhar o escudo."
+    }
+   ],
+   "dicas": [
+    "Emergency Tactics transforma o próximo escudo em cura direta.",
+    "Antes de dano grande: Fey Illumination e Succor."
+   ],
+   "explicacao": "Mesmo dano (agora Broil), mas a cura ganha Indomitability e as táticas: um Adloquium crítico + Deployment Tactics espalha o escudo para o grupo, e Emergency Tactics troca o escudo por cura direta."
+  },
+  {
+   "nivel": 70,
+   "resumo": "Chegam Excogitation, Chain Stratagem e Aetherpact: escudo preventivo no tank e janela de 2 minutos.",
+   "rotacao": [
+    {
+     "acao": "Biolysis",
+     "btn": "LT+Y",
+     "regra": "Ainda Bio II (Biolysis no 72)."
+    },
+    {
+     "acao": "Broil IV",
+     "btn": "LT+X",
+     "regra": "Broil II de preenchimento."
+    },
+    {
+     "acao": "Chain Stratagem",
+     "btn": "LT×2+↑",
+     "regra": "Weave a cada 2 min, depois de 3 GCDs."
+    },
+    {
+     "acao": "Ruin II",
+     "btn": "LT×2+A",
+     "regra": "Só em movimento."
+    },
+    {
+     "acao": "Art of War II",
+     "btn": "RT+X",
+     "regra": "2+ inimigos colados."
+    },
+    {
+     "acao": "Aetherflow",
+     "btn": "RT×2+→",
+     "regra": "Weave quando zerar as stacks."
+    },
+    {
+     "acao": "Excogitation",
+     "btn": "LT+←",
+     "regra": "No tank antes de dano pesado."
+    },
+    {
+     "acao": "Aetherpact",
+     "btn": "LT+→",
+     "regra": "Com Faerie Gauge 50+ no tank; dissolva quando ele encher."
+    }
+   ],
+   "dicas": [
+    "Guarde uma stack de Aetherflow para Indomitability em raidwides."
+   ],
+   "explicacao": "Excogitation e Aetherpact entram para cuidar do tank. Chain Stratagem cria a primeira janela de 2 minutos: use logo no começo da luta e sempre que voltar."
+  },
+  {
+   "nivel": 80,
+   "resumo": "Entram Biolysis, Recitation, Fey Blessing, Summon Seraph e Consolation.",
+   "rotacao": [
+    {
+     "acao": "Biolysis",
+     "btn": "LT+Y",
+     "regra": "Agora é Biolysis: reaplique com ~3s restantes."
+    },
+    {
+     "acao": "Broil IV",
+     "btn": "LT+X",
+     "regra": "Broil III de preenchimento."
+    },
+    {
+     "acao": "Chain Stratagem",
+     "btn": "LT×2+↑",
+     "regra": "Weave a cada 2 min."
+    },
+    {
+     "acao": "Ruin II",
+     "btn": "LT×2+A",
+     "regra": "Só em movimento."
+    },
+    {
+     "acao": "Art of War II",
+     "btn": "RT+X",
+     "regra": "2+ inimigos colados."
+    },
+    {
+     "acao": "Recitation",
+     "btn": "LT×2+←",
+     "regra": "Antes de Adloquium (crítico garantido) ou Indomitability (sem gastar Aetherflow)."
+    },
+    {
+     "acao": "Summon Seraph",
+     "btn": "RT+←",
+     "regra": "Antes de sequência de raidwides; depois use Consolation (RT×2+Y) 2 vezes."
+    },
+    {
+     "acao": "Fey Blessing",
+     "btn": "RT+↑",
+     "regra": "Cura de grupo da fada, sem gastar Aetherflow."
+    }
+   ],
+   "dicas": [
+    "Protraction (86) e Expedient (90) ainda não existem: a pré-mitigação é Sacred Soil, Fey Illumination e Seraph."
+   ],
+   "explicacao": "Biolysis substitui o Bio II e a Seraph aparece: invoque antes de uma sequência de dano em grupo e use as 2 Consolations. Recitation garante o crítico do próximo Adloquium ou um Indomitability sem gastar Aetherflow."
+  },
+  {
+   "nivel": 90,
+   "resumo": "Quase completo: Broil IV, Art of War II, Protraction e Expedient. Faltam Baneful Impaction (92), Concitation (96) e Seraphism (100).",
+   "rotacao": [
+    {
+     "acao": "Biolysis",
+     "btn": "LT+Y",
+     "regra": "Reaplique com ~3s restantes."
+    },
+    {
+     "acao": "Broil IV",
+     "btn": "LT+X",
+     "regra": "Preenchimento."
+    },
+    {
+     "acao": "Chain Stratagem",
+     "btn": "LT×2+↑",
+     "regra": "Weave a cada 2 min (ainda sem Baneful Impaction)."
+    },
+    {
+     "acao": "Ruin II",
+     "btn": "LT×2+A",
+     "regra": "Só em movimento."
+    },
+    {
+     "acao": "Art of War II",
+     "btn": "RT+X",
+     "regra": "2+ inimigos colados."
+    },
+    {
+     "acao": "Protraction",
+     "btn": "LT+↓",
+     "regra": "No tank antes de tank buster."
+    },
+    {
+     "acao": "Expedient",
+     "btn": "RT×2+A",
+     "regra": "Antes de raidwide ou para correr com o grupo."
+    }
+   ],
+   "dicas": [
+    "No 90 o botão de Concitation ainda é Succor."
+   ],
+   "explicacao": "Quase a rotação do 100: Broil IV, Biolysis, Chain Stratagem e Art of War II em área. Protraction no tank e Expedient para o grupo reforçam a defesa."
+  }
+ ]
+}

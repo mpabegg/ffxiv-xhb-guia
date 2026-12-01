@@ -1,0 +1,43 @@
+# DNC: Sets 1 e 2 (rode no DNC, nível 100)
+# Cole cada bloco em uma macro do jogo (User Macros) e execute em ordem.
+# Os dois primeiros comandos de remove apagam os Sets 1 e 2 atuais deste job.
+
+===== Macro 1/3 =====
+/chotbar share 1 off
+/chotbar share 2 off
+/chotbar remove 1 all
+/chotbar remove 2 all
+/chotbar set "Cascade" 1 LAL
+/chotbar set "Fountain" 1 LAU
+/chotbar set "Reverse Cascade" 1 LAR
+/chotbar set "Fountainfall" 1 LAD
+/chotbar set "Fan Dance" 1 LDU
+/chotbar set "Fan Dance III" 1 LDR
+/chotbar set "Standard Step" 1 LDD
+/chotbar set "Saber Dance" 1 LDL
+/chotbar set "Windmill" 1 RAL
+/chotbar set "Bladeshower" 1 RAU
+/chotbar set "Rising Windmill" 1 RAR
+
+===== Macro 2/3 =====
+/chotbar set "Bloodshower" 1 RAD
+/chotbar set "Fan Dance II" 1 RDU
+/chotbar set "Fan Dance IV" 1 RDR
+/chotbar set "Technical Step" 1 RDD
+/chotbar set "Starfall Dance" 1 RDL
+/chotbar set "Closed Position" 2 LAL
+/chotbar set "Last Dance" 2 LAD
+/chotbar set "Devilment" 2 LDU
+/chotbar set "Foot Graze" 2 LDR
+/chotbar set "Leg Graze" 2 LDD
+/chotbar set "Head Graze" 2 LDL
+/chotbar set "Flourish" 2 RAL
+/chotbar set "Curing Waltz" 2 RAU
+/chotbar set "Shield Samba" 2 RAR
+/chotbar set "En Avant" 2 RAD
+
+===== Macro 3/3 =====
+/chotbar set "Arm's Length" 2 RDU
+/chotbar set "Peloton" 2 RDR
+/chotbar set "Improvisation" 2 RDD
+/chotbar set "Second Wind" 2 RDL

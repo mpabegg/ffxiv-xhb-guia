@@ -1,0 +1,665 @@
+{
+ "job": "DNC",
+ "resumo": "Dancer é um DPS ranged de suporte: dá 5% de dano ao grupo com Standard Finish e Technical Finish e escolhe um Dance Partner para dividir buffs. A rotação gira em torno das danças, dos procs de Reverse Cascade/Fountainfall e do gasto de Esprit e penas.",
+ "plugin_on": {
+  "principais": [
+   {
+    "btn": "LT+X",
+    "acao": "Cascade",
+    "texto": "Rotação ST completa: danças e passos, Finish, procs, Esprit, fan dances, Devilment, Flourish, Starfall e Last Dance."
+   },
+   {
+    "btn": "RT+X",
+    "acao": "Windmill",
+    "texto": "Rotação AoE completa, com as mesmas danças."
+   }
+  ],
+  "manuais": [
+   {
+    "btn": "RT×2+A",
+    "acao": "En Avant",
+    "texto": "Dash para frente; segure o analógico na direção desejada. O Wrath nunca usa."
+   },
+   {
+    "btn": "RT×2+↑",
+    "acao": "Arm's Length",
+    "texto": "Antes de knockback; o Wrath não usa."
+   },
+   {
+    "btn": "RT×2+↓",
+    "acao": "Improvisation",
+    "texto": "Cura em área em momentos sem dano a dar; aperte de novo para o Improvised Finish."
+   },
+   {
+    "btn": "RT×2+B",
+    "acao": "Shield Samba",
+    "texto": "Mitigação do grupo; o RT+X (AoE) não usa sozinho."
+   },
+   {
+    "btn": "RT×2+Y",
+    "acao": "Curing Waltz",
+    "texto": "Cura em área; o RT+X (AoE) não usa sozinho."
+   },
+   {
+    "btn": "RT×2+→",
+    "acao": "Peloton",
+    "texto": "Fora de combate, para o grupo correr mais rápido."
+   },
+   {
+    "btn": "LT×2+→",
+    "acao": "Foot Graze",
+    "texto": "Prende um add no lugar."
+   },
+   {
+    "btn": "LT×2+↓",
+    "acao": "Leg Graze",
+    "texto": "Deixa um alvo lento."
+   }
+  ],
+  "dicas": [
+   "Com o plugin, use só LT+X ou RT+X para o GCD; apertar outros GCDs no meio quebra o combo.",
+   "O Simple não faz o opener completo, mas fora de combate já usa Closed Position e Standard Step no pré-pull.",
+   "Mantenha um inimigo a até 15 yalms: Finish, Tillana e Finishing Move precisam de alvo no alcance.",
+   "A troca ST ↔ AoE é sua: o Wrath não conta alvos. Use RT+X a partir de 3 inimigos.",
+   "Com Dance Partner on Desirable Partner, o LT×2+X escolhe o melhor parceiro sozinho."
+  ]
+ },
+ "plugin_off": {
+  "visao_geral": "O Dancer alterna o combo Cascade → Fountain com os procs (Reverse Cascade e Fountainfall), que geram penas e Esprit. A cada 30s, o Standard Step: 2 passos nos botões de face e o Finish, que dá 5% de dano a você e ao parceiro. A cada 2 minutos, o Technical Step (4 passos) dá 5% ao grupo inteiro; junto entram Devilment, Flourish, Tillana, Starfall Dance, Last Dance e as fan dances. Fora disso, gaste o Esprit em Saber Dance a partir de 50 e use Fan Dance com 4 penas para não desperdiçar.",
+  "opener": {
+   "nota": "Opener do Wrath com countdown de 15s: Standard Step, Technical Step e Devilment prontos, fora de combate. Nos passos, aperte o botão de face que acender (a ordem muda a cada dança).",
+   "passos": [
+    {
+     "acao": "Standard Step",
+     "btn": "LT+↓",
+     "nota": "Em T-15."
+    },
+    {
+     "acao": "Cascade",
+     "btn": "LT+X",
+     "nota": "2 passos: aperte os botões de face que acenderem."
+    },
+    {
+     "acao": "Peloton",
+     "btn": "RT×2+→",
+     "nota": "Em T-5 (opcional)."
+    },
+    {
+     "acao": "Standard Step",
+     "btn": "LT+↓",
+     "nota": "Vira Standard Finish: solte no pull."
+    },
+    {
+     "acao": "Technical Step",
+     "btn": "RT+↓",
+     "nota": ""
+    },
+    {
+     "acao": "Cascade",
+     "btn": "LT+X",
+     "nota": "4 passos nos botões de face que acenderem."
+    },
+    {
+     "acao": "Technical Step",
+     "btn": "RT+↓",
+     "nota": "Vira Technical Finish."
+    },
+    {
+     "acao": "Devilment",
+     "btn": "LT×2+↑",
+     "nota": "Weave logo depois."
+    },
+    {
+     "acao": "Technical Step",
+     "btn": "RT+↓",
+     "nota": "Vira Tillana."
+    },
+    {
+     "acao": "Flourish",
+     "btn": "RT×2+X",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Saber Dance",
+     "btn": "LT+←",
+     "nota": "Vira Dance of the Dawn."
+    },
+    {
+     "acao": "Fan Dance IV",
+     "btn": "RT+→",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Last Dance",
+     "btn": "LT×2+A",
+     "nota": ""
+    },
+    {
+     "acao": "Fan Dance III",
+     "btn": "LT+→",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Standard Step",
+     "btn": "LT+↓",
+     "nota": "Vira Finishing Move."
+    },
+    {
+     "acao": "Starfall Dance",
+     "btn": "RT+←",
+     "nota": ""
+    },
+    {
+     "acao": "Saber Dance",
+     "btn": "LT+←",
+     "nota": "Gaste o Esprit; depois os procs."
+    }
+   ]
+  },
+  "st": [
+   {
+    "acao": "Technical Step",
+    "btn": "RT+↓",
+    "regra": "Assim que estiver pronto (a cada 2 min), com o Standard Step em cooldown."
+   },
+   {
+    "acao": "Devilment",
+    "btn": "LT×2+↑",
+    "regra": "Weave logo depois do Technical Finish."
+   },
+   {
+    "acao": "Standard Step",
+    "btn": "LT+↓",
+    "regra": "Sempre que estiver pronto (a cada 30s); com Finishing Move Ready, vira Finishing Move."
+   },
+   {
+    "acao": "Flourish",
+    "btn": "RT×2+X",
+    "regra": "Weave com Devilment em cooldown e sem procs pendentes."
+   },
+   {
+    "acao": "Fan Dance III",
+    "btn": "LT+→",
+    "regra": "Weave sempre que tiver Threefold Fan Dance."
+   },
+   {
+    "acao": "Fan Dance IV",
+    "btn": "RT+→",
+    "regra": "Weave sempre que tiver Fourfold Fan Dance."
+   },
+   {
+    "acao": "Fan Dance",
+    "btn": "LT+↑",
+    "regra": "Gaste penas na janela de 2 min ou com 4 penas e um proc ativo."
+   },
+   {
+    "acao": "Technical Step",
+    "btn": "RT+↓",
+    "regra": "Com Flourishing Finish, vira Tillana: use antes de expirar."
+   },
+   {
+    "acao": "Starfall Dance",
+    "btn": "RT+←",
+    "regra": "Com Flourishing Starfall, antes de expirar."
+   },
+   {
+    "acao": "Last Dance",
+    "btn": "LT×2+A",
+    "regra": "Na janela de Technical Finish, ou antes do proc expirar."
+   },
+   {
+    "acao": "Saber Dance",
+    "btn": "LT+←",
+    "regra": "Com 50+ de Esprit (vira Dance of the Dawn quando houver o proc)."
+   },
+   {
+    "acao": "Fountainfall",
+    "btn": "LT+A",
+    "regra": "Com Silken/Flourishing Flow."
+   },
+   {
+    "acao": "Reverse Cascade",
+    "btn": "LT+B",
+    "regra": "Com Silken/Flourishing Symmetry."
+   },
+   {
+    "acao": "Cascade",
+    "btn": "LT+X",
+    "regra": "Preenchimento; Fountain (LT+Y) em seguida para fechar o combo."
+   }
+  ],
+  "aoe": {
+   "quando": "O Wrath não conta alvos: a troca é sua. Use RT+X a partir de 3 inimigos; danças, Saber Dance, Starfall e Last Dance seguem iguais.",
+   "prioridade": [
+    {
+     "acao": "Technical Step",
+     "btn": "RT+↓",
+     "regra": "Pronto, com o alvo acima de 25% de HP."
+    },
+    {
+     "acao": "Standard Step",
+     "btn": "LT+↓",
+     "regra": "Pronto, com o alvo acima de 25% de HP."
+    },
+    {
+     "acao": "Fan Dance II",
+     "btn": "RT+↑",
+     "regra": "Gaste penas (versão AoE do Fan Dance)."
+    },
+    {
+     "acao": "Saber Dance",
+     "btn": "LT+←",
+     "regra": "Com 50+ de Esprit."
+    },
+    {
+     "acao": "Starfall Dance",
+     "btn": "RT+←",
+     "regra": "Com Flourishing Starfall."
+    },
+    {
+     "acao": "Bloodshower",
+     "btn": "RT+A",
+     "regra": "Com Flow."
+    },
+    {
+     "acao": "Rising Windmill",
+     "btn": "RT+B",
+     "regra": "Com Symmetry."
+    },
+    {
+     "acao": "Windmill",
+     "btn": "RT+X",
+     "regra": "Preenchimento; Bladeshower (RT+Y) em seguida."
+    }
+   ]
+  },
+  "burst": {
+   "nota": "A janela de 2 minutos junta Technical Step, Devilment e Flourish; Standard Step roda a cada 30s e Flourish a cada 60s.",
+   "passos": [
+    {
+     "acao": "Technical Step",
+     "btn": "RT+↓",
+     "nota": "4 passos e Technical Finish."
+    },
+    {
+     "acao": "Devilment",
+     "btn": "LT×2+↑",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Technical Step",
+     "btn": "RT+↓",
+     "nota": "Tillana."
+    },
+    {
+     "acao": "Flourish",
+     "btn": "RT×2+X",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Saber Dance",
+     "btn": "LT+←",
+     "nota": "Dance of the Dawn."
+    },
+    {
+     "acao": "Fan Dance IV",
+     "btn": "RT+→",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Last Dance",
+     "btn": "LT×2+A",
+     "nota": ""
+    },
+    {
+     "acao": "Fan Dance III",
+     "btn": "LT+→",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Standard Step",
+     "btn": "LT+↓",
+     "nota": "Finishing Move."
+    },
+    {
+     "acao": "Starfall Dance",
+     "btn": "RT+←",
+     "nota": ""
+    },
+    {
+     "acao": "Fan Dance",
+     "btn": "LT+↑",
+     "nota": "Gaste as penas dentro da janela."
+    }
+   ]
+  },
+  "defesa": {
+   "titulo": "Suporte e defesa",
+   "itens": [
+    {
+     "acao": "Closed Position",
+     "btn": "LT×2+X",
+     "regra": "Fora de combate: escolha um DPS como parceiro (vira Ending enquanto houver parceiro)."
+    },
+    {
+     "acao": "Shield Samba",
+     "btn": "RT×2+B",
+     "regra": "Antes de raidwide, se não houver Troubadour/Tactician ativo."
+    },
+    {
+     "acao": "Curing Waltz",
+     "btn": "RT×2+Y",
+     "regra": "Cura em área com o grupo machucado."
+    },
+    {
+     "acao": "Second Wind",
+     "btn": "RT×2+←",
+     "regra": "Com 40% de HP ou menos."
+    },
+    {
+     "acao": "Improvisation",
+     "btn": "RT×2+↓",
+     "regra": "Em pausas do boss com o grupo perto; aperte de novo para o Improvised Finish."
+    },
+    {
+     "acao": "Head Graze",
+     "btn": "LT×2+←",
+     "regra": "Interrompe casts (barra de cast pulsando)."
+    },
+    {
+     "acao": "Arm's Length",
+     "btn": "RT×2+↑",
+     "regra": "Antes de knockback."
+    },
+    {
+     "acao": "En Avant",
+     "btn": "RT×2+A",
+     "regra": "Mobilidade (3 cargas)."
+    }
+   ]
+  },
+  "recursos": [
+   {
+    "nome": "Esprit",
+    "texto": "Gaste em Saber Dance (ou Dance of the Dawn) a partir de 50; não deixe chegar a 100."
+   },
+   {
+    "nome": "Fourfold Feathers",
+    "texto": "Até 4 penas; gaste com Fan Dance (ST) ou Fan Dance II (AoE), de preferência no burst."
+   },
+   {
+    "nome": "Symmetry e Flow",
+    "texto": "Symmetry libera Reverse Cascade/Rising Windmill; Flow libera Fountainfall/Bloodshower."
+   },
+   {
+    "nome": "Procs do Flourish",
+    "texto": "Flourish dá Fan Dance III e IV, Finishing Move e procs de Symmetry/Flow."
+   },
+   {
+    "nome": "Passos de dança",
+    "texto": "Durante a dança, os botões de face viram os passos: X Emboite, Y Entrechat, B Jete, A Pirouette (nos dois lados)."
+   }
+  ]
+ },
+ "transformacoes": [
+  {
+   "acao": "Cascade",
+   "btn": "LT+X",
+   "vira": "Emboite",
+   "quando": "Durante a dança (Windmill também)."
+  },
+  {
+   "acao": "Fountain",
+   "btn": "LT+Y",
+   "vira": "Entrechat",
+   "quando": "Durante a dança (Bladeshower também)."
+  },
+  {
+   "acao": "Reverse Cascade",
+   "btn": "LT+B",
+   "vira": "Jete",
+   "quando": "Durante a dança (Rising Windmill também)."
+  },
+  {
+   "acao": "Fountainfall",
+   "btn": "LT+A",
+   "vira": "Pirouette",
+   "quando": "Durante a dança (Bloodshower também)."
+  },
+  {
+   "acao": "Standard Step",
+   "btn": "LT+↓",
+   "vira": "Standard Finish / Finishing Move",
+   "quando": "Durante a dança / com Finishing Move Ready."
+  },
+  {
+   "acao": "Technical Step",
+   "btn": "RT+↓",
+   "vira": "Technical Finish / Tillana",
+   "quando": "Durante a dança / com Flourishing Finish."
+  },
+  {
+   "acao": "Saber Dance",
+   "btn": "LT+←",
+   "vira": "Dance of the Dawn",
+   "quando": "Com Dance of the Dawn Ready."
+  },
+  {
+   "acao": "Improvisation",
+   "btn": "RT×2+↓",
+   "vira": "Improvised Finish",
+   "quando": "Enquanto Improvisation estiver ativo."
+  },
+  {
+   "acao": "Closed Position",
+   "btn": "LT×2+X",
+   "vira": "Ending",
+   "quando": "Enquanto houver um Dance Partner."
+  }
+ ],
+ "fontes": [
+  "DNC/DNC.cs:413-712 — Simple ST (Esprit 50, Devilment após Technical Finish)",
+  "DNC/DNC.cs:469-491 — pré-pull do Simple (Closed Position, Standard Step)",
+  "DNC/DNC.cs:992-1217 — Simple AoE (sem Shield Samba, Curing Waltz e Improvisation)",
+  "DNC/DNC_Helper.cs:649-690 — opener de 15s",
+  "DNC/DNC_Helper.cs:176-255 — escolha do Dance Partner",
+  "DNC/DNC_Config.cs:541-576 — Esprit 50, anti-drift",
+  "ALL/ALL.cs:286-309 — Double Mitigation Protection e Ranged Interrupt Feature"
+ ],
+ "niveis": [
+  {
+   "nivel": 60,
+   "resumo": "Sem Technical Step, Devilment e Flourish: o dano vem do Standard Step a cada 30s e dos procs do combo.",
+   "rotacao": [
+    {
+     "acao": "Standard Step",
+     "btn": "LT+↓",
+     "regra": "A cada 30s: 2 passos e Standard Finish (5% para você e o parceiro)."
+    },
+    {
+     "acao": "Reverse Cascade",
+     "btn": "LT+B",
+     "regra": "Sempre que houver Symmetry."
+    },
+    {
+     "acao": "Fountainfall",
+     "btn": "LT+A",
+     "regra": "Sempre que houver Flow."
+    },
+    {
+     "acao": "Cascade",
+     "btn": "LT+X",
+     "regra": "Preenchimento; feche o combo com Fountain (LT+Y)."
+    },
+    {
+     "acao": "Fan Dance",
+     "btn": "LT+↑",
+     "regra": "Gaste as penas como weave; não há burst para guardar."
+    },
+    {
+     "acao": "Windmill",
+     "btn": "RT+X",
+     "regra": "Com 3+ inimigos: Windmill → Bladeshower e os procs AoE."
+    }
+   ],
+   "dicas": [
+    "Mantenha o Standard Finish ativo o tempo todo.",
+    "O Esprit só existe a partir do 76.",
+    "Shield Samba e Curing Waltz são sua defesa de grupo; Head Graze interrompe."
+   ],
+   "explicacao": "Combo + procs, Standard Step a cada 30s e Fan Dance quando tiver pena. Escolha o parceiro com Closed Position no começo. Ainda não há burst de 2 minutos."
+  },
+  {
+   "nivel": 70,
+   "resumo": "Entram Technical Step (2 min), Devilment e Fan Dance III.",
+   "rotacao": [
+    {
+     "acao": "Technical Step",
+     "btn": "RT+↓",
+     "regra": "A cada 2 min: 4 passos e Technical Finish."
+    },
+    {
+     "acao": "Devilment",
+     "btn": "LT×2+↑",
+     "regra": "Weave logo depois do Technical Finish."
+    },
+    {
+     "acao": "Standard Step",
+     "btn": "LT+↓",
+     "regra": "A cada 30s."
+    },
+    {
+     "acao": "Fan Dance III",
+     "btn": "LT+→",
+     "regra": "Weave quando acender (vem dos Fan Dance)."
+    },
+    {
+     "acao": "Fan Dance",
+     "btn": "LT+↑",
+     "regra": "Guarde penas para a janela do Technical Finish; não passe de 4."
+    },
+    {
+     "acao": "Reverse Cascade",
+     "btn": "LT+B",
+     "regra": "Com Symmetry."
+    },
+    {
+     "acao": "Fountainfall",
+     "btn": "LT+A",
+     "regra": "Com Flow."
+    },
+    {
+     "acao": "Cascade",
+     "btn": "LT+X",
+     "regra": "Preenchimento; Fountain em seguida."
+    }
+   ],
+   "dicas": [
+    "Ainda não existe Flourish, Saber Dance nem Tillana: a janela de 2 min é Technical Finish + Devilment + penas."
+   ],
+   "explicacao": "Technical Step (4 passos) e Devilment criam a janela de 2 minutos; guarde as penas para ela. O resto é igual ao 60."
+  },
+  {
+   "nivel": 80,
+   "resumo": "Flourish (60s), Saber Dance e Improvisation entram: procs constantes e gasto real de Esprit.",
+   "rotacao": [
+    {
+     "acao": "Technical Step",
+     "btn": "RT+↓",
+     "regra": "A cada 2 min: 4 passos e Technical Finish."
+    },
+    {
+     "acao": "Devilment",
+     "btn": "LT×2+↑",
+     "regra": "Weave logo depois do Technical Finish."
+    },
+    {
+     "acao": "Flourish",
+     "btn": "RT×2+X",
+     "regra": "A cada 60s: dá Symmetry, Flow e Fan Dance III."
+    },
+    {
+     "acao": "Fan Dance III",
+     "btn": "LT+→",
+     "regra": "Weave quando acender."
+    },
+    {
+     "acao": "Fan Dance",
+     "btn": "LT+↑",
+     "regra": "Gaste penas na janela de 2 min ou com 4 penas."
+    },
+    {
+     "acao": "Saber Dance",
+     "btn": "LT+←",
+     "regra": "Com 50+ de Esprit."
+    },
+    {
+     "acao": "Standard Step",
+     "btn": "LT+↓",
+     "regra": "A cada 30s."
+    },
+    {
+     "acao": "Windmill",
+     "btn": "RT+X",
+     "regra": "Com 3+ inimigos: combo AoE e procs."
+    }
+   ],
+   "dicas": [
+    "Improvisation (RT×2+↓) existe a partir do 80; o plugin não usa, aperte em pausas do boss.",
+    "Fan Dance IV (86), Starfall Dance (90) e Tillana (82) ainda não existem."
+   ],
+   "explicacao": "O Flourish (a cada 60s) dá procs e Fan Dance III, e o Saber Dance gasta o Esprit a partir de 50. Improvisation é uma cura extra para as pausas do boss."
+  },
+  {
+   "nivel": 90,
+   "resumo": "Quase completo: entram Tillana, Fan Dance IV e Starfall Dance. Faltam Last Dance (92), Finishing Move (96) e Dance of the Dawn (100).",
+   "rotacao": [
+    {
+     "acao": "Technical Step",
+     "btn": "RT+↓",
+     "regra": "A cada 2 min: 4 passos, Technical Finish e depois Tillana (mesmo botão)."
+    },
+    {
+     "acao": "Devilment",
+     "btn": "LT×2+↑",
+     "regra": "Weave logo depois do Technical Finish."
+    },
+    {
+     "acao": "Flourish",
+     "btn": "RT×2+X",
+     "regra": "A cada 60s: libera Fan Dance III e IV e os procs."
+    },
+    {
+     "acao": "Starfall Dance",
+     "btn": "RT+←",
+     "regra": "Com Flourishing Starfall (vem do Devilment)."
+    },
+    {
+     "acao": "Fan Dance IV",
+     "btn": "RT+→",
+     "regra": "Weave quando acender."
+    },
+    {
+     "acao": "Fan Dance III",
+     "btn": "LT+→",
+     "regra": "Weave quando acender."
+    },
+    {
+     "acao": "Saber Dance",
+     "btn": "LT+←",
+     "regra": "Com 50+ de Esprit."
+    },
+    {
+     "acao": "Standard Step",
+     "btn": "LT+↓",
+     "regra": "A cada 30s."
+    }
+   ],
+   "dicas": [
+    "Tillana sai logo depois do Technical Finish e dá Esprit.",
+    "Mantenha o Standard Finish ativo e alinhe o Technical Finish a cada 2 min."
+   ],
+   "explicacao": "Quase o 100: depois do Technical Finish vêm Tillana, Starfall Dance e Fan Dance IV. Faltam Last Dance, Finishing Move e Dance of the Dawn."
+  }
+ ]
+}

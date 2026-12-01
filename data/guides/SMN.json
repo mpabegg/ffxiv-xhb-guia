@@ -1,0 +1,689 @@
+{
+ "job": "SMN",
+ "resumo": "Summoner é um caster de pet: alterna entre demis (Bahamut, Phoenix, Solar Bahamut) e egis (Titan, Garuda, Ifrit), com o GCD sempre preenchido por Ruin III ou Gemshine. Boa parte do dano vem de oGCDs (Searing Light, Enkindle, Astral Flow, Necrotize) encaixados entre os GCDs.",
+ "plugin_on": {
+  "principais": [
+   {
+    "btn": "LT+X",
+    "acao": "Ruin III",
+    "texto": "Rotação ST completa: demis, egis, Gemshine, Astral Flow, Energy Drain, Necrotize, Searing Light, Searing Flash, Ruin IV, Radiant Aegis, Addle, Lux Solaris e Lucid."
+   },
+   {
+    "btn": "RT+X",
+    "acao": "Tri-disaster",
+    "texto": "Rotação AoE completa, com Precious Brilliance, Energy Siphon e Painflare no lugar das versões ST."
+   }
+  ],
+  "manuais": [
+   {
+    "btn": "LT×2+Y",
+    "acao": "Resurrection",
+    "texto": "O Simple nunca levanta ninguém: Swiftcast e depois Resurrection."
+   },
+   {
+    "btn": "LT×2+X",
+    "acao": "Swiftcast",
+    "texto": "O Simple nunca usa Swiftcast; guarde para o Resurrection."
+   },
+   {
+    "btn": "LT×2+B",
+    "acao": "Physick",
+    "texto": "Cura de emergência; o plugin não usa."
+   },
+   {
+    "btn": "RT×2+↑",
+    "acao": "Surecast",
+    "texto": "Antes de knockback, para não perder o cast."
+   },
+   {
+    "btn": "LT×2+↓",
+    "acao": "Sleep",
+    "texto": "Só em conteúdo solo com adds; o plugin não usa."
+   }
+  ],
+  "dicas": [
+   "Com o plugin, LT+X e RT+X fazem tudo; os outros botões existem para jogar sem o plugin.",
+   "A troca ST ↔ AoE é sua: o Wrath não conta alvos. Use RT+X a partir de 3 inimigos.",
+   "O Simple não faz opener: no pull, só comece apertando LT+X.",
+   "No Simple, o Crimson Cyclone (dash do Ifrit) só sai com o alvo a até 3y (Safe Mode). Dá para trocar para Standard Rotation nas opções do Simple se você quiser o dash de longe.",
+   "O Slipstream (Garuda) tem cast; o Simple só usa parado, porque não gasta Swiftcast nele.",
+   "Com Magical Ranged DPS: Raise Feature + Retarget Raises, o LT×2+Y vira Swiftcast → Resurrection e mira no aliado morto."
+  ]
+ },
+ "plugin_off": {
+  "visao_geral": "O Summoner funciona em ciclos de 60s. Primeiro, invoque a demi (Bahamut, Phoenix ou Solar Bahamut, alternando no mesmo botão): nos 15s dela, o Ruin III vira um ataque mais forte, e Enkindle e Astral Flow entram nos weaves. Depois, invoque as três egis (Titan → Garuda → Ifrit), gastando os Gemshine de cada uma e o Astral Flow que cada egi libera. Energy Drain dá 2 Necrotize e um Ruin IV instantâneo, bom para andar. A cada 2 minutos, o Searing Light entra junto com uma demi e concentra o dano: Necrotize, Searing Flash e Enkindle dentro dessa janela.",
+  "opener": {
+   "nota": "Opener Lv100 do Wrath: pet em campo; Solar Bahamut, Searing Light, Searing Flash, Swiftcast e Energy Drain prontos. Ordem das egis: Titan → Garuda → Ifrit.",
+   "passos": [
+    {
+     "acao": "Ruin III",
+     "btn": "LT+X",
+     "nota": "Pré-cast ~1,5s antes do pull."
+    },
+    {
+     "acao": "Summon Bahamut",
+     "btn": "LT+↑",
+     "nota": "Aparece como Summon Solar Bahamut."
+    },
+    {
+     "acao": "Ruin III",
+     "btn": "LT+X",
+     "nota": "Vira Umbral Impulse."
+    },
+    {
+     "acao": "Searing Light",
+     "btn": "LT×2+↑",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Ruin III",
+     "btn": "LT+X",
+     "nota": "Umbral Impulse ×2."
+    },
+    {
+     "acao": "Energy Drain",
+     "btn": "LT+A",
+     "nota": "Weave: 2 stacks."
+    },
+    {
+     "acao": "Ruin III",
+     "btn": "LT+X",
+     "nota": "Umbral Impulse."
+    },
+    {
+     "acao": "Enkindle Bahamut",
+     "btn": "RT+↑",
+     "nota": "Enkindle Solar Bahamut."
+    },
+    {
+     "acao": "Necrotize",
+     "btn": "LT+B",
+     "nota": "1º stack."
+    },
+    {
+     "acao": "Ruin III",
+     "btn": "LT+X",
+     "nota": "Umbral Impulse."
+    },
+    {
+     "acao": "Astral Flow",
+     "btn": "RT+→",
+     "nota": "Vira Sunflare."
+    },
+    {
+     "acao": "Necrotize",
+     "btn": "LT+B",
+     "nota": "2º stack."
+    },
+    {
+     "acao": "Ruin III",
+     "btn": "LT+X",
+     "nota": "Umbral Impulse."
+    },
+    {
+     "acao": "Searing Flash",
+     "btn": "RT+↓",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Summon Titan II",
+     "btn": "LT+↓",
+     "nota": "1ª egi."
+    },
+    {
+     "acao": "Gemshine",
+     "btn": "LT+Y",
+     "nota": "Topaz Rite ×4, com Mountain Buster (RT+→) entre eles."
+    },
+    {
+     "acao": "Summon Garuda II",
+     "btn": "LT+←",
+     "nota": "2ª egi."
+    },
+    {
+     "acao": "Swiftcast",
+     "btn": "LT×2+X",
+     "nota": "Para o Slipstream sair instantâneo."
+    },
+    {
+     "acao": "Astral Flow",
+     "btn": "RT+→",
+     "nota": "Vira Slipstream."
+    }
+   ]
+  },
+  "st": [
+   {
+    "acao": "Summon Bahamut",
+    "btn": "LT+↑",
+    "regra": "Assim que estiver pronto (a cada 60s); o botão alterna Bahamut → Phoenix → Solar Bahamut."
+   },
+   {
+    "acao": "Summon Titan II",
+    "btn": "LT+↓",
+    "regra": "1ª egi quando não há demi nem attunement ativo."
+   },
+   {
+    "acao": "Summon Garuda II",
+    "btn": "LT+←",
+    "regra": "2ª egi."
+   },
+   {
+    "acao": "Summon Ifrit II",
+    "btn": "LT+→",
+    "regra": "3ª egi, fechando o ciclo."
+   },
+   {
+    "acao": "Gemshine",
+    "btn": "LT+Y",
+    "regra": "Gaste os stacks de attunement da egi atual (Topaz/Emerald/Ruby Rite)."
+   },
+   {
+    "acao": "Astral Flow",
+    "btn": "RT+→",
+    "regra": "Titan: Mountain Buster depois de cada Topaz Rite. Garuda: Slipstream parado. Ifrit: Crimson Cyclone e depois Crimson Strike."
+   },
+   {
+    "acao": "Enkindle Bahamut",
+    "btn": "RT+↑",
+    "regra": "Weave em toda demi."
+   },
+   {
+    "acao": "Astral Flow",
+    "btn": "RT+→",
+    "regra": "Na demi: Deathflare / Sunflare; na Phoenix vira Rekindle (cura um aliado)."
+   },
+   {
+    "acao": "Searing Light",
+    "btn": "LT×2+↑",
+    "regra": "Weave com uma demi em campo."
+   },
+   {
+    "acao": "Searing Flash",
+    "btn": "RT+↓",
+    "regra": "Weave enquanto Ruby's Glimmer estiver ativo."
+   },
+   {
+    "acao": "Energy Drain",
+    "btn": "LT+A",
+    "regra": "Sem stacks; se o Searing Light volta em menos de 30s, segure para a janela."
+   },
+   {
+    "acao": "Necrotize",
+    "btn": "LT+B",
+    "regra": "Gaste os 2 stacks dentro do Searing Light."
+   },
+   {
+    "acao": "Ruin IV",
+    "btn": "LT×2+A",
+    "regra": "Com Further Ruin: em movimento ou quando não há egi nem demi para invocar."
+   },
+   {
+    "acao": "Lux Solaris",
+    "btn": "RT×2+Y",
+    "regra": "Na fase Solar Bahamut, antes do buff acabar."
+   },
+   {
+    "acao": "Lucid Dreaming",
+    "btn": "RT×2+A",
+    "regra": "Com MP em 6.500 ou menos."
+   },
+   {
+    "acao": "Ruin III",
+    "btn": "LT+X",
+    "regra": "Preenchimento; vira Astral/Fountain of Fire/Umbral Impulse durante a demi."
+   }
+  ],
+  "aoe": {
+   "quando": "O Wrath não conta alvos: a troca é sua. Use RT+X a partir de 3 inimigos; demis, egis, Astral Flow, Enkindle e Searing Light seguem iguais.",
+   "prioridade": [
+    {
+     "acao": "Precious Brilliance",
+     "btn": "RT+Y",
+     "regra": "Gaste os stacks de attunement da egi."
+    },
+    {
+     "acao": "Astral Flow",
+     "btn": "RT+→",
+     "regra": "Mesmas regras do ST (Mountain Buster, Slipstream, Crimson Cyclone/Strike, Deathflare/Sunflare)."
+    },
+    {
+     "acao": "Energy Siphon",
+     "btn": "RT+A",
+     "regra": "Sem stacks; mesma regra de segurar do Energy Drain."
+    },
+    {
+     "acao": "Painflare",
+     "btn": "RT+B",
+     "regra": "Gaste os stacks dentro do Searing Light."
+    },
+    {
+     "acao": "Tri-disaster",
+     "btn": "RT+X",
+     "regra": "Preenchimento; vira Astral/Brand of Purgatory/Umbral Flare durante a demi."
+    }
+   ]
+  },
+  "burst": {
+   "nota": "Searing Light (120s) só entra com uma demi em campo. O Wrath atrasa a demi com um Ruin III extra se o Searing Light estiver a 3–8s de voltar, para alinhar.",
+   "passos": [
+    {
+     "acao": "Energy Drain",
+     "btn": "LT+A",
+     "nota": "Chegue na janela com 2 stacks."
+    },
+    {
+     "acao": "Summon Bahamut",
+     "btn": "LT+↑",
+     "nota": "Com o Searing Light pronto."
+    },
+    {
+     "acao": "Searing Light",
+     "btn": "LT×2+↑",
+     "nota": "Weave no 1º GCD da demi."
+    },
+    {
+     "acao": "Enkindle Bahamut",
+     "btn": "RT+↑",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Astral Flow",
+     "btn": "RT+→",
+     "nota": "Deathflare/Sunflare."
+    },
+    {
+     "acao": "Necrotize",
+     "btn": "LT+B",
+     "nota": "Os 2 stacks."
+    },
+    {
+     "acao": "Searing Flash",
+     "btn": "RT+↓",
+     "nota": "Weave."
+    }
+   ]
+  },
+  "defesa": {
+   "titulo": "Defesa e utilidade",
+   "itens": [
+    {
+     "acao": "Radiant Aegis",
+     "btn": "RT+←",
+     "regra": "Escudo em você; não deixe acumular 2 cargas."
+    },
+    {
+     "acao": "Addle",
+     "btn": "RT×2+B",
+     "regra": "Antes de raidwide, se o boss ainda não tem o debuff."
+    },
+    {
+     "acao": "Lux Solaris",
+     "btn": "RT×2+Y",
+     "regra": "Cura em área na fase Solar Bahamut."
+    },
+    {
+     "acao": "Astral Flow",
+     "btn": "RT+→",
+     "regra": "Na Phoenix vira Rekindle: cura um aliado (mire no tank)."
+    },
+    {
+     "acao": "Physick",
+     "btn": "LT×2+B",
+     "regra": "Cura de emergência."
+    },
+    {
+     "acao": "Resurrection",
+     "btn": "LT×2+Y",
+     "regra": "Depois de Swiftcast (LT×2+X)."
+    },
+    {
+     "acao": "Surecast",
+     "btn": "RT×2+↑",
+     "regra": "Antes de knockback conhecido."
+    }
+   ]
+  },
+  "recursos": [
+   {
+    "nome": "Aetherflow",
+    "texto": "Energy Drain/Siphon dá 2 stacks; Necrotize (ST) ou Painflare (AoE) gastam 1 cada."
+   },
+   {
+    "nome": "Attunement",
+    "texto": "Cada egi dá stacks para Gemshine (ST) ou Precious Brilliance (AoE)."
+   },
+   {
+    "nome": "Further Ruin",
+    "texto": "Vem de Energy Drain/Siphon e libera Ruin IV (instantâneo, ótimo em movimento)."
+   },
+   {
+    "nome": "Demis",
+    "texto": "Uma a cada 60s, durando 15s; o mesmo botão alterna Bahamut → Phoenix → Solar Bahamut."
+   },
+   {
+    "nome": "Ruby's Glimmer / Refulgent Lux",
+    "texto": "Glimmer libera Searing Flash; Refulgent Lux (Solar Bahamut) libera Lux Solaris."
+   }
+  ]
+ },
+ "transformacoes": [
+  {
+   "acao": "Ruin III",
+   "btn": "LT+X",
+   "vira": "Astral Impulse / Fountain of Fire / Umbral Impulse",
+   "quando": "Durante Bahamut / Phoenix / Solar Bahamut."
+  },
+  {
+   "acao": "Tri-disaster",
+   "btn": "RT+X",
+   "vira": "Astral Flare / Brand of Purgatory / Umbral Flare",
+   "quando": "Durante Bahamut / Phoenix / Solar Bahamut."
+  },
+  {
+   "acao": "Summon Bahamut",
+   "btn": "LT+↑",
+   "vira": "Summon Phoenix / Summon Solar Bahamut",
+   "quando": "Alterna a cada uso."
+  },
+  {
+   "acao": "Enkindle Bahamut",
+   "btn": "RT+↑",
+   "vira": "Enkindle Phoenix / Enkindle Solar Bahamut",
+   "quando": "Na demi correspondente."
+  },
+  {
+   "acao": "Astral Flow",
+   "btn": "RT+→",
+   "vira": "Deathflare / Rekindle / Sunflare",
+   "quando": "Na demi Bahamut / Phoenix / Solar Bahamut."
+  },
+  {
+   "acao": "Astral Flow",
+   "btn": "RT+→",
+   "vira": "Mountain Buster / Slipstream / Crimson Cyclone → Crimson Strike",
+   "quando": "Com Titan / Garuda / Ifrit."
+  },
+  {
+   "acao": "Gemshine",
+   "btn": "LT+Y",
+   "vira": "Topaz / Emerald / Ruby Rite",
+   "quando": "Conforme a egi atual."
+  },
+  {
+   "acao": "Precious Brilliance",
+   "btn": "RT+Y",
+   "vira": "Topaz / Emerald / Ruby Catastrophe",
+   "quando": "Conforme a egi atual."
+  },
+  {
+   "acao": "Resurrection",
+   "btn": "LT×2+Y",
+   "vira": "Swiftcast → Resurrection",
+   "quando": "Com o plugin e Magical Ranged DPS: Raise Feature ligada."
+  }
+ ],
+ "fontes": [
+  "SMN/SMN.cs:14-58 — Simple ST",
+  "SMN/SMN.cs:44-54 — ordem das egis Titan → Garuda → Ifrit",
+  "SMN/SMN.cs:60-104 — Simple AoE",
+  "SMN/SMN_Helper.cs:318-511 — oGCDs (Searing Light só com demi, Energy Drain segurado se Searing < 30s, Necrotize no Searing)",
+  "SMN/SMN_Helper.cs:515-565 — mitigação (Lux Solaris, Radiant Aegis, Addle)",
+  "SMN/SMN_Helper.cs:569-771 — invocações e fases das egis",
+  "SMN/SMN_Helper.cs:777-857 — opener Lv100",
+  "SMN/SMN_Config.cs:49-55 — Safe Mode vs Standard Rotation"
+ ],
+ "niveis": [
+  {
+   "nivel": 50,
+   "resumo": "Sem demi: Aethercharge a cada 60s libera as três egis; gaste os Gemshine de cada uma e use Energy Drain e Fester assim que prontos.",
+   "rotacao": [
+    {
+     "acao": "Summon Carbuncle",
+     "btn": "RT×2+↓",
+     "regra": "Sem o Carbuncle, as invocações não funcionam."
+    },
+    {
+     "acao": "Summon Bahamut",
+     "btn": "LT+↑",
+     "regra": "Aethercharge: weave a cada 60s em combate; libera as 3 egis."
+    },
+    {
+     "acao": "Summon Titan II",
+     "btn": "LT+↓",
+     "regra": "Summon Titan; depois Garuda (LT+←) e Ifrit (LT+→)."
+    },
+    {
+     "acao": "Gemshine",
+     "btn": "LT+Y",
+     "regra": "Gaste todos os stacks da egi (Titan e Garuda 4, Ifrit 2) antes da próxima."
+    },
+    {
+     "acao": "Energy Drain",
+     "btn": "LT+A",
+     "regra": "Assim que pronto, sem stacks de Aetherflow."
+    },
+    {
+     "acao": "Necrotize",
+     "btn": "LT+B",
+     "regra": "Fester: gaste os 2 stacks."
+    },
+    {
+     "acao": "Ruin III",
+     "btn": "LT+X",
+     "regra": "Ruin II de preenchimento."
+    },
+    {
+     "acao": "Tri-disaster",
+     "btn": "RT+X",
+     "regra": "Outburst com 3+ inimigos; Precious Brilliance (RT+Y) no lugar do Gemshine."
+    }
+   ],
+   "dicas": [
+    "Ainda não existe Searing Light: não há o que guardar, gaste tudo assim que estiver pronto.",
+    "Guarde o Swiftcast para o Resurrection."
+   ],
+   "explicacao": "Ainda sem demi: o Aethercharge (botão da demi) a cada 60s libera as três egis, e você gasta os Gemshine de cada uma antes de invocar a próxima. O Energy Drain dá 2 Fester; sem Searing Light, use tudo assim que estiver pronto."
+  },
+  {
+   "nivel": 60,
+   "resumo": "Entra o Dreadwyrm Trance: a cada 60s, 15s com Astral Impulse no LT+X e Deathflare no RT+→.",
+   "rotacao": [
+    {
+     "acao": "Summon Bahamut",
+     "btn": "LT+↑",
+     "regra": "Dreadwyrm Trance a cada 60s."
+    },
+    {
+     "acao": "Ruin III",
+     "btn": "LT+X",
+     "regra": "Ruin III; vira Astral Impulse durante o trance."
+    },
+    {
+     "acao": "Astral Flow",
+     "btn": "RT+→",
+     "regra": "Deathflare: weave uma vez por trance."
+    },
+    {
+     "acao": "Summon Titan II",
+     "btn": "LT+↓",
+     "regra": "Depois do trance: Titan → Garuda → Ifrit."
+    },
+    {
+     "acao": "Gemshine",
+     "btn": "LT+Y",
+     "regra": "Gaste os stacks de cada egi."
+    },
+    {
+     "acao": "Energy Drain",
+     "btn": "LT+A",
+     "regra": "Assim que pronto."
+    },
+    {
+     "acao": "Necrotize",
+     "btn": "LT+B",
+     "regra": "Fester: gaste os 2 stacks."
+    },
+    {
+     "acao": "Tri-disaster",
+     "btn": "RT+X",
+     "regra": "Outburst com 3+ inimigos (vira Astral Flare no trance)."
+    }
+   ],
+   "dicas": [
+    "Ruin IV só chega no 62: ainda não há GCD instantâneo para andar fora das egis."
+   ],
+   "explicacao": "O botão da demi vira Dreadwyrm Trance: a cada 60s, 15s em que o Ruin III vira Astral Impulse e o Astral Flow vira Deathflare. Fora do trance, egis e Gemshine como no 50."
+  },
+  {
+   "nivel": 70,
+   "resumo": "Chegam Summon Bahamut, Enkindle Bahamut, Searing Light e Ruin IV: uma janela de 15s a cada 60s, e a de 2 min com Searing Light.",
+   "rotacao": [
+    {
+     "acao": "Summon Bahamut",
+     "btn": "LT+↑",
+     "regra": "A cada 60s."
+    },
+    {
+     "acao": "Searing Light",
+     "btn": "LT×2+↑",
+     "regra": "Weave no começo da demi, a cada 2 min."
+    },
+    {
+     "acao": "Enkindle Bahamut",
+     "btn": "RT+↑",
+     "regra": "Weave durante a demi."
+    },
+    {
+     "acao": "Astral Flow",
+     "btn": "RT+→",
+     "regra": "Deathflare durante a demi."
+    },
+    {
+     "acao": "Summon Titan II",
+     "btn": "LT+↓",
+     "regra": "Depois da demi: Titan → Garuda → Ifrit."
+    },
+    {
+     "acao": "Gemshine",
+     "btn": "LT+Y",
+     "regra": "Gaste os stacks de cada egi."
+    },
+    {
+     "acao": "Necrotize",
+     "btn": "LT+B",
+     "regra": "Fester: de preferência dentro do Searing Light."
+    },
+    {
+     "acao": "Ruin IV",
+     "btn": "LT×2+A",
+     "regra": "Com Further Ruin: instantâneo, ótimo para andar."
+    }
+   ],
+   "dicas": [
+    "No AoE, o RT+X ainda é Outburst (Tri-disaster no 74)."
+   ],
+   "explicacao": "Chegam Summon Bahamut (com Enkindle Bahamut), Searing Light e Ruin IV. Uma demi a cada 60s; a cada 2 minutos, Searing Light junto com a demi, guardando o Fester para essa janela."
+  },
+  {
+   "nivel": 80,
+   "resumo": "Phoenix entra no ciclo: Bahamut e Phoenix alternam a cada 60s; na Phoenix o Astral Flow vira Rekindle (cura).",
+   "rotacao": [
+    {
+     "acao": "Summon Bahamut",
+     "btn": "LT+↑",
+     "regra": "Alterna Bahamut → Phoenix a cada 60s."
+    },
+    {
+     "acao": "Searing Light",
+     "btn": "LT×2+↑",
+     "regra": "Weave com uma demi em campo, a cada 2 min."
+    },
+    {
+     "acao": "Enkindle Bahamut",
+     "btn": "RT+↑",
+     "regra": "Weave durante a demi (vira Enkindle Phoenix)."
+    },
+    {
+     "acao": "Astral Flow",
+     "btn": "RT+→",
+     "regra": "Deathflare na Bahamut; Rekindle na Phoenix (mire no tank)."
+    },
+    {
+     "acao": "Summon Titan II",
+     "btn": "LT+↓",
+     "regra": "Titan → Garuda → Ifrit."
+    },
+    {
+     "acao": "Gemshine",
+     "btn": "LT+Y",
+     "regra": "Agora são os Rites (Topaz/Emerald/Ruby Rite)."
+    },
+    {
+     "acao": "Necrotize",
+     "btn": "LT+B",
+     "regra": "Fester dentro do Searing Light."
+    },
+    {
+     "acao": "Tri-disaster",
+     "btn": "RT+X",
+     "regra": "Tri-disaster com 3+ inimigos; Precious Brilliance no lugar do Gemshine."
+    }
+   ],
+   "dicas": [
+    "Mountain Buster, Slipstream e Crimson Cyclone só existem a partir do 86: no 80 a fase das egis é só Gemshine."
+   ],
+   "explicacao": "A Phoenix entra: Bahamut e Phoenix alternam a cada 60s no mesmo botão. Na Phoenix, o Astral Flow vira Rekindle, uma cura. As egis ainda não têm Astral Flow próprio."
+  },
+  {
+   "nivel": 90,
+   "resumo": "Quase completo: egis II e os Astral Flow das egis. Faltam Necrotize (92), Searing Flash (96) e Solar Bahamut/Lux Solaris (100).",
+   "rotacao": [
+    {
+     "acao": "Summon Bahamut",
+     "btn": "LT+↑",
+     "regra": "Alterna Bahamut → Phoenix a cada 60s."
+    },
+    {
+     "acao": "Searing Light",
+     "btn": "LT×2+↑",
+     "regra": "Weave com uma demi em campo."
+    },
+    {
+     "acao": "Enkindle Bahamut",
+     "btn": "RT+↑",
+     "regra": "Weave durante a demi."
+    },
+    {
+     "acao": "Astral Flow",
+     "btn": "RT+→",
+     "regra": "Demi: Deathflare/Rekindle. Egis: Mountain Buster, Slipstream, Crimson Cyclone → Strike."
+    },
+    {
+     "acao": "Summon Titan II",
+     "btn": "LT+↓",
+     "regra": "Titan II → Garuda II → Ifrit II."
+    },
+    {
+     "acao": "Gemshine",
+     "btn": "LT+Y",
+     "regra": "Gaste os Rites de cada egi."
+    },
+    {
+     "acao": "Necrotize",
+     "btn": "LT+B",
+     "regra": "Ainda Fester: dentro do Searing Light."
+    },
+    {
+     "acao": "Tri-disaster",
+     "btn": "RT+X",
+     "regra": "Com 3+ inimigos."
+    }
+   ],
+   "dicas": [
+    "Crimson Cyclone é um dash até o alvo: no Simple (Safe Mode) só sai a até 3y."
+   ],
+   "explicacao": "Quase o 100: as egis viram II e cada uma libera o seu Astral Flow (Mountain Buster, Slipstream, Crimson Cyclone/Strike). Só falta a Solar Bahamut."
+  }
+ ]
+}

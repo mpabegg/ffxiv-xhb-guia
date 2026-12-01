@@ -1,0 +1,5 @@
+# Gerado por build.py (o GitHub Actions gera o site a cada push)
+guia-xhb.html
+_site/
+__pycache__/
+*.pyc

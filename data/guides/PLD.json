@@ -1,0 +1,752 @@
+{
+ "job": "PLD",
+ "resumo": "Paladin é o tank de escudo: fecha o combo Fast Blade → Riot Blade → Royal Authority para gerar Divine Might e Atonement Ready, e usa Holy Sheltron como mitigação principal. O dano se concentra na janela de Fight or Flight a cada 60s, com Goring Blade, Imperator → cadeia de Confiteor e as três Atonement.",
+ "plugin_on": {
+  "principais": [
+   {
+    "btn": "LT+X",
+    "acao": "Fast Blade",
+    "texto": "Rotação ST completa: combo, Goring Blade, Atonement, Holy Spirit, cadeia de Confiteor, Fight or Flight, Circle of Scorn, Expiacion, Intervene, interrupções e mitigação."
+   },
+   {
+    "btn": "RT+X",
+    "acao": "Total Eclipse",
+    "texto": "Rotação AoE completa: Total Eclipse → Prominence, Holy Circle com Divine Might, Confiteor e os oGCDs."
+   },
+   {
+    "btn": "LT+A",
+    "acao": "Holy Sheltron",
+    "texto": "O Simple já usa com 50+ de Oath; aperte à mão antes de um golpe forte."
+   },
+   {
+    "btn": "RT+A",
+    "acao": "Divine Veil",
+    "texto": "O Simple usa em dano de grupo; apertar à mão é opcional."
+   }
+  ],
+  "manuais": [
+   {
+    "btn": "RT×2+↓",
+    "acao": "Iron Will",
+    "texto": "Ligue antes do pull (stance de tank); o plugin não gerencia."
+   },
+   {
+    "btn": "LT×2+X",
+    "acao": "Provoke",
+    "texto": "Pega o aggro de um add solto ou abre a troca de tank."
+   },
+   {
+    "btn": "LT×2+Y",
+    "acao": "Shirk",
+    "texto": "Fecha a troca de tank; com Shirk Retargeting vai sozinho para o outro tank."
+   },
+   {
+    "btn": "LT×2+B",
+    "acao": "Intervention",
+    "texto": "Escudo em um aliado antes de dano pesado nele."
+   },
+   {
+    "btn": "RT×2+→",
+    "acao": "Passage of Arms",
+    "texto": "Antes de dano em área no grupo; fique parado canalizando."
+   },
+   {
+    "btn": "LT×2+→",
+    "acao": "Clemency",
+    "texto": "Cura de emergência; o plugin não usa."
+   },
+   {
+    "btn": "RT×2+Y",
+    "acao": "Hallowed Ground",
+    "texto": "Invulnerabilidade quando você vai morrer; o Simple só usa com HP ≤20% ou 5+ adds."
+   }
+  ],
+  "dicas": [
+   "A mitigação do Simple vem ligada por padrão: Holy Sheltron com 50+ de Oath, Rampart/Bulwark com 3+ adds e Hallowed Ground/Guardian/Arm's Length/Reprisal com 5+ adds.",
+   "O Simple segura o Fight or Flight nos primeiros ~8s de combate: o pull parece lento de propósito.",
+   "Interject, Low Blow e Shield Bash já são automáticos no Simple.",
+   "O Simple não faz opener: no pull, só comece apertando LT+X.",
+   "Ligue Tank: Interrupt Feature, Tank: Shirk Retargeting e Tank: Double Reprisal Protection. Opcionais: One-Button Mitigation no Bulwark e One-Button Party Mitigation no Divine Veil."
+  ]
+ },
+ "plugin_off": {
+  "visao_geral": "O Paladin repete o combo Fast Blade → Riot Blade → Royal Authority. O Royal Authority libera a cadeia de 3 Atonement (no mesmo botão) e um Divine Might, que deixa o próximo Holy Spirit instantâneo e mais forte. A cada 60s, o Fight or Flight abre a janela de burst: o Imperator libera o Confiteor e as 3 Blades, e entram também Goring Blade, Circle of Scorn, Expiacion e as 2 cargas de Intervene. Na defesa, use Holy Sheltron sempre que o Oath passar de 50 e reveze os cooldowns grandes (Rampart, Guardian, Bulwark) entre os pulls e os tank busters.",
+  "opener": {
+   "nota": "Opener Lv100 do Wrath: Fight or Flight, Imperator, Circle of Scorn e Expiacion prontos. Comece o Holy Spirit ~1,75s antes do pull (pule se já estiver colado no inimigo).",
+   "passos": [
+    {
+     "acao": "Holy Spirit",
+     "btn": "LT+→",
+     "nota": "Pré-cast, terminando no pull."
+    },
+    {
+     "acao": "Fast Blade",
+     "btn": "LT+X",
+     "nota": ""
+    },
+    {
+     "acao": "Riot Blade",
+     "btn": "LT+Y",
+     "nota": ""
+    },
+    {
+     "acao": "Royal Authority",
+     "btn": "LT+B",
+     "nota": ""
+    },
+    {
+     "acao": "Fight or Flight",
+     "btn": "LT×2+↑",
+     "nota": "Weave; libera o Goring Blade."
+    },
+    {
+     "acao": "Imperator",
+     "btn": "RT+↑",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Confiteor",
+     "btn": "LT+←",
+     "nota": ""
+    },
+    {
+     "acao": "Circle of Scorn",
+     "btn": "RT+→",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Expiacion",
+     "btn": "RT+↓",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Confiteor",
+     "btn": "LT+←",
+     "nota": "Blade of Faith."
+    },
+    {
+     "acao": "Intervene",
+     "btn": "RT×2+A",
+     "nota": "1ª carga."
+    },
+    {
+     "acao": "Confiteor",
+     "btn": "LT+←",
+     "nota": "Blade of Truth."
+    },
+    {
+     "acao": "Intervene",
+     "btn": "RT×2+A",
+     "nota": "2ª carga."
+    },
+    {
+     "acao": "Confiteor",
+     "btn": "LT+←",
+     "nota": "Blade of Valor."
+    },
+    {
+     "acao": "Imperator",
+     "btn": "RT+↑",
+     "nota": "Blade of Honor."
+    },
+    {
+     "acao": "Goring Blade",
+     "btn": "LT+↓",
+     "nota": "Depois da cadeia."
+    },
+    {
+     "acao": "Atonement",
+     "btn": "LT+↑",
+     "nota": "Atonement → Supplication → Sepulchre (3 GCDs no mesmo botão)."
+    },
+    {
+     "acao": "Holy Spirit",
+     "btn": "LT+→",
+     "nota": "Gasta o Divine Might e fecha a janela."
+    }
+   ]
+  },
+  "st": [
+   {
+    "acao": "Fast Blade",
+    "btn": "LT+X",
+    "regra": "Abre o combo."
+   },
+   {
+    "acao": "Riot Blade",
+    "btn": "LT+Y",
+    "regra": "Depois de Fast Blade."
+   },
+   {
+    "acao": "Atonement",
+    "btn": "LT+↑",
+    "regra": "Com Atonement Ready, depois do Riot Blade: Atonement → Supplication → Sepulchre no mesmo botão."
+   },
+   {
+    "acao": "Royal Authority",
+    "btn": "LT+B",
+    "regra": "Fecha o combo quando não houver Atonement; dá Divine Might e novo Atonement Ready."
+   },
+   {
+    "acao": "Fight or Flight",
+    "btn": "LT×2+↑",
+    "regra": "Weave a cada 60s; libera o Goring Blade."
+   },
+   {
+    "acao": "Imperator",
+    "btn": "RT+↑",
+    "regra": "Weave logo depois do Fight or Flight."
+   },
+   {
+    "acao": "Confiteor",
+    "btn": "LT+←",
+    "regra": "Com Requiescat: Confiteor → Blade of Faith → Truth → Valor (mesmo botão); depois Imperator vira Blade of Honor."
+   },
+   {
+    "acao": "Goring Blade",
+    "btn": "LT+↓",
+    "regra": "Dentro do Fight or Flight, depois da cadeia do Confiteor."
+   },
+   {
+    "acao": "Holy Spirit",
+    "btn": "LT+→",
+    "regra": "Gaste o Divine Might, de preferência dentro do Fight or Flight."
+   },
+   {
+    "acao": "Circle of Scorn",
+    "btn": "RT+→",
+    "regra": "Weave quando pronto, se o Fight or Flight não voltar em menos de 15s."
+   },
+   {
+    "acao": "Expiacion",
+    "btn": "RT+↓",
+    "regra": "Mesma regra do Circle of Scorn."
+   },
+   {
+    "acao": "Intervene",
+    "btn": "RT×2+A",
+    "regra": "Guarde as 2 cargas para a janela do Fight or Flight."
+   },
+   {
+    "acao": "Shield Lob",
+    "btn": "LT×2+A",
+    "regra": "Fora de alcance e em movimento; parado, prefira Holy Spirit."
+   }
+  ],
+  "aoe": {
+   "quando": "O Wrath não troca sozinho: use RT+X com 3+ inimigos. Com até 3 alvos o Goring Blade ainda vale.",
+   "prioridade": [
+    {
+     "acao": "Total Eclipse",
+     "btn": "RT+X",
+     "regra": "Abre o combo AoE."
+    },
+    {
+     "acao": "Prominence",
+     "btn": "RT+Y",
+     "regra": "Depois de Total Eclipse; dá Divine Might."
+    },
+    {
+     "acao": "Holy Circle",
+     "btn": "RT+B",
+     "regra": "Gaste o Divine Might."
+    },
+    {
+     "acao": "Imperator",
+     "btn": "RT+↑",
+     "regra": "Weave com Fight or Flight."
+    },
+    {
+     "acao": "Confiteor",
+     "btn": "LT+←",
+     "regra": "Com Requiescat: a cadeia inteira (acerta em área)."
+    },
+    {
+     "acao": "Circle of Scorn",
+     "btn": "RT+→",
+     "regra": "Weave quando pronto."
+    },
+    {
+     "acao": "Expiacion",
+     "btn": "RT+↓",
+     "regra": "Weave quando pronto."
+    },
+    {
+     "acao": "Goring Blade",
+     "btn": "LT+↓",
+     "regra": "Só com até 3 alvos."
+    }
+   ]
+  },
+  "burst": {
+   "nota": "Fight or Flight a cada 60s concede o Goring Blade Ready: tudo de mais forte entra nessa janela. Fora dela, combo 1-2-3 com a cadeia de Atonement.",
+   "passos": [
+    {
+     "acao": "Fight or Flight",
+     "btn": "LT×2+↑",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Imperator",
+     "btn": "RT+↑",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Confiteor",
+     "btn": "LT+←",
+     "nota": "Confiteor + 3 Blades no mesmo botão."
+    },
+    {
+     "acao": "Circle of Scorn",
+     "btn": "RT+→",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Expiacion",
+     "btn": "RT+↓",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Intervene",
+     "btn": "RT×2+A",
+     "nota": "2 cargas, entre as Blades."
+    },
+    {
+     "acao": "Imperator",
+     "btn": "RT+↑",
+     "nota": "Blade of Honor."
+    },
+    {
+     "acao": "Goring Blade",
+     "btn": "LT+↓",
+     "nota": ""
+    },
+    {
+     "acao": "Atonement",
+     "btn": "LT+↑",
+     "nota": "As 3 Atonement."
+    },
+    {
+     "acao": "Holy Spirit",
+     "btn": "LT+→",
+     "nota": "Gaste o Divine Might."
+    }
+   ]
+  },
+  "defesa": {
+   "titulo": "Mitigação e tanking",
+   "itens": [
+    {
+     "acao": "Iron Will",
+     "btn": "RT×2+↓",
+     "regra": "Ligue antes do pull se você for o tank principal."
+    },
+    {
+     "acao": "Holy Sheltron",
+     "btn": "LT+A",
+     "regra": "Mitigação curta: use com 50+ de Oath sempre que for apanhar; não deixe o Oath em 100."
+    },
+    {
+     "acao": "Rampart",
+     "btn": "RT+←",
+     "regra": "Tank buster ou pull grande (90s)."
+    },
+    {
+     "acao": "Guardian",
+     "btn": "RT×2+X",
+     "regra": "Tank buster grande (120s)."
+    },
+    {
+     "acao": "Bulwark",
+     "btn": "RT×2+←",
+     "regra": "Quando Rampart e Guardian estiverem em cooldown."
+    },
+    {
+     "acao": "Hallowed Ground",
+     "btn": "RT×2+Y",
+     "regra": "Emergência: invulnerável por 10s."
+    },
+    {
+     "acao": "Reprisal",
+     "btn": "RT×2+B",
+     "regra": "Antes de raidwide ou em pull grande."
+    },
+    {
+     "acao": "Divine Veil",
+     "btn": "RT+A",
+     "regra": "Escudo no grupo antes de raidwide."
+    },
+    {
+     "acao": "Passage of Arms",
+     "btn": "RT×2+→",
+     "regra": "Antes de dano em área; fique parado de costas para o grupo atrás de você."
+    },
+    {
+     "acao": "Arm's Length",
+     "btn": "RT×2+↑",
+     "regra": "Antes de knockback, ou em pull grande pelo slow."
+    },
+    {
+     "acao": "Intervention",
+     "btn": "LT×2+B",
+     "regra": "Proteção em um aliado (ex.: o outro tank)."
+    },
+    {
+     "acao": "Clemency",
+     "btn": "LT×2+→",
+     "regra": "Cura de emergência."
+    },
+    {
+     "acao": "Provoke",
+     "btn": "LT×2+X",
+     "regra": "Pega o aggro."
+    },
+    {
+     "acao": "Shirk",
+     "btn": "LT×2+Y",
+     "regra": "Passa parte do aggro para o outro tank."
+    },
+    {
+     "acao": "Interject",
+     "btn": "LT×2+←",
+     "regra": "Interrompe casts (barra pulsando)."
+    },
+    {
+     "acao": "Low Blow",
+     "btn": "LT×2+↓",
+     "regra": "Stun em inimigos comuns."
+    }
+   ]
+  },
+  "recursos": [
+   {
+    "nome": "Oath Gauge",
+    "texto": "0 a 100; Holy Sheltron custa 50. Gaste antes de chegar a 100."
+   },
+   {
+    "nome": "Divine Might",
+    "texto": "Vem do Royal Authority (ST) e Prominence (AoE); gaste em Holy Spirit ou Holy Circle."
+   },
+   {
+    "nome": "Atonement Ready",
+    "texto": "Vem do Royal Authority: Atonement → Supplication → Sepulchre no mesmo botão."
+   },
+   {
+    "nome": "Goring Blade Ready",
+    "texto": "Vem do Fight or Flight: um Goring Blade por minuto."
+   },
+   {
+    "nome": "Requiescat",
+    "texto": "Vem do Imperator: libera a cadeia de Confiteor e deixa Holy Spirit/Circle instantâneos."
+   },
+   {
+    "nome": "MP",
+    "texto": "Holy Spirit, Holy Circle e a cadeia de Confiteor gastam MP; não zere antes do burst."
+   }
+  ]
+ },
+ "transformacoes": [
+  {
+   "acao": "Atonement",
+   "btn": "LT+↑",
+   "vira": "Supplication → Sepulchre",
+   "quando": "Em sequência, no mesmo botão."
+  },
+  {
+   "acao": "Confiteor",
+   "btn": "LT+←",
+   "vira": "Blade of Faith → Blade of Truth → Blade of Valor",
+   "quando": "Em sequência, a partir do 90."
+  },
+  {
+   "acao": "Imperator",
+   "btn": "RT+↑",
+   "vira": "Blade of Honor",
+   "quando": "Depois da cadeia do Confiteor."
+  },
+  {
+   "acao": "Iron Will",
+   "btn": "RT×2+↓",
+   "vira": "Release Iron Will",
+   "quando": "Com a stance ligada."
+  },
+  {
+   "acao": "Low Blow",
+   "btn": "LT×2+↓",
+   "vira": "Interject / Shield Bash",
+   "quando": "Com o plugin e Tank: Interrupt Feature: Interject se o cast puder ser interrompido, Shield Bash se os dois estiverem em cooldown."
+  }
+ ],
+ "fontes": [
+  "PLD/PLD.cs:16-80 — Simple ST e AoE",
+  "PLD/PLD_Helper.cs:124-412 — mitigação do Simple (Sheltron 50 Oath, Hallowed 20%, Divine Veil 80%, adds)",
+  "PLD/PLD_Helper.cs:446-597 — oGCDs (FoF após 8s, Intervene na janela, Circle/Expiacion com FoF > 15s)",
+  "PLD/PLD_Helper.cs:601-752 — GCDs (Confiteor/Blades, Goring Blade com Goring Blade Ready, Atonement após Riot Blade)",
+  "PLD/PLD_Helper.cs:776-898 — opener Lv100",
+  "PLD/PLD_Config.cs:26-34 — Simple com mitigação incluída por padrão",
+  "ALL/ALL.cs:64-131 — Tank: Interrupt, Reprisal, Shirk Retargeting"
+ ],
+ "niveis": [
+  {
+   "nivel": 50,
+   "resumo": "Combo puro: Fast Blade → Riot Blade → Rage of Halone, com Fight or Flight, Spirits Within e Circle of Scorn nos weaves e Sheltron como mitigação.",
+   "rotacao": [
+    {
+     "acao": "Fast Blade",
+     "btn": "LT+X",
+     "regra": "Abre o combo."
+    },
+    {
+     "acao": "Riot Blade",
+     "btn": "LT+Y",
+     "regra": "Depois de Fast Blade."
+    },
+    {
+     "acao": "Royal Authority",
+     "btn": "LT+B",
+     "regra": "Rage of Halone fecha o combo."
+    },
+    {
+     "acao": "Fight or Flight",
+     "btn": "LT×2+↑",
+     "regra": "No pull e sempre que voltar: aumenta o dano."
+    },
+    {
+     "acao": "Circle of Scorn",
+     "btn": "RT+→",
+     "regra": "Weave sempre que pronto, de preferência no Fight or Flight."
+    },
+    {
+     "acao": "Expiacion",
+     "btn": "RT+↓",
+     "regra": "Spirits Within: weave sempre que pronto."
+    },
+    {
+     "acao": "Total Eclipse",
+     "btn": "RT+X",
+     "regra": "3+ inimigos: Total Eclipse → Prominence (RT+Y)."
+    },
+    {
+     "acao": "Holy Sheltron",
+     "btn": "LT+A",
+     "regra": "Sheltron: gaste o Oath (50) antes de chegar a 100."
+    }
+   ],
+   "dicas": [
+    "Ainda não existem Goring Blade, Holy Spirit, Requiescat nem Confiteor.",
+    "Mitigação: Rampart (RT+←), Sentinel (RT×2+X) e Hallowed Ground (RT×2+Y) na emergência."
+   ],
+   "explicacao": "Combo 1-2-3 (Fast Blade, Riot Blade, Rage of Halone) com Fight or Flight, Circle of Scorn e Spirits Within nos weaves. Sheltron é a mitigação de uso frequente; Rampart, Sentinel e Hallowed Ground ficam para os golpes fortes."
+  },
+  {
+   "nivel": 60,
+   "resumo": "Entram Royal Authority, Goring Blade, Bulwark e Divine Veil; ainda sem magia (Holy Spirit, Requiescat).",
+   "rotacao": [
+    {
+     "acao": "Fast Blade",
+     "btn": "LT+X",
+     "regra": "Abre o combo."
+    },
+    {
+     "acao": "Riot Blade",
+     "btn": "LT+Y",
+     "regra": "Depois de Fast Blade."
+    },
+    {
+     "acao": "Royal Authority",
+     "btn": "LT+B",
+     "regra": "Agora é Royal Authority."
+    },
+    {
+     "acao": "Fight or Flight",
+     "btn": "LT×2+↑",
+     "regra": "No pull e sempre que voltar; libera o Goring Blade."
+    },
+    {
+     "acao": "Goring Blade",
+     "btn": "LT+↓",
+     "regra": "Dentro do Fight or Flight (Goring Blade Ready)."
+    },
+    {
+     "acao": "Circle of Scorn",
+     "btn": "RT+→",
+     "regra": "Weave dentro do Fight or Flight."
+    },
+    {
+     "acao": "Expiacion",
+     "btn": "RT+↓",
+     "regra": "Spirits Within: weave sempre que pronto."
+    },
+    {
+     "acao": "Total Eclipse",
+     "btn": "RT+X",
+     "regra": "3+ inimigos: Total Eclipse → Prominence."
+    }
+   ],
+   "dicas": [
+    "Bulwark (RT×2+←) e Divine Veil (RT+A) entram para mitigação."
+   ],
+   "explicacao": "O Royal Authority substitui o Rage of Halone e o Goring Blade entra; ele só fica disponível depois do Fight or Flight, então coloque-o dentro da janela. Bulwark e Divine Veil reforçam a defesa."
+  },
+  {
+   "nivel": 70,
+   "resumo": "Entram Holy Spirit, Requiescat, Intervene e Passage of Arms: a janela vira Fight or Flight + Requiescat → Holy Spirit.",
+   "rotacao": [
+    {
+     "acao": "Fast Blade",
+     "btn": "LT+X",
+     "regra": "Abre o combo."
+    },
+    {
+     "acao": "Riot Blade",
+     "btn": "LT+Y",
+     "regra": "Depois de Fast Blade."
+    },
+    {
+     "acao": "Royal Authority",
+     "btn": "LT+B",
+     "regra": "Fecha o combo."
+    },
+    {
+     "acao": "Fight or Flight",
+     "btn": "LT×2+↑",
+     "regra": "Abre a janela."
+    },
+    {
+     "acao": "Goring Blade",
+     "btn": "LT+↓",
+     "regra": "Dentro do Fight or Flight."
+    },
+    {
+     "acao": "Imperator",
+     "btn": "RT+↑",
+     "regra": "Requiescat: weave na janela."
+    },
+    {
+     "acao": "Holy Spirit",
+     "btn": "LT+→",
+     "regra": "Gaste os stacks de Requiescat (instantâneo); fora disso, use para puxar de longe."
+    },
+    {
+     "acao": "Total Eclipse",
+     "btn": "RT+X",
+     "regra": "3+ inimigos: Total Eclipse → Prominence."
+    }
+   ],
+   "dicas": [
+    "Intervene (RT×2+A) fecha distância; Intervention (LT×2+B) e Passage of Arms (RT×2+→) protegem aliados."
+   ],
+   "explicacao": "A janela do Fight or Flight ganha o Requiescat, que deixa o Holy Spirit instantâneo e forte. Intervene fecha distância, e Passage of Arms protege o grupo."
+  },
+  {
+   "nivel": 80,
+   "resumo": "Entram Holy Circle, Atonement e Confiteor: a janela vira Requiescat → Confiteor + Holy Spirit.",
+   "rotacao": [
+    {
+     "acao": "Fast Blade",
+     "btn": "LT+X",
+     "regra": "Abre o combo."
+    },
+    {
+     "acao": "Riot Blade",
+     "btn": "LT+Y",
+     "regra": "Depois de Fast Blade."
+    },
+    {
+     "acao": "Royal Authority",
+     "btn": "LT+B",
+     "regra": "Fecha o combo e libera Atonement e Divine Might."
+    },
+    {
+     "acao": "Atonement",
+     "btn": "LT+↑",
+     "regra": "Com Atonement Ready: Atonement → Supplication → Sepulchre (mesmo botão)."
+    },
+    {
+     "acao": "Fight or Flight",
+     "btn": "LT×2+↑",
+     "regra": "Abre a janela."
+    },
+    {
+     "acao": "Goring Blade",
+     "btn": "LT+↓",
+     "regra": "Dentro do Fight or Flight."
+    },
+    {
+     "acao": "Imperator",
+     "btn": "RT+↑",
+     "regra": "Requiescat: weave na janela."
+    },
+    {
+     "acao": "Confiteor",
+     "btn": "LT+←",
+     "regra": "Com Requiescat; as Blades só aparecem no 90."
+    },
+    {
+     "acao": "Total Eclipse",
+     "btn": "RT+X",
+     "regra": "3+ inimigos: Total Eclipse → Prominence; Holy Circle (RT+B) com Divine Might."
+    }
+   ],
+   "dicas": [
+    "Holy Spirit (LT+→) gasta o Divine Might do Royal Authority."
+   ],
+   "explicacao": "Atonement (3 golpes no mesmo botão, liberados pelo Royal Authority) e Confiteor entram. Holy Circle passa a gastar o Divine Might em área."
+  },
+  {
+   "nivel": 90,
+   "resumo": "Quase completo: Holy Sheltron, Expiacion e as Blades do Confiteor. Ainda são Sentinel e Requiescat (Guardian no 92, Imperator no 96).",
+   "rotacao": [
+    {
+     "acao": "Fast Blade",
+     "btn": "LT+X",
+     "regra": "Abre o combo."
+    },
+    {
+     "acao": "Riot Blade",
+     "btn": "LT+Y",
+     "regra": "Depois de Fast Blade."
+    },
+    {
+     "acao": "Royal Authority",
+     "btn": "LT+B",
+     "regra": "Fecha o combo."
+    },
+    {
+     "acao": "Atonement",
+     "btn": "LT+↑",
+     "regra": "Atonement → Supplication → Sepulchre."
+    },
+    {
+     "acao": "Fight or Flight",
+     "btn": "LT×2+↑",
+     "regra": "Abre a janela."
+    },
+    {
+     "acao": "Goring Blade",
+     "btn": "LT+↓",
+     "regra": "Dentro do Fight or Flight."
+    },
+    {
+     "acao": "Imperator",
+     "btn": "RT+↑",
+     "regra": "Requiescat: weave na janela."
+    },
+    {
+     "acao": "Confiteor",
+     "btn": "LT+←",
+     "regra": "Confiteor → Blade of Faith → Truth → Valor (mesmo botão)."
+    },
+    {
+     "acao": "Expiacion",
+     "btn": "RT+↓",
+     "regra": "Weave dentro do Fight or Flight, com Circle of Scorn."
+    }
+   ],
+   "dicas": [
+    "Holy Sheltron (LT+A) é a mitigação curta; Sentinel (RT×2+X) ainda é a versão antiga do Guardian."
+   ],
+   "explicacao": "Quase o 100: o Confiteor agora encadeia as 3 Blades, e o Expiacion substitui o Spirits Within. Ainda são Requiescat e Sentinel."
+  }
+ ]
+}

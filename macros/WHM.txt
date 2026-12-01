@@ -1,0 +1,45 @@
+# WHM: Sets 1 e 2 (rode no WHM, nível 100)
+# Cole cada bloco em uma macro do jogo (User Macros) e execute em ordem.
+# Os dois primeiros comandos de remove apagam os Sets 1 e 2 atuais deste job.
+
+===== Macro 1/3 =====
+/chotbar share 1 off
+/chotbar share 2 off
+/chotbar remove 1 all
+/chotbar remove 2 all
+/chotbar set "Glare III" 1 LAL
+/chotbar set "Dia" 1 LAU
+/chotbar set "Afflatus Solace" 1 LAR
+/chotbar set "Cure" 1 LAD
+/chotbar set "Tetragrammaton" 1 LDU
+/chotbar set "Regen" 1 LDR
+/chotbar set "Cure II" 1 LDD
+/chotbar set "Benediction" 1 LDL
+/chotbar set "Holy III" 1 RAL
+/chotbar set "Afflatus Misery" 1 RAU
+/chotbar set "Afflatus Rapture" 1 RAR
+
+===== Macro 2/3 =====
+/chotbar set "Medica" 1 RAD
+/chotbar set "Plenary Indulgence" 1 RDU
+/chotbar set "Asylum" 1 RDR
+/chotbar set "Medica III" 1 RDD
+/chotbar set "Temperance" 1 RDL
+/chotbar set "Swiftcast" 2 LAL
+/chotbar set "Raise" 2 LAU
+/chotbar set "Esuna" 2 LAR
+/chotbar set "Glare IV" 2 LAD
+/chotbar set "Presence of Mind" 2 LDU
+/chotbar set "Divine Benison" 2 LDR
+/chotbar set "Rescue" 2 LDD
+/chotbar set "Aquaveil" 2 LDL
+/chotbar set "Assize" 2 RAL
+/chotbar set "Divine Caress" 2 RAU
+
+===== Macro 3/3 =====
+/chotbar set "Cure III" 2 RAR
+/chotbar set "Aetherial Shift" 2 RAD
+/chotbar set "Surecast" 2 RDU
+/chotbar set "Thin Air" 2 RDR
+/chotbar set "Liturgy of the Bell" 2 RDD
+/chotbar set "Lucid Dreaming" 2 RDL

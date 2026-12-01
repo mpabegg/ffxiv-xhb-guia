@@ -1,0 +1,823 @@
+{
+ "job": "WHM",
+ "resumo": "White Mage é um healer de dano por cast longo (Glare III) que ganha mobilidade com Dia, Glare IV e Afflatus Misery instantâneos. A cura vem de muitos oGCDs fortes (Tetragrammaton, Benediction, Asylum, Temperance, Liturgy of the Bell) e de GCDs de lily que também alimentam o dano.",
+ "iniciante": {
+  "intro": "Seu trabalho é manter o grupo vivo e, quando ninguém estiver em perigo, causar dano. O White Mage é o healer mais direto: curas fortes e simples, sem escudos para planejar.",
+  "passos": [
+   {
+    "titulo": "Antes do pull",
+    "texto": "Coloque Regen no tank. Ele cura um pouco por alguns segundos enquanto o tank junta os inimigos.",
+    "acoes": [
+     "Regen"
+    ]
+   },
+   {
+    "titulo": "Na maior parte do tempo, ataque",
+    "texto": "Conjure Glare III e renove o Dia a cada 30s. Com 3 ou mais inimigos, use Holy III no lugar do Glare III.",
+    "acoes": [
+     "Glare III",
+     "Dia",
+     "Holy III"
+    ]
+   },
+   {
+    "titulo": "O tank perdeu vida? Comece pelo instantâneo",
+    "texto": "Tetragrammaton e Afflatus Solace curam na hora, sem parar o ataque por muito tempo. Se ele estiver quase morrendo, Benediction enche a vida inteira.",
+    "acoes": [
+     "Tetragrammaton",
+     "Afflatus Solace",
+     "Benediction"
+    ]
+   },
+   {
+    "titulo": "O grupo todo levou dano?",
+    "texto": "Use Afflatus Rapture e Assize. Se o dano continuar, coloque Asylum no chão embaixo do grupo. Se ainda faltar, conjure Medica III.",
+    "acoes": [
+     "Afflatus Rapture",
+     "Assize",
+     "Asylum",
+     "Medica III"
+    ]
+   },
+   {
+    "titulo": "Gaste as lilies",
+    "texto": "As 3 flores do medidor enchem sozinhas. Não deixe cheias: gaste em Solace ou Rapture. A cada 3 gastas, você ganha Afflatus Misery, um ataque forte.",
+    "acoes": [
+     "Afflatus Solace",
+     "Afflatus Rapture",
+     "Afflatus Misery"
+    ]
+   },
+   {
+    "titulo": "Alguém morreu?",
+    "texto": "Aperte Swiftcast e depois Raise no aliado caído. O Swiftcast deixa o Raise instantâneo.",
+    "acoes": [
+     "Swiftcast",
+     "Raise"
+    ]
+   },
+   {
+    "titulo": "MP acabando?",
+    "texto": "Use Lucid Dreaming quando o MP cair para cerca de 70%. Thin Air deixa a próxima magia grátis: use antes de curas caras ou do Raise.",
+    "acoes": [
+     "Lucid Dreaming",
+     "Thin Air"
+    ]
+   }
+  ],
+  "plugin": "Com o plugin, você só decide entre atacar e curar: LT+X ataca, LT+A cura quem estiver mais machucado e RT+A cura o grupo. Raise, Swiftcast e Surecast continuam por sua conta.",
+  "erros": [
+   "Curar demais: um aliado com 80% de vida não precisa de cura. Se ninguém está em perigo, ataque.",
+   "Usar Cure II quando ainda há botões instantâneos prontos (Tetragrammaton, Solace, Benediction).",
+   "Esquecer o Dia e o Regen.",
+   "Deixar as lilies cheias paradas: é cura e dano desperdiçados.",
+   "Ficar parado em cima de mecânicas: Aetherial Shift é um dash para fugir rápido."
+  ]
+ },
+ "plugin_on": {
+  "principais": [
+   {
+    "btn": "LT+X",
+    "acao": "Glare III",
+    "texto": "Rotação ST completa: Dia, Afflatus Misery, Glare IV, Assize, Presence of Mind e Lucid Dreaming sozinhos."
+   },
+   {
+    "btn": "RT+X",
+    "acao": "Holy III",
+    "texto": "Rotação AoE completa, com Dia em até 4 alvos e Holy III de preenchimento."
+   },
+   {
+    "btn": "LT+A",
+    "acao": "Cure",
+    "texto": "Cura ST: Benediction (≤20%), Tetragrammaton (≤50%), Esuna, Regen, Divine Benison, Aquaveil no tank, Afflatus Solace e Cure II."
+   },
+   {
+    "btn": "RT+A",
+    "acao": "Medica",
+    "texto": "Cura AoE: Assize, Asylum, Temperance, Divine Caress, Liturgy, Plenary, Rapture, Cure III e Medica III."
+   }
+  ],
+  "manuais": [
+   {
+    "btn": "LT×2+Y",
+    "acao": "Raise",
+    "texto": "Nenhum modo Simple levanta aliados: Swiftcast e depois Raise."
+   },
+   {
+    "btn": "LT×2+X",
+    "acao": "Swiftcast",
+    "texto": "Antes do Raise; o Simple nunca usa Swiftcast."
+   },
+   {
+    "btn": "RT×2+↑",
+    "acao": "Surecast",
+    "texto": "Antes de knockback, para não perder o cast."
+   },
+   {
+    "btn": "RT×2+A",
+    "acao": "Aetherial Shift",
+    "texto": "Dash para frente; segure o analógico na direção desejada."
+   },
+   {
+    "btn": "LT×2+↓",
+    "acao": "Rescue",
+    "texto": "Puxa um aliado para perto de você em mecânicas."
+   },
+   {
+    "btn": "RT+←",
+    "acao": "Temperance",
+    "texto": "Para se antecipar a um raidwide; o RT+A só usa quando o grupo já está machucado ou detecta o cast."
+   },
+   {
+    "btn": "RT×2+↓",
+    "acao": "Liturgy of the Bell",
+    "texto": "Coloque antes de dano contínuo em grupo; aperte de novo para soltar a cura acumulada."
+   }
+  ],
+  "dicas": [
+   "O Simple não faz opener: no pull, só comece apertando LT+X.",
+   "O LT+A aplica Divine Benison e gasta lily em Afflatus Solace mesmo com HP alto; não fique martelando com o grupo cheio.",
+   "O RT+A usa Assize e Asylum mesmo sem dano no grupo, e Cure III só com 75% do grupo no alcance.",
+   "Inclua Lowest HP% na Heal Stack do Wrath; sem isso o LT+A cura você quando o alvo atual é o boss.",
+   "Com Healer: Raise Feature + Retarget Raises, o LT×2+Y vira Swiftcast → Raise e mira no aliado morto."
+  ]
+ },
+ "plugin_off": {
+  "visao_geral": "O White Mage passa a maior parte do tempo conjurando Glare III, renovando o Dia a cada 30s. A cada 2 minutos, o Presence of Mind libera 3 Glare IV instantâneos, e o Assize (dano + cura) volta a cada 40s. As lilies enchem sozinhas (1 a cada 20s): gaste-as em Afflatus Solace ou Rapture quando alguém precisar de cura, porque cada 3 lilies gastas liberam um Afflatus Misery, o maior dano do job. Para curar, prefira oGCDs (Tetragrammaton, Benediction, Asylum, Plenary) e lilies; cada Cure II é um Glare a menos.",
+  "opener": {
+   "nota": "Opener Lv100 do Wrath: Presence of Mind e Assize prontos, com countdown. O Afflatus Misery só entra se o Blood Lily já estiver cheio; senão pule o passo.",
+   "passos": [
+    {
+     "acao": "Glare III",
+     "btn": "LT+X",
+     "nota": "Pré-cast ~2,3s antes do fim do countdown."
+    },
+    {
+     "acao": "Dia",
+     "btn": "LT+Y",
+     "nota": "Logo no pull."
+    },
+    {
+     "acao": "Glare III",
+     "btn": "LT+X",
+     "nota": ""
+    },
+    {
+     "acao": "Glare III",
+     "btn": "LT+X",
+     "nota": ""
+    },
+    {
+     "acao": "Presence of Mind",
+     "btn": "LT×2+↑",
+     "nota": "Weave: libera 3 Glare IV."
+    },
+    {
+     "acao": "Glare IV",
+     "btn": "LT×2+A",
+     "nota": "1º stack."
+    },
+    {
+     "acao": "Afflatus Misery",
+     "btn": "RT+Y",
+     "nota": "Só com Blood Lily cheio."
+    },
+    {
+     "acao": "Assize",
+     "btn": "RT×2+X",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Glare IV",
+     "btn": "LT×2+A",
+     "nota": "2º stack."
+    },
+    {
+     "acao": "Glare IV",
+     "btn": "LT×2+A",
+     "nota": "3º stack."
+    },
+    {
+     "acao": "Glare III",
+     "btn": "LT+X",
+     "nota": "5 casts seguidos."
+    },
+    {
+     "acao": "Dia",
+     "btn": "LT+Y",
+     "nota": "Reaplique ao fim do opener."
+    }
+   ]
+  },
+  "st": [
+   {
+    "acao": "Dia",
+    "btn": "LT+Y",
+    "regra": "Reaplique com 3s ou menos restantes (em trash, só se o alvo tiver mais de 50% de HP)."
+   },
+   {
+    "acao": "Afflatus Misery",
+    "btn": "RT+Y",
+    "regra": "Assim que o Blood Lily encher."
+   },
+   {
+    "acao": "Glare IV",
+    "btn": "LT×2+A",
+    "regra": "Enquanto Sacred Sight estiver ativo, até gastar os 3 stacks."
+   },
+   {
+    "acao": "Afflatus Rapture",
+    "btn": "RT+B",
+    "regra": "Com 3 lilies, ou 2 e o 3º chegando em até 8s, para não estourar."
+   },
+   {
+    "acao": "Glare III",
+    "btn": "LT+X",
+    "regra": "Preenchimento quando nada acima estiver disponível."
+   },
+   {
+    "acao": "Presence of Mind",
+    "btn": "LT×2+↑",
+    "regra": "Weave sem Sacred Sight ativo, depois de 3+ GCDs no combate."
+   },
+   {
+    "acao": "Assize",
+    "btn": "RT×2+X",
+    "regra": "Weave sempre que pronto, com o alvo a até 20 yalms."
+   },
+   {
+    "acao": "Lucid Dreaming",
+    "btn": "RT×2+←",
+    "regra": "Com MP em 7.500 ou menos."
+   },
+   {
+    "acao": "Dia",
+    "btn": "LT+Y",
+    "regra": "Em movimento sem Glare IV nem Misery, use Dia mesmo que ainda tenha tempo."
+   }
+  ],
+  "aoe": {
+   "quando": "O Wrath não troca sozinho: RT+X é um botão separado. Na prática, 3+ alvos pedem Holy III; com até 4 inimigos vale manter Dia neles.",
+   "prioridade": [
+    {
+     "acao": "Assize",
+     "btn": "RT×2+X",
+     "regra": "Sempre que pronto, inclusive em movimento."
+    },
+    {
+     "acao": "Presence of Mind",
+     "btn": "LT×2+↑",
+     "regra": "Weave depois de 4 GCDs, sem Sacred Sight ativo."
+    },
+    {
+     "acao": "Afflatus Misery",
+     "btn": "RT+Y",
+     "regra": "Com Blood Lily cheio."
+    },
+    {
+     "acao": "Glare IV",
+     "btn": "LT×2+A",
+     "regra": "Com Sacred Sight ativo (acerta em área)."
+    },
+    {
+     "acao": "Afflatus Rapture",
+     "btn": "RT+B",
+     "regra": "Com lilies perto de estourar."
+    },
+    {
+     "acao": "Dia",
+     "btn": "LT+Y",
+     "regra": "Em até 4 inimigos com 30%+ de HP, reaplicando com 3s ou menos."
+    },
+    {
+     "acao": "Holy III",
+     "btn": "RT+X",
+     "regra": "Preenchimento."
+    }
+   ]
+  },
+  "burst": {
+   "nota": "A janela de 2 minutos gira em torno de Presence of Mind (3 Glare IV). O Wrath não guarda Misery nem Assize para ela: use quando estiverem prontos.",
+   "passos": [
+    {
+     "acao": "Presence of Mind",
+     "btn": "LT×2+↑",
+     "nota": "Weave."
+    },
+    {
+     "acao": "Glare IV",
+     "btn": "LT×2+A",
+     "nota": "3 vezes, instantâneo."
+    },
+    {
+     "acao": "Afflatus Misery",
+     "btn": "RT+Y",
+     "nota": "Se o Blood Lily estiver cheio."
+    },
+    {
+     "acao": "Assize",
+     "btn": "RT×2+X",
+     "nota": "Se estiver pronto."
+    }
+   ]
+  },
+  "defesa": {
+   "titulo": "Mitigação e utilidade",
+   "itens": [
+    {
+     "acao": "Temperance",
+     "btn": "RT+←",
+     "regra": "Antes de raidwide: reduz o dano do grupo e aumenta a sua cura."
+    },
+    {
+     "acao": "Divine Caress",
+     "btn": "RT×2+Y",
+     "regra": "Depois de Temperance: escudo no grupo."
+    },
+    {
+     "acao": "Plenary Indulgence",
+     "btn": "RT+↑",
+     "regra": "Antes de raidwide ou de curar o grupo."
+    },
+    {
+     "acao": "Liturgy of the Bell",
+     "btn": "RT×2+↓",
+     "regra": "Coloque antes de dano contínuo; aperte de novo para soltar a cura."
+    },
+    {
+     "acao": "Aquaveil",
+     "btn": "LT×2+←",
+     "regra": "No tank logo antes de tank buster."
+    },
+    {
+     "acao": "Divine Benison",
+     "btn": "LT×2+→",
+     "regra": "Escudo no tank; mantenha as cargas girando."
+    },
+    {
+     "acao": "Thin Air",
+     "btn": "RT×2+→",
+     "regra": "Antes de Cure III, Medica III ou Raise."
+    },
+    {
+     "acao": "Lucid Dreaming",
+     "btn": "RT×2+←",
+     "regra": "Com MP em 6.500 ou menos."
+    },
+    {
+     "acao": "Esuna",
+     "btn": "LT×2+B",
+     "regra": "Alvo com debuff removível e 40%+ de HP."
+    },
+    {
+     "acao": "Raise",
+     "btn": "LT×2+Y",
+     "regra": "Depois de Swiftcast (LT×2+X)."
+    },
+    {
+     "acao": "Rescue",
+     "btn": "LT×2+↓",
+     "regra": "Puxa um aliado para perto de você em mecânicas."
+    },
+    {
+     "acao": "Surecast",
+     "btn": "RT×2+↑",
+     "regra": "Antes de knockback conhecido."
+    }
+   ]
+  },
+  "recursos": [
+   {
+    "nome": "Lilies",
+    "texto": "1 lily a cada 20s, máximo 3; gaste em Afflatus Solace ou Rapture e nunca deixe parado em 3."
+   },
+   {
+    "nome": "Blood Lily",
+    "texto": "Cada lily gasta enche 1 de 3; cheio, libera Afflatus Misery, o maior dano do job."
+   },
+   {
+    "nome": "Sacred Sight",
+    "texto": "Presence of Mind dá 3 stacks que liberam Glare IV (LT×2+A); gaste os 3 antes do próximo PoM."
+   },
+   {
+    "nome": "Thin Air",
+    "texto": "2 cargas; a próxima magia não gasta MP."
+   },
+   {
+    "nome": "Divine Grace",
+    "texto": "Vem com Temperance e libera Divine Caress."
+   }
+  ],
+  "cura": {
+   "nota": "Leia de cima para baixo: use o primeiro item que estiver pronto e cuja condição bata. A ordem e os limites de HP são os padrões do Wrath. oGCDs e lilies vêm antes; Cure II e Medica III só quando eles estão em cooldown, porque cada cura com cast é um Glare III a menos.",
+   "st": {
+    "nota": "HP do alvo (normalmente o tank).",
+    "prioridade": [
+     {
+      "acao": "Benediction",
+      "btn": "LT+←",
+      "regra": "Alvo com 20% ou menos: cura total."
+     },
+     {
+      "acao": "Aquaveil",
+      "btn": "LT×2+←",
+      "regra": "No tank com 70% ou menos, ou logo antes de tank buster."
+     },
+     {
+      "acao": "Divine Benison",
+      "btn": "LT×2+→",
+      "regra": "Alvo com 70% ou menos (escudo, 2 cargas)."
+     },
+     {
+      "acao": "Tetragrammaton",
+      "btn": "LT+↑",
+      "regra": "Alvo com 55% ou menos."
+     },
+     {
+      "acao": "Afflatus Solace",
+      "btn": "LT+B",
+      "regra": "Alvo com 55% ou menos; gasta lily e conta para o Misery."
+     },
+     {
+      "acao": "Asylum",
+      "btn": "RT+→",
+      "regra": "Alvo com 60% ou menos, parado no lugar (também cura quem estiver perto)."
+     },
+     {
+      "acao": "Temperance",
+      "btn": "RT+←",
+      "regra": "Alvo com 45% ou menos."
+     },
+     {
+      "acao": "Liturgy of the Bell",
+      "btn": "RT×2+↓",
+      "regra": "Alvo com 45% ou menos e dano contínuo."
+     },
+     {
+      "acao": "Regen",
+      "btn": "LT+→",
+      "regra": "Alvo entre 30% e 80% sem Regen ativo."
+     },
+     {
+      "acao": "Cure II",
+      "btn": "LT+↓",
+      "regra": "Quando nada acima estiver pronto; use Thin Air (RT×2+→) antes se tiver 2 cargas."
+     }
+    ]
+   },
+   "aoe": {
+    "nota": "HP médio do grupo.",
+    "prioridade": [
+     {
+      "acao": "Asylum",
+      "btn": "RT+→",
+      "regra": "Grupo com 80% ou menos, parado no lugar."
+     },
+     {
+      "acao": "Temperance",
+      "btn": "RT+←",
+      "regra": "Grupo com 55% ou menos, ou antes de raidwide."
+     },
+     {
+      "acao": "Assize",
+      "btn": "RT×2+X",
+      "regra": "Grupo com 80% ou menos (cura e dano juntos)."
+     },
+     {
+      "acao": "Plenary Indulgence",
+      "btn": "RT+↑",
+      "regra": "Grupo com 80% ou menos; ative antes das curas com cast em grupo."
+     },
+     {
+      "acao": "Liturgy of the Bell",
+      "btn": "RT×2+↓",
+      "regra": "Grupo com 50% ou menos."
+     },
+     {
+      "acao": "Divine Caress",
+      "btn": "RT×2+Y",
+      "regra": "Grupo com 80% ou menos, depois de Temperance."
+     },
+     {
+      "acao": "Afflatus Rapture",
+      "btn": "RT+B",
+      "regra": "Grupo com 70% ou menos."
+     },
+     {
+      "acao": "Cure III",
+      "btn": "RT×2+B",
+      "regra": "Grupo com 55% ou menos, 4+ aliados perto e MP acima de 6.500."
+     },
+     {
+      "acao": "Medica III",
+      "btn": "RT+↓",
+      "regra": "Grupo com 80% ou menos e sem o HoT de Medica ativo; Thin Air antes, se der."
+     }
+    ]
+   }
+  }
+ },
+ "transformacoes": [
+  {
+   "acao": "Glare III",
+   "btn": "LT+X",
+   "vira": "Stone / Glare",
+   "quando": "Em conteúdo sincronizado abaixo do nível 82."
+  },
+  {
+   "acao": "Dia",
+   "btn": "LT+Y",
+   "vira": "Aero / Aero II",
+   "quando": "Abaixo do nível 72."
+  },
+  {
+   "acao": "Medica III",
+   "btn": "RT+↓",
+   "vira": "Medica II",
+   "quando": "Abaixo do nível 96."
+  },
+  {
+   "acao": "Liturgy of the Bell",
+   "btn": "RT×2+↓",
+   "vira": "acionamento do sino",
+   "quando": "Depois de colocar o sino: aperte de novo para soltar a cura."
+  },
+  {
+   "acao": "Raise",
+   "btn": "LT×2+Y",
+   "vira": "Swiftcast → Raise",
+   "quando": "Com o plugin e Healer: Raise Feature ligada."
+  },
+  {
+   "acao": "Aquaveil",
+   "btn": "LT×2+←",
+   "vira": "Divine Benison → Tetragrammaton",
+   "quando": "Opcional: com a Mitigation Feature – Single Target."
+  },
+  {
+   "acao": "Asylum",
+   "btn": "RT+→",
+   "vira": "Temperance → Divine Caress",
+   "quando": "Opcional: com a Mitigation Feature – AoE."
+  }
+ ],
+ "fontes": [
+  "WHM/WHM.cs:29-89 — Simple DPS ST",
+  "WHM/WHM.cs:91-145 — Simple DPS AoE",
+  "WHM/WHM.cs:373-437 — Simple Heals ST (Benediction 20%, Tetra 50%, Esuna 40%, Regen 40%)",
+  "WHM/WHM.cs:439-495 — Simple Heals AoE",
+  "WHM/WHM_Helper.cs:317-371 — opener Lv100",
+  "WHM/WHM_Config.cs:514-535 — overcap de lily em 8s, Lucid",
+  "WHM/WHM_Config.cs:645-1192 — thresholds padrão das curas (Advanced)",
+  "ALL/ALL.cs — Healer: Raise Feature / Esuna Retargeting"
+ ],
+ "niveis": [
+  {
+   "nivel": 50,
+   "resumo": "Sem lily, Assize nem oGCDs de cura além de Benediction: o WHM do 50 é Stone II + Aero II e curas com cast.",
+   "rotacao": [
+    {
+     "acao": "Dia",
+     "btn": "LT+Y",
+     "regra": "Aero II: reaplique com ~3s restantes."
+    },
+    {
+     "acao": "Glare III",
+     "btn": "LT+X",
+     "regra": "Stone II de preenchimento."
+    },
+    {
+     "acao": "Presence of Mind",
+     "btn": "LT×2+↑",
+     "regra": "Weave depois de 3 GCDs; antes do 92 só acelera o cast."
+    },
+    {
+     "acao": "Holy III",
+     "btn": "RT+X",
+     "regra": "Holy em 3+ alvos."
+    },
+    {
+     "acao": "Cure II",
+     "btn": "LT+↓",
+     "regra": "Cura ST principal."
+    },
+    {
+     "acao": "Medica III",
+     "btn": "RT+↓",
+     "regra": "Medica II para dano em grupo; Cure III (RT×2+B) com o grupo empilhado."
+    },
+    {
+     "acao": "Benediction",
+     "btn": "LT+←",
+     "regra": "Única cura instantânea da faixa: alvo em 20% ou menos."
+    }
+   ],
+   "dicas": [
+    "Sem lily nem Assize, todo o dano é cast; guarde o Swiftcast para o Raise.",
+    "Mantenha Regen no tank entre pulls e use Lucid Dreaming para segurar o MP."
+   ],
+   "explicacao": "Rotação de caster puro: mantenha o Aero II e conjure Stone II. Sem lilies nem Assize, quase toda a cura tem cast (Cure II, Medica II, Cure III), então segure o MP com Lucid Dreaming e guarde Benediction para a emergência."
+  },
+  {
+   "nivel": 60,
+   "resumo": "Entram Afflatus Solace, Asylum, Assize, Thin Air e Tetragrammaton: já há lily, um oGCD de dano e mais cura instantânea.",
+   "rotacao": [
+    {
+     "acao": "Dia",
+     "btn": "LT+Y",
+     "regra": "Ainda Aero II (Dia só no 72)."
+    },
+    {
+     "acao": "Glare III",
+     "btn": "LT+X",
+     "regra": "Stone III de preenchimento."
+    },
+    {
+     "acao": "Afflatus Solace",
+     "btn": "LT+B",
+     "regra": "Gaste lily com Solace; Rapture e Misery ainda não existem."
+    },
+    {
+     "acao": "Assize",
+     "btn": "RT×2+X",
+     "regra": "Weave sempre que pronto: dano + cura."
+    },
+    {
+     "acao": "Presence of Mind",
+     "btn": "LT×2+↑",
+     "regra": "Weave depois de 3 GCDs."
+    },
+    {
+     "acao": "Tetragrammaton",
+     "btn": "LT+↑",
+     "regra": "Cura instantânea com o alvo em ~55% ou menos."
+    },
+    {
+     "acao": "Holy III",
+     "btn": "RT+X",
+     "regra": "Holy em 3+ alvos."
+    },
+    {
+     "acao": "Thin Air",
+     "btn": "RT×2+→",
+     "regra": "Antes de Cure III ou Medica II para não gastar MP."
+    }
+   ],
+   "dicas": [
+    "Asylum (RT+→) é uma área de cura no chão: coloque sob o grupo e continue conjurando."
+   ],
+   "explicacao": "O dano ainda é Stone III + Aero II, mas agora há lily (Afflatus Solace) e mais oGCDs: Tetragrammaton, Asylum e Assize. Cure primeiro com lilies e oGCDs e deixe o Cure II para quando eles estiverem em cooldown."
+  },
+  {
+   "nivel": 70,
+   "resumo": "Stone IV, Divine Benison e Plenary Indulgence entram, mas o DoT ainda é Aero II e não há Misery: lily é só cura.",
+   "rotacao": [
+    {
+     "acao": "Dia",
+     "btn": "LT+Y",
+     "regra": "Ainda Aero II."
+    },
+    {
+     "acao": "Glare III",
+     "btn": "LT+X",
+     "regra": "Stone IV de preenchimento."
+    },
+    {
+     "acao": "Afflatus Solace",
+     "btn": "LT+B",
+     "regra": "Gaste lily para não ficar parado em 3."
+    },
+    {
+     "acao": "Assize",
+     "btn": "RT×2+X",
+     "regra": "Weave sempre que pronto."
+    },
+    {
+     "acao": "Presence of Mind",
+     "btn": "LT×2+↑",
+     "regra": "Weave depois de 3 GCDs."
+    },
+    {
+     "acao": "Divine Benison",
+     "btn": "LT×2+→",
+     "regra": "Escudo no tank, principalmente antes de tank buster."
+    },
+    {
+     "acao": "Plenary Indulgence",
+     "btn": "RT+↑",
+     "regra": "Antes de raidwide ou de curar o grupo com Medica II/Cure III."
+    },
+    {
+     "acao": "Holy III",
+     "btn": "RT+X",
+     "regra": "Holy em 3+ alvos."
+    }
+   ],
+   "dicas": [
+    "Aquaveil e Temperance ainda não existem: a mitigação é Divine Benison e Plenary Indulgence."
+   ],
+   "explicacao": "Igual ao 60, com Stone IV, Divine Benison e Plenary Indulgence. As lilies ainda são só cura: use-as sempre que alguém precisar, para não ficarem paradas em 3."
+  },
+  {
+   "nivel": 80,
+   "resumo": "Dia, Afflatus Misery, Rapture e Temperance entram: o ciclo de lily fecha e lily vira dano também.",
+   "rotacao": [
+    {
+     "acao": "Dia",
+     "btn": "LT+Y",
+     "regra": "Agora é Dia: reaplique com ~3s restantes."
+    },
+    {
+     "acao": "Afflatus Misery",
+     "btn": "RT+Y",
+     "regra": "Sempre que o Blood Lily encher."
+    },
+    {
+     "acao": "Glare III",
+     "btn": "LT+X",
+     "regra": "Glare de preenchimento (Glare III só no 82)."
+    },
+    {
+     "acao": "Afflatus Rapture",
+     "btn": "RT+B",
+     "regra": "Gaste lily para não estourar."
+    },
+    {
+     "acao": "Assize",
+     "btn": "RT×2+X",
+     "regra": "Weave sempre que pronto."
+    },
+    {
+     "acao": "Presence of Mind",
+     "btn": "LT×2+↑",
+     "regra": "Weave depois de 3 GCDs."
+    },
+    {
+     "acao": "Temperance",
+     "btn": "RT+←",
+     "regra": "Antes de raidwide: reduz o dano do grupo e aumenta a sua cura."
+    },
+    {
+     "acao": "Holy III",
+     "btn": "RT+X",
+     "regra": "Holy em 3+ alvos."
+    }
+   ],
+   "dicas": [
+    "Com Misery e Rapture, cada lily gasta também vira dano: não deixe parado em 3."
+   ],
+   "explicacao": "Aqui a rotação fecha: Dia, Glare, Afflatus Rapture e Afflatus Misery. Cada 3 lilies gastas viram um Misery, então lily deixa de ser só cura. Temperance entra como mitigação de grupo."
+  },
+  {
+   "nivel": 90,
+   "resumo": "Kit quase completo: Glare III, Holy III, Aquaveil e Liturgy of the Bell. Faltam Glare IV (92), Medica III (96) e Divine Caress (100).",
+   "rotacao": [
+    {
+     "acao": "Dia",
+     "btn": "LT+Y",
+     "regra": "Reaplique com ~3s restantes."
+    },
+    {
+     "acao": "Afflatus Misery",
+     "btn": "RT+Y",
+     "regra": "Sempre que o Blood Lily encher."
+    },
+    {
+     "acao": "Glare III",
+     "btn": "LT+X",
+     "regra": "Preenchimento."
+    },
+    {
+     "acao": "Afflatus Rapture",
+     "btn": "RT+B",
+     "regra": "Gaste lily para não estourar."
+    },
+    {
+     "acao": "Assize",
+     "btn": "RT×2+X",
+     "regra": "Weave sempre que pronto."
+    },
+    {
+     "acao": "Presence of Mind",
+     "btn": "LT×2+↑",
+     "regra": "No pull e a cada 2 min; ainda sem Glare IV."
+    },
+    {
+     "acao": "Liturgy of the Bell",
+     "btn": "RT×2+↓",
+     "regra": "Coloque antes de dano em grupo; aperte de novo para soltar."
+    },
+    {
+     "acao": "Aquaveil",
+     "btn": "LT×2+←",
+     "regra": "No tank antes de tank buster."
+    }
+   ],
+   "dicas": [
+    "Antes do 92, Presence of Mind não libera Glare IV: é só aceleração de cast.",
+    "No 90 o botão de Medica III ainda é Medica II."
+   ],
+   "explicacao": "Praticamente a rotação do 100, sem Glare IV: Glare III, Dia, lilies → Misery e Assize. O Presence of Mind só acelera o cast. Liturgy of the Bell e Aquaveil completam a defesa."
+  }
+ ]
+}

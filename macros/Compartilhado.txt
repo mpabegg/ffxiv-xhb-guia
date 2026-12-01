@@ -1,0 +1,14 @@
+# Set 3 compartilhado (Hold) — basta rodar uma vez, em qualquer job
+# Cole cada bloco em uma macro do jogo (User Macros) e execute em ordem.
+# Arraste à mão (o jogo não aceita menus por comando): Duty Finder em RT→LT + A.
+
+===== Macro 1/1 =====
+/chotbar share 3 on
+/chotbar general "Sprint" 3 LAL
+/chotbar general "Limit Break" 3 LAU
+/chotbar general "Duty Action I" 3 LAR
+/chotbar general "Duty Action II" 3 LAD
+/chotbar general "Mount Roulette" 3 RAL
+/chotbar general "Teleport" 3 RAU
+/chotbar general "Return" 3 RAR
+/chotbar general "Minion Roulette" 3 RDD

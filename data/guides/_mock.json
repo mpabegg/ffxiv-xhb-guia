@@ -1,0 +1,440 @@
+{
+ "job": "WHM",
+ "resumo": "MOCK: o White Mage cura com GCDs gratuitos (Lilies) e mantém dano com Glare. Este texto é só para testar o visual.",
+ "plugin_on": {
+  "principais": [
+   {
+    "acao": "Glare III",
+    "btn": "LT+X",
+    "texto": "Aperte sem parar: o plugin escolhe Dia, Glare IV e Assize."
+   },
+   {
+    "acao": "Holy III",
+    "btn": "RT+X",
+    "texto": "Rotação em área."
+   },
+   {
+    "acao": "Cure",
+    "btn": "LT+A",
+    "texto": "Cura de alvo único conforme o HP do alvo."
+   },
+   {
+    "acao": "Medica",
+    "btn": "RT+A",
+    "texto": "Cura em área."
+   }
+  ],
+  "manuais": [
+   {
+    "acao": "Benediction",
+    "btn": "LT+←",
+    "texto": "Emergência no tank."
+   },
+   {
+    "acao": "Temperance",
+    "btn": "RT+←",
+    "texto": "Antes de dano pesado no grupo."
+   },
+   {
+    "acao": "Raise",
+    "btn": "LT×2+Y",
+    "texto": "Com a feature, vira Swiftcast → Raise."
+   },
+   {
+    "acao": "Aetherial Shift",
+    "btn": "RT×2+A",
+    "texto": "Para reposicionar."
+   },
+   {
+    "acao": "Sprint",
+    "btn": "LT→RT+X",
+    "texto": "Hold compartilhado."
+   },
+   {
+    "acao": "Ação inexistente",
+    "texto": "Sem botão e sem ícone."
+   }
+  ],
+  "dicas": [
+   "Mock: mantenha alvo no inimigo; a cura vai para quem tiver menos HP.",
+   "Segunda dica de teste, um pouco mais longa para verificar a quebra em colunas no layout de desktop."
+  ]
+ },
+ "plugin_off": {
+  "opener": {
+   "nota": "Comece o cast para acertar no zero do contador.",
+   "passos": [
+    {
+     "acao": "Glare III",
+     "btn": "LT+X",
+     "nota": "Pré-pull, 1,5 s antes"
+    },
+    {
+     "acao": "Dia",
+     "btn": "LT+Y",
+     "nota": "Aplique em movimento"
+    },
+    {
+     "acao": "Glare III",
+     "btn": "LT+X",
+     "nota": ""
+    },
+    {
+     "acao": "Glare III ×2",
+     "btn": "LT+X",
+     "nota": "Dois casts"
+    },
+    {
+     "acao": "Presence of Mind",
+     "btn": "LT×2+↑",
+     "nota": "Weave"
+    },
+    {
+     "acao": "Glare IV",
+     "btn": "LT×2+A",
+     "nota": ""
+    },
+    {
+     "acao": "Assize",
+     "btn": "RT×2+X",
+     "nota": "Weave"
+    },
+    {
+     "acao": "Glare IV",
+     "btn": "LT×2+A",
+     "nota": ""
+    },
+    {
+     "acao": "Glare IV",
+     "btn": "LT×2+A",
+     "nota": ""
+    },
+    {
+     "acao": "Afflatus Misery",
+     "btn": "RT+Y",
+     "nota": "Com Blood Lily"
+    },
+    {
+     "acao": "Poção",
+     "btn": "tecla do teclado",
+     "nota": "Ação fora do layout"
+    }
+   ]
+  },
+  "st": [
+   {
+    "acao": "Dia",
+    "btn": "LT+Y",
+    "regra": "Renove quando faltar menos de 3 s."
+   },
+   {
+    "acao": "Assize",
+    "btn": "RT×2+X",
+    "regra": "Sempre que estiver disponível."
+   },
+   {
+    "acao": "Glare IV",
+    "btn": "LT×2+A",
+    "regra": "Use as cargas de Sacred Sight em movimento."
+   },
+   {
+    "acao": "Glare III",
+    "btn": "LT+X",
+    "regra": "Preenchimento."
+   }
+  ],
+  "aoe": {
+   "quando": "Com 3 ou mais inimigos juntos.",
+   "prioridade": [
+    {
+     "acao": "Assize",
+     "btn": "RT×2+X",
+     "regra": "No cooldown."
+    },
+    {
+     "acao": "Afflatus Misery",
+     "btn": "RT+Y",
+     "regra": "Quando estiver pronto."
+    },
+    {
+     "acao": "Holy III",
+     "btn": "RT+X",
+     "regra": "Preenchimento; atordoa."
+    }
+   ]
+  },
+  "burst": {
+   "nota": "A cada 2 minutos.",
+   "passos": [
+    {
+     "acao": "Presence of Mind",
+     "btn": "LT×2+↑",
+     "nota": "Primeiro"
+    },
+    {
+     "acao": "Glare IV",
+     "btn": "LT×2+A",
+     "nota": "3 vezes"
+    },
+    {
+     "acao": "Afflatus Misery",
+     "btn": "RT+Y"
+    }
+   ]
+  },
+  "defesa": {
+   "titulo": "Mitigação e utilidade",
+   "itens": [
+    {
+     "acao": "Tetragrammaton",
+     "btn": "LT+↑",
+     "regra": "Cura rápida fora do GCD."
+    },
+    {
+     "acao": "Divine Benison",
+     "btn": "LT×2+→",
+     "regra": "Escudo no tank."
+    },
+    {
+     "acao": "Asylum",
+     "btn": "RT+→",
+     "regra": "Área de regeneração."
+    },
+    {
+     "acao": "Liturgy of the Bell",
+     "btn": "RT×2+↓",
+     "regra": "Dano repetido no grupo."
+    },
+    {
+     "acao": "Plenary Indulgence",
+     "btn": "RT+↑",
+     "regra": "Antes das curas em área."
+    }
+   ]
+  },
+  "recursos": [
+   {
+    "nome": "Lily",
+    "texto": "Um a cada 20 s em combate; máximo 3."
+   },
+   {
+    "nome": "Blood Lily",
+    "texto": "Três Lilies gastas liberam Afflatus Misery."
+   },
+   {
+    "nome": "MP",
+    "texto": "Use Lucid Dreaming abaixo de 70%."
+   }
+  ],
+  "visao_geral": "MOCK: a rotação do White Mage é simples: Glare III preenche quase todos os GCDs e Dia fica sempre ativa no alvo. Presence of Mind e Assize saem no cooldown, de preferência entre dois GCDs instantâneos. As Lilies pagam a cura sem custo de MP e, depois de três, liberam Afflatus Misery. Guarde o Misery e as cargas de Glare IV para a janela de burst ou para momentos em que você precisa se mover. Este texto existe apenas para testar o visual.",
+  "cura": {
+   "nota": "MOCK: use primeiro o que não gasta GCD. Só recorra a GCDs de cura quando os oGCDs não bastarem.",
+   "st": {
+    "nota": "MOCK: de cima para baixo, no aliado com pouco HP.",
+    "prioridade": [
+     {
+      "acao": "Benediction",
+      "btn": "LT+←",
+      "regra": "Só em emergência: HP crítico."
+     },
+     {
+      "acao": "Tetragrammaton",
+      "btn": "LT+↑",
+      "regra": "Primeira resposta, fora do GCD."
+     },
+     {
+      "acao": "Divine Benison",
+      "btn": "LT×2+→",
+      "regra": "Escudo antes de um golpe forte no tank."
+     },
+     {
+      "acao": "Afflatus Solace",
+      "btn": "LT+B",
+      "regra": "Gasta uma Lily, sem MP."
+     },
+     {
+      "acao": "Regen",
+      "btn": "LT+→",
+      "regra": "Quando o dano é leve e constante."
+     },
+     {
+      "acao": "Cure II",
+      "btn": "LT+↓",
+      "regra": "Último recurso em GCD."
+     }
+    ]
+   },
+   "aoe": {
+    "nota": "MOCK: quando o grupo inteiro perde HP.",
+    "prioridade": [
+     {
+      "acao": "Assize",
+      "btn": "RT×2+X",
+      "regra": "Cura junto com o dano."
+     },
+     {
+      "acao": "Asylum",
+      "btn": "RT+→",
+      "regra": "Se o grupo fica parado."
+     },
+     {
+      "acao": "Afflatus Rapture",
+      "btn": "RT+B",
+      "regra": "Gasta uma Lily e permite andar."
+     },
+     {
+      "acao": "Medica III",
+      "btn": "RT+↓",
+      "regra": "Se o efeito ainda não estiver ativo."
+     },
+     {
+      "acao": "Cure III",
+      "btn": "RT×2+B",
+      "regra": "Grupo junto e muito dano em sequência."
+     }
+    ]
+   }
+  }
+ },
+ "transformacoes": [
+  {
+   "acao": "Medica III",
+   "btn": "RT+↓",
+   "vira": "Medica III",
+   "quando": "Após o nível 96."
+  },
+  {
+   "acao": "Temperance",
+   "btn": "RT+←",
+   "vira": "Divine Caress",
+   "quando": "Durante o buff Divine Grace."
+  },
+  {
+   "acao": "Presence of Mind",
+   "btn": "LT×2+↑",
+   "vira": "Glare IV",
+   "quando": "Enquanto houver Sacred Sight."
+  },
+  {
+   "acao": "Glare III"
+  }
+ ],
+ "fontes": [
+  "https://example.com/guia-mock?a=1&b=2",
+  "Texto sem link <teste de escape> {{CSS}}"
+ ],
+ "niveis": [
+  {
+   "nivel": 50,
+   "resumo": "MOCK: no 50 o dano é Stone II com Aero II, e quase toda a cura é por GCD.",
+   "rotacao": [
+    {
+     "acao": "Dia",
+     "btn": "LT+Y",
+     "regra": "Mantenha o efeito ativo no alvo."
+    },
+    {
+     "acao": "Presence of Mind",
+     "btn": "LT×2+↑",
+     "regra": "Use no cooldown."
+    },
+    {
+     "acao": "Glare III",
+     "btn": "LT+X",
+     "regra": "Preenchimento."
+    },
+    {
+     "acao": "Holy III",
+     "btn": "RT+X",
+     "regra": "Com 3 ou mais inimigos."
+    }
+   ],
+   "dicas": [
+    "Dica de teste: Afflatus Solace ainda não existe nesta faixa.",
+    "Dica de teste: Medica II é a cura em área com regeneração."
+   ],
+   "explicacao": "MOCK: nesta faixa quase não há ações fora do GCD, então cada cura custa um pouco de dano. Mantenha Aero II ativa e use Stone II no resto do tempo."
+  },
+  {
+   "nivel": 70,
+   "resumo": "MOCK: no 70 entram Assize e as Lilies.",
+   "rotacao": [
+    {
+     "acao": "Dia",
+     "btn": "LT+Y",
+     "regra": "Mantenha o efeito ativo no alvo."
+    },
+    {
+     "acao": "Assize",
+     "btn": "RT×2+X",
+     "regra": "No cooldown."
+    },
+    {
+     "acao": "Glare III",
+     "btn": "LT+X",
+     "regra": "Preenchimento."
+    }
+   ],
+   "dicas": [
+    "Dica de teste: gaste Lilies antes de chegar ao máximo."
+   ],
+   "explicacao": "MOCK: com as Lilies e Assize, a rotação ganha opções de movimento e de cura sem MP. O texto é só um exemplo de três frases. Ele deve quebrar bem em telas estreitas."
+  }
+ ],
+ "iniciante": {
+  "intro": "MOCK: como healer, seu trabalho é manter o grupo vivo e, quando todos estão bem, causar dano. O White Mage é direto: curas fortes e poucos recursos para acompanhar.",
+  "passos": [
+   {
+    "titulo": "Mantenha o dano rodando",
+    "texto": "Deixe Dia ativa no inimigo e aperte Glare III no resto do tempo.",
+    "acoes": [
+     "Glare III",
+     "Dia"
+    ]
+   },
+   {
+    "titulo": "Cure primeiro sem gastar tempo",
+    "texto": "Estas curas saem na hora e não interrompem o dano. Use sem medo.",
+    "acoes": [
+     "Tetragrammaton",
+     "Divine Benison",
+     "Benediction",
+     "Assize"
+    ]
+   },
+   {
+    "titulo": "Gaste as Lilies",
+    "texto": "Elas se acumulam sozinhas em combate. Não deixe chegar ao máximo e parar de gerar.",
+    "acoes": [
+     "Afflatus Solace",
+     "Afflatus Rapture",
+     "Afflatus Misery"
+    ]
+   },
+   {
+    "titulo": "Prepare-se para o dano em grupo",
+    "texto": "Coloque uma área de cura antes do golpe, com o grupo junto.",
+    "acoes": [
+     "Asylum",
+     "Medica III",
+     "Liturgy of the Bell"
+    ]
+   },
+   {
+    "titulo": "Reviva quem caiu",
+    "texto": "Use Swiftcast antes de Raise para reviver na hora. Este passo testa uma ação inexistente.",
+    "acoes": [
+     "Swiftcast",
+     "Raise",
+     "Ação que não existe"
+    ]
+   }
+  ],
+  "plugin": "MOCK: com o plugin ligado, quatro botões resolvem quase tudo: dano, dano em área, cura e cura em grupo. Você só aperta à mão as curas de emergência e a mitigação.",
+  "erros": [
+   "MOCK: ficar só curando; cure o necessário e volte ao dano.",
+   "MOCK: guardar Benediction para sempre; use quando o HP do tank cair muito.",
+   "MOCK: esquecer de Lucid Dreaming; use antes de o MP ficar baixo."
+  ]
+ }
+}

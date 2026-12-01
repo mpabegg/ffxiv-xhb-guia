@@ -1,0 +1,62 @@
+{
+ "titulo": "Configuração",
+ "intro": "Faça isso uma vez. Depois cada job usa a mesma estrutura: barra principal (jogável sem plugin), toque duplo (resto do kit do job) e Hold compartilhado (ações globais).",
+ "secoes": [
+  {
+   "titulo": "No jogo",
+   "itens": [
+    "Character Configuration → Hotbar Settings → Custom → Expanded Hold Controls: LT→RT = Cross Hotbar Set 3 (lado esquerdo); RT→LT = Set 3 (lado direito).",
+    "Na mesma aba, ative o WXHB (toque duplo): LT duplo = Set 2 (lado esquerdo); RT duplo = Set 2 (lado direito).",
+    "Marque o Cross Hotbar Set 3 como compartilhado (Shared) para ele aparecer em todos os jobs.",
+    "Barra principal = Set 1 de cada job. Arraste as ações pelo menu Actions & Traits; versões melhoradas (Glare III, Holy Sheltron etc.) aparecem sozinhas conforme o nível."
+   ]
+  },
+  {
+   "titulo": "No WrathCombo",
+   "itens": [
+    "Ative Simple Mode – Single Target e Simple Mode – AoE em todos os jobs; nos healers, ative também Simple Healing Mode – Single Target e AoE.",
+    "Deixe desligados os “Rotation Buttons” da aba Custom Actions. Se ligados, o plugin para de substituir as ações nativas.",
+    "Em Heal Retargeting, inclua Lowest HP% na Heal Stack padrão. Sem isso, a cura ST do Simple cura você mesmo quando o alvo atual é um inimigo.",
+    "Use a ação original nos botões que o plugin substitui: Cure (não Cure II), Medica, Physick, Succor/Concitation, Fast Blade, Total Eclipse, Cascade, Windmill, Ruin III, Tri-disaster."
+   ]
+  },
+  {
+   "titulo": "Features recomendadas (não mudam nada com o plugin desligado)",
+   "itens": [
+    "Healers: Healer: Raise Feature + Retarget Raises (o botão de Raise vira Swiftcast → Raise e mira no aliado morto); Healer: Esuna Retargeting.",
+    "WHM: Retargeting Features (todas), Thin Air Raise Feature, Cure II Sync Feature.",
+    "SCH: Retarget Options (todas), Fairy Feature, Aetherflow Helper Feature.",
+    "SMN: Magical Ranged DPS: Raise Feature + Retarget Raises; Double Addle Protection.",
+    "PLD: Tank: Interrupt Feature (Low Blow vira Interject, com Shield Bash de reserva), Tank: Shirk Retargeting, Tank: Double Reprisal Protection.",
+    "DNC: Dance Partner on Desirable Partner, Ranged Interrupt Feature (Foot Graze vira Head Graze), Double Mitigation Protection.",
+    "Opcional: mitigação de um botão — WHM (Aquaveil, Asylum), SCH (Protraction, Sacred Soil), PLD (Bulwark, Divine Veil)."
+   ]
+  },
+  {
+   "titulo": "Evite",
+   "itens": [
+    "Solace/Rapture into Misery: com o Blood Lily cheio, a sua cura manual vira dano.",
+    "Alternative Raise no Swiftcast: prefira a versão no botão de Raise, que deixa o Swiftcast livre.",
+    "Rotation Buttons (Custom Actions): quebram a barra quando o plugin está desligado."
+   ]
+  }
+ ],
+ "padrao": [
+  {"btn": "LT+X", "funcao": "Rotação single target (botão do plugin)"},
+  {"btn": "RT+X", "funcao": "Rotação AoE (botão do plugin)"},
+  {"btn": "LT+A", "funcao": "Healers: cura ST do plugin"},
+  {"btn": "RT+A", "funcao": "Healers: cura AoE do plugin"},
+  {"btn": "LT×2+↑", "funcao": "Buff de burst (Presence of Mind, Chain Stratagem, Searing Light, Fight or Flight, Devilment)"},
+  {"btn": "LT×2+A", "funcao": "GCD extra/proc (Glare IV, Ruin II, Ruin IV, Shield Lob, Last Dance)"},
+  {"btn": "LT×2+X", "funcao": "Swiftcast (PLD: Provoke; DNC: Closed Position)"},
+  {"btn": "LT×2+Y", "funcao": "Raise (PLD: Shirk)"},
+  {"btn": "RT×2+A", "funcao": "Mobilidade (Aetherial Shift, Expedient, Intervene, En Avant)"},
+  {"btn": "RT×2+↑", "funcao": "Anti-knockback (Surecast / Arm's Length)"},
+  {"btn": "RT×2+B", "funcao": "Mitigação de grupo da role (Addle, Reprisal, Shield Samba)"},
+  {"btn": "LT→RT / RT→LT", "funcao": "Hold compartilhado: Sprint, Limit Break, Duty Actions, montaria, Teleport, Return"}
+ ],
+ "notas": [
+  "Poção de atributo (tincture) é diferente por job, então não cabe no Hold compartilhado; use os slots livres do SMN/DNC se quiser.",
+  "Occult Crescent: as Phantom Actions I–V são separadas dos Duty Actions; dá para colocá-las nos slots livres do RT→LT."
+ ]
+}
