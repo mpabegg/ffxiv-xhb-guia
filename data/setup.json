@@ -72,97 +72,108 @@
  },
  "menu": {
   "titulo": "Menu de barras normais (mouse)",
-  "intro": "Três barras normais compartilhadas, operadas com o mouse: a barra 10 fica sempre visível (doca) e abre a barra 9 (jobs) ou a barra 8 (modo). Cada menu fecha quando você escolhe um item.",
+  "intro": "Quatro barras normais compartilhadas, operadas com o mouse. A barra 1 é o menu e fica sempre visível: abre a barra 2 (tanks), a 3 (healers) ou a 4 (DPS) e tem os botões do modo plugin. Cada menu fecha quando você escolhe um job.",
   "passos": [
-   "Character Configuration → Hotbar Settings: marque as barras 8, 9 e 10 como compartilhadas (Shared) e deixe a 10 visível. Se essas barras já estiverem em uso, troque os números nos macros.",
-   "Em HUD Layout, posicione a 9 e a 8 ao lado da doca e escolha o formato de cada uma (por exemplo, 1×4 em coluna). Enquanto monta, desmarque a opção de esconder slots vazios.",
+   "Character Configuration → Hotbar Settings: marque as barras 1, 2, 3 e 4 como compartilhadas (Shared) e deixe a 1 visível. Se alguma já estiver em uso, troque os números nos macros.",
+   "Em HUD Layout, posicione as barras 2, 3 e 4 ao lado do menu e escolha o formato de cada uma (por exemplo, 1×4 em coluna). Enquanto monta, desmarque a opção de esconder slots vazios.",
    "Crie cada macro em User Macros (aba Shared, para valer em todos os personagens, ou Individual) e arraste para a barra indicada. O jogo não aceita colocar macros na barra por comando.",
-   "Feche os menus uma vez com /hotbar display 9 off e /hotbar display 8 off.",
-   "Opcional, para o controle: arraste Plugin ligado e Plugin desligado para slots livres do Hold (por exemplo RT→LT + → e RT→LT + ←)."
+   "Feche os menus uma vez com /hotbar display 2 off, /hotbar display 3 off e /hotbar display 4 off.",
+   "Opcional, para o controle: arraste Plugin ligado e Plugin desligado também para slots livres do Hold (por exemplo RT→LT + → e RT→LT + ←)."
   ],
   "barras": [
-   {"numero": 10, "nome": "Doca", "conteudo": "Jobs, Modo"},
-   {"numero": 9, "nome": "Jobs", "conteudo": "Paladin, White Mage, Scholar, Summoner"},
-   {"numero": 8, "nome": "Modo", "conteudo": "Plugin ligado, Plugin desligado"}
+   {"numero": 1, "nome": "Menu", "conteudo": "Tanks, Healers, DPS, Plugin ligado, Plugin desligado"},
+   {"numero": 2, "nome": "Tanks", "conteudo": "Paladin"},
+   {"numero": 3, "nome": "Healers", "conteudo": "White Mage, Scholar"},
+   {"numero": 4, "nome": "DPS", "conteudo": "Summoner"}
   ],
   "macros": [
    {
-    "barra": 10,
-    "nome": "Jobs",
+    "barra": 1,
+    "nome": "Tanks",
     "linhas": [
-     "/hotbar display 8 off",
-     "/hotbar display 9"
+     "/hotbar display 3 off",
+     "/hotbar display 4 off",
+     "/hotbar display 2"
     ],
-    "nota": "Abre ou fecha a barra 9. Escolha o ícone no editor de macro."
+    "nota": "Abre ou fecha a barra 2 e fecha as outras. Escolha o ícone no editor de macro."
    },
    {
-    "barra": 10,
-    "nome": "Modo",
+    "barra": 1,
+    "nome": "Healers",
     "linhas": [
-     "/hotbar display 9 off",
-     "/hotbar display 8"
+     "/hotbar display 2 off",
+     "/hotbar display 4 off",
+     "/hotbar display 3"
     ],
-    "nota": "Abre ou fecha a barra 8."
+    "nota": "Abre ou fecha a barra 3."
    },
    {
-    "barra": 9,
-    "nome": "Paladin",
+    "barra": 1,
+    "nome": "DPS",
     "linhas": [
-     "/micon \"Soul of the Paladin\" item",
-     "/gs change 1",
-     "/hotbar display 9 off"
-    ]
+     "/hotbar display 2 off",
+     "/hotbar display 3 off",
+     "/hotbar display 4"
+    ],
+    "nota": "Abre ou fecha a barra 4."
    },
    {
-    "barra": 9,
-    "nome": "White Mage",
-    "linhas": [
-     "/micon \"Soul of the White Mage\" item",
-     "/gs change 5",
-     "/hotbar display 9 off"
-    ]
-   },
-   {
-    "barra": 9,
-    "nome": "Scholar",
-    "linhas": [
-     "/micon \"Soul of the Scholar\" item",
-     "/gs change 6",
-     "/hotbar display 9 off"
-    ]
-   },
-   {
-    "barra": 9,
-    "nome": "Summoner",
-    "linhas": [
-     "/micon \"Soul of the Summoner\" item",
-     "/gs change 20",
-     "/hotbar display 9 off"
-    ]
-   },
-   {
-    "barra": 8,
+    "barra": 1,
     "nome": "Plugin ligado",
     "linhas": [
      "/wrath combo on",
-     "/chotbar change 5",
-     "/hotbar display 8 off"
+     "/chotbar change 5"
     ],
     "nota": "Liga o WrathCombo e mostra a barra do plugin (Set 5)."
    },
    {
-    "barra": 8,
+    "barra": 1,
     "nome": "Plugin desligado",
     "linhas": [
      "/wrath combo off",
-     "/chotbar change 1",
-     "/hotbar display 8 off"
+     "/chotbar change 1"
     ],
     "nota": "Desliga o WrathCombo e volta para a barra principal (Set 1)."
+   },
+   {
+    "barra": 2,
+    "nome": "Paladin",
+    "linhas": [
+     "/micon \"Soul of the Paladin\" item",
+     "/gs change 1",
+     "/hotbar display 2 off"
+    ]
+   },
+   {
+    "barra": 3,
+    "nome": "White Mage",
+    "linhas": [
+     "/micon \"Soul of the White Mage\" item",
+     "/gs change 5",
+     "/hotbar display 3 off"
+    ]
+   },
+   {
+    "barra": 3,
+    "nome": "Scholar",
+    "linhas": [
+     "/micon \"Soul of the Scholar\" item",
+     "/gs change 6",
+     "/hotbar display 3 off"
+    ]
+   },
+   {
+    "barra": 4,
+    "nome": "Summoner",
+    "linhas": [
+     "/micon \"Soul of the Summoner\" item",
+     "/gs change 20",
+     "/hotbar display 4 off"
+    ]
    }
   ],
   "notas": [
-   "Gearsets: 1 Paladin, 5 White Mage, 6 Scholar, 20 Summoner. Para o Dancer, copie um macro de job e troque o cristal (Soul of the Dancer) e o número.",
+   "Gearsets: 1 Paladin, 5 White Mage, 6 Scholar, 20 Summoner. Para o Dancer, copie o macro do Summoner na barra 4 e troque o cristal (Soul of the Dancer) e o número.",
    "Para trocar também o layout de HUD, acrescente /hudlayout N (1 a 4) no macro do job.",
    "Trocar de job não muda o modo: se a barra não vier no modo certo, use Plugin ligado ou Plugin desligado.",
    "São dois botões porque macros não têm condição (se ligado, então...).",
