@@ -32,17 +32,17 @@
    },
    {
     "acao": "Temperance",
-    "btn": "RT+Y",
+    "btn": "RT×2+X",
     "texto": "Antes de dano pesado no grupo."
    },
    {
     "acao": "Raise",
-    "btn": "LT+Y",
+    "btn": "LT×2+Y",
     "texto": "Com a feature, vira Swiftcast → Raise."
    },
    {
     "acao": "Aetherial Shift",
-    "btn": "RT+←",
+    "btn": "RT×2+A",
     "texto": "Para reposicionar."
    },
    {
@@ -540,7 +540,7 @@
      },
      {
       "acao": "Cure II",
-      "btn": "LT+A",
+      "btn": "LT+↓",
       "quem": "plugin",
       "nota": "Se nada acima valer.",
       "via": "Cure"
@@ -572,7 +572,7 @@
      },
      {
       "acao": "Medica III",
-      "btn": "RT+A",
+      "btn": "RT+↓",
       "quem": "plugin",
       "nota": "Grupo com 80% ou menos.",
       "via": "Medica"
@@ -605,6 +605,37 @@
    "dicas": [
     "MOCK: use o Cure no tank e o Medica no grupo."
    ]
+  },
+  "transicao": {
+   "titulo": "Do combo para o manual",
+   "intro": "MOCK: quando uma parte ficar natural, desligue a opção dela no WrathCombo e passe a apertar o botão.",
+   "passos": [
+    {
+     "opcao": "Aero/Dia Uptime Option",
+     "acao": "Dia",
+     "btn": "LT+Y",
+     "nota": "MOCK: renove o Dia quando faltar pouco."
+    },
+    {
+     "opcao": "Lucid Dreaming Option",
+     "acao": "Lucid Dreaming",
+     "btn": "RT×2+←",
+     "nota": "MOCK: use com o MP perto de 70%."
+    },
+    {
+     "opcao": "Regen Option (cura)",
+     "acao": "Regen",
+     "btn": "LT+→",
+     "nota": "MOCK: mantenha o Regen no tank."
+    },
+    {
+     "opcao": "Afflatus Solace e Afflatus Rapture Option (cura)",
+     "acao": "Afflatus Solace",
+     "btn": "LT+B",
+     "nota": "MOCK: gaste os lírios você mesmo."
+    }
+   ],
+   "fim": "MOCK: por último, desligue o plugin: a barra volta a ser o Set 1. Só o A muda."
   }
  }
 }

@@ -409,22 +409,38 @@
       "anchor": "Rotação ST"
      },
      "LT_Y": {
-      "lvl": 12,
-      "versions": [],
-      "name": "Raise",
-      "icon": "411.png",
+      "lvl": 4,
+      "versions": [
+       {
+        "lvl": 4,
+        "name": "Aero",
+        "icon": "401.png"
+       },
+       {
+        "lvl": 46,
+        "name": "Aero II",
+        "icon": "402.png"
+       },
+       {
+        "lvl": 72,
+        "name": "Dia",
+        "icon": "2641.png"
+       }
+      ],
+      "name": "Dia",
+      "icon": "2641.png",
       "type": "GCD",
       "role": false,
-      "desc": "Resurrects target to a weakened state."
+      "desc": "Deals unaspected damage with a potency of 85."
      },
      "LT_B": {
-      "lvl": 10,
+      "lvl": 52,
       "versions": [],
-      "name": "Esuna",
-      "icon": "884.png",
+      "name": "Afflatus Solace",
+      "icon": "2640.png",
       "type": "GCD",
-      "role": true,
-      "desc": "Removes a single detrimental effect from target."
+      "role": false,
+      "desc": "Restores target's HP."
      },
      "LT_A": {
       "lvl": 2,
@@ -455,13 +471,13 @@
       "desc": "Grants healing over time effect to target."
      },
      "LT_D": {
-      "lvl": 48,
+      "lvl": 30,
       "versions": [],
-      "name": "Rescue",
-      "icon": "890.png",
-      "type": "oGCD",
-      "role": true,
-      "desc": "Instantly draws target party member to your side. Cannot be used outside of combat or when target is suffering from certain enfeeblements."
+      "name": "Cure II",
+      "icon": "406.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Restores target's HP."
      },
      "LT_L": {
       "lvl": 50,
@@ -494,22 +510,22 @@
       "anchor": "Rotação AoE"
      },
      "RT_Y": {
-      "lvl": 80,
+      "lvl": 74,
       "versions": [],
-      "name": "Temperance",
-      "icon": "2645.png",
-      "type": "oGCD",
-      "role": false,
-      "desc": "Increases healing magic potency by 20%, while reducing damage taken by self and all party members within a radius of 50 yalms by 10%."
-     },
-     "RT_B": {
-      "lvl": 40,
-      "versions": [],
-      "name": "Cure III",
-      "icon": "407.png",
+      "name": "Afflatus Misery",
+      "icon": "2644.png",
       "type": "GCD",
       "role": false,
-      "desc": "Restores own or target party member's HP and all party members nearby target."
+      "desc": "Deals unaspected damage to target and all enemies nearby it with a potency of 1,400 for the first enemy, and 50% less for all remaining enemies."
+     },
+     "RT_B": {
+      "lvl": 76,
+      "versions": [],
+      "name": "Afflatus Rapture",
+      "icon": "2643.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Restores own HP and the HP of all nearby party members."
      },
      "RT_A": {
       "lvl": 10,
@@ -522,13 +538,13 @@
       "anchor": "Cura AoE"
      },
      "RT_U": {
-      "lvl": 44,
+      "lvl": 70,
       "versions": [],
-      "name": "Surecast",
-      "icon": "869.png",
+      "name": "Plenary Indulgence",
+      "icon": "2639.png",
       "type": "oGCD",
-      "role": true,
-      "desc": "Spells can be cast without interruption."
+      "role": false,
+      "desc": "Grants Confession to self and nearby party members, reducing damage taken by 10%."
      },
      "RT_R": {
       "lvl": 52,
@@ -540,22 +556,33 @@
       "desc": "Envelops a designated area in a veil of succor, granting healing over time to self and any party members who enter."
      },
      "RT_D": {
-      "lvl": 90,
-      "versions": [],
-      "name": "Liturgy of the Bell",
-      "icon": "2649.png",
-      "type": "oGCD",
+      "lvl": 50,
+      "versions": [
+       {
+        "lvl": 50,
+        "name": "Medica II",
+        "icon": "409.png"
+       },
+       {
+        "lvl": 96,
+        "name": "Medica III",
+        "icon": "2127.png"
+       }
+      ],
+      "name": "Medica III",
+      "icon": "2127.png",
+      "type": "GCD",
       "role": false,
-      "desc": "Places a healing blossom at the designated location and grants 5 stacks of Liturgy of the Bell to self."
+      "desc": "Restores own HP and the HP of all nearby party members."
      },
      "RT_L": {
-      "lvl": 40,
+      "lvl": 56,
       "versions": [],
-      "name": "Aetherial Shift",
-      "icon": "2125.png",
+      "name": "Assize",
+      "icon": "2634.png",
       "type": "oGCD",
       "role": false,
-      "desc": "Quickly dash 15 yalms forward."
+      "desc": "Deals unaspected damage with a potency of 400 to all nearby enemies."
      }
     }
    },
@@ -971,13 +998,29 @@
       "anchor": "Rotação ST"
      },
      "LT_Y": {
-      "lvl": 12,
-      "versions": [],
-      "name": "Resurrection",
-      "icon": "511.png",
+      "lvl": 2,
+      "versions": [
+       {
+        "lvl": 2,
+        "name": "Bio",
+        "icon": "503.png"
+       },
+       {
+        "lvl": 26,
+        "name": "Bio II",
+        "icon": "504.png"
+       },
+       {
+        "lvl": 72,
+        "name": "Biolysis",
+        "icon": "2820.png"
+       }
+      ],
+      "name": "Biolysis",
+      "icon": "2820.png",
       "type": "GCD",
       "role": false,
-      "desc": "Resurrects target to a weakened state."
+      "desc": "Deals unaspected damage over time."
      },
      "LT_B": {
       "lvl": 30,
@@ -1008,13 +1051,13 @@
       "desc": "Restores target's HP."
      },
      "LT_R": {
-      "lvl": 56,
+      "lvl": 70,
       "versions": [],
-      "name": "Deployment Tactics",
-      "icon": "2808.png",
+      "name": "Aetherpact",
+      "icon": "2816.png",
       "type": "oGCD",
       "role": false,
-      "desc": "Extends Galvanize effect cast on self or target party member to other nearby party members."
+      "desc": "Orders faerie to execute Fey Union with target party member. Effect ends upon reuse."
      },
      "LT_D": {
       "lvl": 86,
@@ -1056,22 +1099,22 @@
       "anchor": "Rotação AoE"
      },
      "RT_Y": {
-      "lvl": 40,
+      "lvl": 92,
       "versions": [],
-      "name": "Fey Illumination",
-      "icon": "2853.png",
+      "name": "Baneful Impaction",
+      "icon": "2879.png",
       "type": "oGCD",
       "role": false,
-      "desc": "Orders faerie to execute Fey Illumination. If Seraph is summoned, orders her to execute Seraphic Illumination."
+      "desc": "Deals unaspected damage over time to target and all enemies nearby it."
      },
      "RT_B": {
-      "lvl": 100,
+      "lvl": 52,
       "versions": [],
-      "name": "Seraphism",
-      "icon": "2881.png",
+      "name": "Indomitability",
+      "icon": "2806.png",
       "type": "oGCD",
       "role": false,
-      "desc": "Gradually restores the HP of self and all party members within a radius of 50 yalms."
+      "desc": "Restores own HP and the HP of all nearby party members."
      },
      "RT_A": {
       "lvl": 35,
@@ -1095,13 +1138,13 @@
       "anchor": "Cura AoE"
      },
      "RT_U": {
-      "lvl": 44,
+      "lvl": 76,
       "versions": [],
-      "name": "Surecast",
-      "icon": "869.png",
+      "name": "Fey Blessing",
+      "icon": "2854.png",
       "type": "oGCD",
-      "role": true,
-      "desc": "Spells can be cast without interruption."
+      "role": false,
+      "desc": "Orders faerie to execute Fey Blessing."
      },
      "RT_R": {
       "lvl": 50,
@@ -1122,13 +1165,13 @@
       "desc": "Orders faerie to execute Whispering Dawn. If Seraph is summoned, orders her to execute Angel's Whisper."
      },
      "RT_L": {
-      "lvl": 90,
+      "lvl": 80,
       "versions": [],
-      "name": "Expedient",
-      "icon": "2878.png",
+      "name": "Summon Seraph",
+      "icon": "2850.png",
       "type": "oGCD",
       "role": false,
-      "desc": "Grants Expedience and Desperate Measures to all nearby party members."
+      "desc": "Summons Seraph to fight at your side. When set to guard, automatically casts Seraphic Veil on party members who suffer damage."
      }
     }
    },
@@ -1530,40 +1573,142 @@
       "anchor": "Rotação ST"
      },
      "LT_Y": {
-      "lvl": 12,
+      "lvl": 6,
       "versions": [],
-      "name": "Resurrection",
-      "icon": "511.png",
+      "name": "Gemshine",
+      "icon": "2777.png",
       "type": "GCD",
       "role": false,
-      "desc": "Resurrects target to a weakened state."
+      "desc": "Channel the energies of your active elemental attunement to attack your enemy."
      },
      "LT_B": {
-      "lvl": 4,
-      "versions": [],
-      "name": "Physick",
-      "icon": "518.png",
-      "type": "GCD",
+      "lvl": 10,
+      "versions": [
+       {
+        "lvl": 10,
+        "name": "Fester",
+        "icon": "2676.png"
+       },
+       {
+        "lvl": 92,
+        "name": "Necrotize",
+        "icon": "2699.png"
+       }
+      ],
+      "name": "Necrotize",
+      "icon": "2699.png",
+      "type": "oGCD",
       "role": false,
-      "desc": "Restores target's HP."
+      "desc": "Deals unaspected damage with a potency of 500."
      },
      "LT_A": {
-      "lvl": 18,
-      "versions": [],
-      "name": "Swiftcast",
-      "icon": "866.png",
-      "type": "oGCD",
-      "role": true,
-      "desc": "Next spell is cast immediately."
-     },
-     "LT_D": {
       "lvl": 10,
       "versions": [],
-      "name": "Sleep",
-      "icon": "871.png",
+      "name": "Energy Drain",
+      "icon": "514.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Deals unaspected damage with a potency of 200."
+     },
+     "LT_U": {
+      "lvl": 6,
+      "versions": [
+       {
+        "lvl": 6,
+        "name": "Aethercharge",
+        "icon": "2751.png"
+       },
+       {
+        "lvl": 58,
+        "name": "Dreadwyrm Trance",
+        "icon": "2684.png"
+       },
+       {
+        "lvl": 70,
+        "name": "Summon Bahamut",
+        "icon": "2691.png"
+       }
+      ],
+      "name": "Summon Bahamut",
+      "icon": "2691.png",
       "type": "GCD",
-      "role": true,
-      "desc": "Puts target and all nearby enemies to sleep."
+      "role": false,
+      "desc": "Enters Dreadwyrm Trance and summons Demi-Bahamut to fight your target."
+     },
+     "LT_R": {
+      "lvl": 6,
+      "versions": [
+       {
+        "lvl": 6,
+        "name": "Summon Ruby",
+        "icon": "2753.png"
+       },
+       {
+        "lvl": 30,
+        "name": "Summon Ifrit",
+        "icon": "2680.png"
+       },
+       {
+        "lvl": 90,
+        "name": "Summon Ifrit II",
+        "icon": "2772.png"
+       }
+      ],
+      "name": "Summon Ifrit II",
+      "icon": "2772.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Summons Ruby Ifrit and orders it to execute Inferno."
+     },
+     "LT_D": {
+      "lvl": 15,
+      "versions": [
+       {
+        "lvl": 15,
+        "name": "Summon Topaz",
+        "icon": "517.png"
+       },
+       {
+        "lvl": 35,
+        "name": "Summon Titan",
+        "icon": "2755.png"
+       },
+       {
+        "lvl": 90,
+        "name": "Summon Titan II",
+        "icon": "2773.png"
+       }
+      ],
+      "name": "Summon Titan II",
+      "icon": "2773.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Summons Topaz Titan and orders it to execute Earthen Fury."
+     },
+     "LT_L": {
+      "lvl": 22,
+      "versions": [
+       {
+        "lvl": 22,
+        "name": "Summon Emerald",
+        "icon": "2754.png"
+       },
+       {
+        "lvl": 45,
+        "name": "Summon Garuda",
+        "icon": "2756.png"
+       },
+       {
+        "lvl": 90,
+        "name": "Summon Garuda II",
+        "icon": "2774.png"
+       }
+      ],
+      "name": "Summon Garuda II",
+      "icon": "2774.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Summons Emerald Garuda and orders it to execute Aerial Blast."
      },
      "RT_X": {
       "lvl": 26,
@@ -1586,32 +1731,59 @@
       "desc": "Deals unaspected damage with a potency of 120 to target and all enemies nearby it.",
       "anchor": "Rotação AoE"
      },
-     "RT_B": {
-      "lvl": 8,
+     "RT_Y": {
+      "lvl": 26,
       "versions": [],
-      "name": "Addle",
-      "icon": "861.png",
-      "type": "oGCD",
-      "role": true,
-      "desc": "Lowers target's physical damage dealt by 5% and magic damage dealt by 10%."
-     },
-     "RT_U": {
-      "lvl": 44,
-      "versions": [],
-      "name": "Surecast",
-      "icon": "869.png",
-      "type": "oGCD",
-      "role": true,
-      "desc": "Spells can be cast without interruption."
-     },
-     "RT_D": {
-      "lvl": 2,
-      "versions": [],
-      "name": "Summon Carbuncle",
-      "icon": "516.png",
+      "name": "Precious Brilliance",
+      "icon": "2778.png",
       "type": "GCD",
       "role": false,
-      "desc": "Summons Carbuncle to your side."
+      "desc": "Channel the energies of your active elemental attunement to attack multiple enemies."
+     },
+     "RT_B": {
+      "lvl": 40,
+      "versions": [],
+      "name": "Painflare",
+      "icon": "2681.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Deals unaspected damage with a potency of 220 to target and all enemies nearby it."
+     },
+     "RT_A": {
+      "lvl": 52,
+      "versions": [],
+      "name": "Energy Siphon",
+      "icon": "2697.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Deals unaspected damage with a potency of 100 to target and all enemies nearby it."
+     },
+     "RT_U": {
+      "lvl": 70,
+      "versions": [],
+      "name": "Enkindle Bahamut",
+      "icon": "2693.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Orders Demi-Bahamut to execute Akh Morn."
+     },
+     "RT_R": {
+      "lvl": 60,
+      "versions": [],
+      "name": "Astral Flow",
+      "icon": "2759.png",
+      "type": "GCD",
+      "role": false,
+      "desc": "Channel the energies of your active trance or elemental favor to perform one of several actions."
+     },
+     "RT_D": {
+      "lvl": 96,
+      "versions": [],
+      "name": "Searing Flash",
+      "icon": "2781.png",
+      "type": "oGCD",
+      "role": false,
+      "desc": "Deals unaspected damage with a potency of 700 to target and all enemies nearby it."
      },
      "RT_L": {
       "lvl": 2,

@@ -51,7 +51,7 @@
   {"btn": "LT×2+A", "funcao": "GCD extra/proc (Glare IV, Ruin II, Ruin IV, Shield Lob, Last Dance)"},
   {"btn": "LT×2+X", "funcao": "Swiftcast (PLD: Provoke; DNC: Closed Position)"},
   {"btn": "LT×2+Y", "funcao": "Raise (PLD: Shirk)"},
-  {"btn": "RT×2+A", "funcao": "Mobilidade (Aetherial Shift, Expedient, En Avant; PLD: Intervene no RT+←, porque também é dano no burst). Na barra do plugin dos healers, o avanço fica no RT+←"},
+  {"btn": "RT×2+A", "funcao": "Mobilidade (Aetherial Shift, Expedient, En Avant; PLD: Intervene no RT+←, porque também é dano no burst)"},
   {"btn": "RT×2+↑", "funcao": "Anti-knockback (Surecast / Arm's Length; PLD: Arm's Length no LT×2+↑)"},
   {"btn": "RT×2+B", "funcao": "Mitigação de grupo da role (Addle, Shield Samba; PLD: Reprisal no RT×2+←)"},
   {"btn": "RT×2+←", "funcao": "Recuperação (Lucid Dreaming, Second Wind; PLD: Reprisal)"},
@@ -65,9 +65,10 @@
  "modo_plugin": {
   "titulo": "Barra do plugin (Set 5)",
   "texto": [
-   "É a barra principal do modo plugin. Cada botão que o plugin já faz sozinho dá lugar ao que está no mesmo botão do toque duplo. Fica o que você ainda aperta à mão: emergência e preparo antes do dano.",
-   "Iguais nos dois modos: LT+X (rotação ST) e RT+X (rotação AoE). Nos healers, LT+A e RT+A viram os botões de cura do plugin (Cure/Medica, Physick/Concitation).",
-   "O que não coube no mesmo botão: Temperance e Fey Illumination no RT+Y; avanço no RT+← (Aetherial Shift, Expedient, Intervene); Provoke no LT+←; Swiftcast do SMN no LT+A. Guardian, Bulwark, Reprisal e Provoke continuam também no toque duplo."
+   "É a barra principal com o plugin ligado: vale para o modo simples e para o modo combo.",
+   "WHM, SCH e SMN: é a barra principal (Set 1) com o botão de cura do plugin no A (Cure e Medica no WHM, Physick no SCH); no SMN é igual ao Set 1. Assim, passar do combo para o manual não muda nada de lugar.",
+   "PLD e DNC: cada botão que o plugin já faz sozinho dá lugar ao que está no mesmo botão do toque duplo. No PLD, o Provoke vai para o LT+←, e o Holy Sheltron (RT+A) e o Intervene (RT+←) ficam onde estão na barra principal. Guardian, Bulwark, Reprisal e Provoke continuam também no toque duplo.",
+   "Iguais em todos: LT+X (rotação ST) e RT+X (rotação AoE). Nos healers, LT+A e RT+A são os botões de cura do plugin."
   ]
  },
  "menu": {

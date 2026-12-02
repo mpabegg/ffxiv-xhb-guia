@@ -47,20 +47,20 @@
 /chotbar set "Liturgy of the Bell" 2 RDD
 /chotbar set "Lucid Dreaming" 2 RDL
 /chotbar set "Glare III" 5 LAL
-/chotbar set "Raise" 5 LAU
-/chotbar set "Esuna" 5 LAR
+/chotbar set "Dia" 5 LAU
+/chotbar set "Afflatus Solace" 5 LAR
 /chotbar set "Cure" 5 LAD
 /chotbar set "Tetragrammaton" 5 LDU
 /chotbar set "Regen" 5 LDR
-/chotbar set "Rescue" 5 LDD
+/chotbar set "Cure II" 5 LDD
 
 ===== Macro 4/4 =====
 /chotbar set "Benediction" 5 LDL
 /chotbar set "Holy III" 5 RAL
-/chotbar set "Temperance" 5 RAU
-/chotbar set "Cure III" 5 RAR
+/chotbar set "Afflatus Misery" 5 RAU
+/chotbar set "Afflatus Rapture" 5 RAR
 /chotbar set "Medica" 5 RAD
-/chotbar set "Surecast" 5 RDU
+/chotbar set "Plenary Indulgence" 5 RDU
 /chotbar set "Asylum" 5 RDR
-/chotbar set "Liturgy of the Bell" 5 RDD
-/chotbar set "Aetherial Shift" 5 RDL
+/chotbar set "Medica III" 5 RDD
+/chotbar set "Assize" 5 RDL

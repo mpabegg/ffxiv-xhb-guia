@@ -23,8 +23,9 @@ for job in layout["jobs"]:
     if not path.exists():
         print(f"{job['id']}: guide missing")
         continue
-    # A mesma ação pode estar em mais de um set. Com o plugin ligado a barra principal é o
-    # Set 5 ("plugin"); sem o plugin, o Set 1 ("principal"). O toque duplo (Set 2) vale nos dois.
+    # A mesma ação pode estar em mais de um set. Com o plugin ligado (modo simples e modo combo)
+    # a barra principal é o Set 5 ("plugin"); sem o plugin, o Set 1 ("principal").
+    # O toque duplo (Set 2) vale nos dois.
     def mapping(order):
         out = {}
         for set_name in order:
@@ -43,7 +44,7 @@ for job in layout["jobs"]:
     def walk(node, where):
         global problems
         nonlocal_fixed = 0
-        btns = maps["on" if where == "plugin_on" else "off"]
+        btns = maps["on" if where in ("plugin_on", "modo_combo") else "off"]
         if isinstance(node, dict):
             if "acao" in node:
                 name = node["acao"]

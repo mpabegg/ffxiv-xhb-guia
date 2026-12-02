@@ -3,7 +3,7 @@
 # Os comandos de remove apagam os Sets 1, 2 e 5 atuais deste job.
 # Set 1 = barra principal (sem plugin), Set 2 = toque duplo, Set 5 = barra do plugin.
 
-===== Macro 1/3 =====
+===== Macro 1/4 =====
 /chotbar share 1 off
 /chotbar share 2 off
 /chotbar share 5 off
@@ -20,7 +20,7 @@
 /chotbar set "Summon Garuda II" 1 LDL
 /chotbar set "Tri-disaster" 1 RAL
 
-===== Macro 2/3 =====
+===== Macro 2/4 =====
 /chotbar set "Precious Brilliance" 1 RAU
 /chotbar set "Painflare" 1 RAR
 /chotbar set "Energy Siphon" 1 RAD
@@ -37,17 +37,25 @@
 /chotbar set "Lux Solaris" 2 RAU
 /chotbar set "Addle" 2 RAR
 
-===== Macro 3/3 =====
+===== Macro 3/4 =====
 /chotbar set "Surecast" 2 RDU
 /chotbar set "Summon Carbuncle" 2 RDD
 /chotbar set "Lucid Dreaming" 2 RDL
 /chotbar set "Ruin III" 5 LAL
-/chotbar set "Resurrection" 5 LAU
-/chotbar set "Physick" 5 LAR
-/chotbar set "Swiftcast" 5 LAD
-/chotbar set "Sleep" 5 LDD
+/chotbar set "Gemshine" 5 LAU
+/chotbar set "Necrotize" 5 LAR
+/chotbar set "Energy Drain" 5 LAD
+/chotbar set "Summon Bahamut" 5 LDU
+/chotbar set "Summon Ifrit II" 5 LDR
+/chotbar set "Summon Titan II" 5 LDD
+/chotbar set "Summon Garuda II" 5 LDL
 /chotbar set "Tri-disaster" 5 RAL
-/chotbar set "Addle" 5 RAR
-/chotbar set "Surecast" 5 RDU
-/chotbar set "Summon Carbuncle" 5 RDD
+/chotbar set "Precious Brilliance" 5 RAU
+/chotbar set "Painflare" 5 RAR
+/chotbar set "Energy Siphon" 5 RAD
+
+===== Macro 4/4 =====
+/chotbar set "Enkindle Bahamut" 5 RDU
+/chotbar set "Astral Flow" 5 RDR
+/chotbar set "Searing Flash" 5 RDD
 /chotbar set "Radiant Aegis" 5 RDL

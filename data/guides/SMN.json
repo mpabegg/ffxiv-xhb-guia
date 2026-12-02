@@ -16,38 +16,38 @@
   ],
   "manuais": [
    {
-    "btn": "LT+Y",
+    "btn": "LT×2+Y",
     "acao": "Resurrection",
     "texto": "O Simple nunca levanta ninguém: Swiftcast e depois Resurrection."
    },
    {
-    "btn": "LT+A",
+    "btn": "LT×2+X",
     "acao": "Swiftcast",
     "texto": "O Simple nunca usa Swiftcast; guarde para o Resurrection."
    },
    {
-    "btn": "LT+B",
+    "btn": "LT×2+B",
     "acao": "Physick",
     "texto": "Cura de emergência; o plugin não usa."
    },
    {
-    "btn": "RT+↑",
+    "btn": "RT×2+↑",
     "acao": "Surecast",
     "texto": "Antes de knockback, para não perder o cast."
    },
    {
-    "btn": "LT+↓",
+    "btn": "LT×2+↓",
     "acao": "Sleep",
     "texto": "Só em conteúdo solo com adds; o plugin não usa."
    }
   ],
   "dicas": [
-   "Com o plugin, LT+X e RT+X fazem tudo; a barra do plugin só tem o que você ainda aperta à mão.",
+   "Com o plugin, LT+X e RT+X fazem tudo; os outros botões ficam para apertar à mão ou para jogar sem o plugin.",
    "A troca ST ↔ AoE é sua: o Wrath não conta alvos. Use RT+X a partir de 3 inimigos.",
    "O Simple não faz opener: no pull, só comece apertando LT+X.",
    "No Simple, o Crimson Cyclone (dash do Ifrit) só sai com o alvo a até 3y (Safe Mode). Dá para trocar para Standard Rotation nas opções do Simple se você quiser o dash de longe.",
    "O Slipstream (Garuda) tem cast; o Simple só usa parado, porque não gasta Swiftcast nele.",
-   "Com Magical Ranged DPS: Raise Feature + Retarget Raises, o LT+Y (e o LT×2+Y) vira Swiftcast → Resurrection e mira no aliado morto."
+   "Com Magical Ranged DPS: Raise Feature + Retarget Raises, o LT×2+Y vira Swiftcast → Resurrection e mira no aliado morto."
   ]
  },
  "modo_combo": {
@@ -56,7 +56,7 @@
   "explicacao": [
    "O LT+X faz os GCDs repetitivos: Ruin III, Gemshine enquanto um egi está ativo, Necrotize e Energy Drain para gastar o Aetherflow, e Ruin IV quando você anda. O RT+X faz o mesmo em área (Precious Brilliance, Painflare e Energy Siphon).",
    "Fica com você o ritmo do Summoner: invocar o demi assim que estiver pronto, usar Enkindle e Astral Flow uma vez em cada demi, o Searing Light a cada 2 minutos e depois os três egis, um de cada vez, com o Astral Flow de cada um.",
-   "Use a barra principal (Set 1) com o plugin ligado. Com o plugin desligado, os mesmos botões funcionam no manual."
+   "Use a barra do plugin (Set 5), que é igual à barra principal: dá para passar para o manual sem reaprender nada."
   ],
   "passos": [
    {
@@ -132,7 +132,38 @@
    "No pull, comece com LT+X e invoque o demi assim que ele ficar pronto.",
    "Em área (3+ inimigos), use RT+X; invocações e burst continuam iguais.",
    "Slipstream (Garuda) e Ruby Rite (Ifrit) têm cast; o resto do ciclo dá para fazer andando."
-  ]
+  ],
+  "transicao": {
+   "titulo": "Do combo para o manual",
+   "intro": "Quando uma parte ficar natural, desligue a opção dela no WrathCombo e passe a apertar o botão, que já está no mesmo lugar. Uma de cada vez, na ordem que preferir.",
+   "passos": [
+    {
+     "opcao": "Ruin IV Combo Option",
+     "acao": "Ruin IV",
+     "btn": "LT×2+A",
+     "nota": "Use quando andar ou antes de o Further Ruin acabar."
+    },
+    {
+     "opcao": "Energy Attacks Combo Option",
+     "acao": "Necrotize",
+     "btn": "LT+B",
+     "nota": "Gaste o Aetherflow: Energy Drain (LT+A) e depois 2 Necrotize; em área, Energy Siphon e Painflare."
+    },
+    {
+     "opcao": "Egi Attacks Combo Option",
+     "acao": "Gemshine",
+     "btn": "LT+Y",
+     "nota": "Com um egi ativo, aperte o Gemshine no lugar do Ruin III; em área, o Precious Brilliance (RT+Y)."
+    },
+    {
+     "opcao": "Lucid Dreaming Option",
+     "acao": "Lucid Dreaming",
+     "btn": "RT×2+←",
+     "nota": "Se estiver ligada: use com o MP perto de 70%."
+    }
+   ],
+   "fim": "Por último, desligue o plugin: a barra volta a ser o Set 1, que é idêntica a esta. Nada muda de lugar."
+  }
  },
  "plugin_off": {
   "visao_geral": "O Summoner funciona em ciclos de 60s. Primeiro, invoque a demi (Bahamut, Phoenix ou Solar Bahamut, alternando no mesmo botão): nos 15s dela, o Ruin III vira um ataque mais forte, e Enkindle e Astral Flow entram nos weaves. Depois, invoque as três egis (Titan → Garuda → Ifrit), gastando os Gemshine de cada uma e o Astral Flow que cada egi libera. Energy Drain dá 2 Necrotize e um Ruin IV instantâneo, bom para andar. A cada 2 minutos, o Searing Light entra junto com uma demi e concentra o dano: Necrotize, Searing Flash e Enkindle dentro dessa janela.",

@@ -7,7 +7,8 @@ Guia visual de barras para controle (Xbox) em **White Mage, Scholar, Summoner, P
 ## O que tem
 
 - **Barras desenhadas como no controle:** barra principal (segurar LT/RT), toque duplo (LT×2/RT×2) e Hold compartilhado (LT→RT/RT→LT).
-- **Barra do plugin (Set 5):** com o WrathCombo ligado, a barra principal troca para uma versão com os botões do plugin e o que você ainda aperta à mão.
+- **Barra do plugin (Set 5):** com o WrathCombo ligado (modo simples ou modo combo), a barra principal troca para o Set 5. Nos healers e no SMN ele é a própria barra principal com o botão de cura do plugin no A.
+- **Modo combo (WHM, SCH, SMN):** o plugin faz só os GCDs repetitivos e escolhe a cura; burst e cooldowns ficam com você. Inclui o passo a passo para passar ao manual.
 - **Menu de barras normais:** macros para trocar de job e ligar/desligar o modo plugin com o mouse.
 - **Seletor de nível sincronizado (50–100):** botões ainda não aprendidos somem e as ações mostram a versão daquele nível.
 - **Plugin ligado ou desligado:** o que apertar com o WrathCombo ou a rotação manual completa (abertura, prioridades de dano e de cura, burst, mitigação).

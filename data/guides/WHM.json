@@ -99,7 +99,7 @@
   ],
   "manuais": [
    {
-    "btn": "LT+Y",
+    "btn": "LT×2+Y",
     "acao": "Raise",
     "texto": "Nenhum modo Simple levanta aliados: Swiftcast e depois Raise."
    },
@@ -109,27 +109,27 @@
     "texto": "Antes do Raise; o Simple nunca usa Swiftcast."
    },
    {
-    "btn": "RT+↑",
+    "btn": "RT×2+↑",
     "acao": "Surecast",
     "texto": "Antes de knockback, para não perder o cast."
    },
    {
-    "btn": "RT+←",
+    "btn": "RT×2+A",
     "acao": "Aetherial Shift",
     "texto": "Dash para frente; segure o analógico na direção desejada."
    },
    {
-    "btn": "LT+↓",
+    "btn": "LT×2+↓",
     "acao": "Rescue",
     "texto": "Puxa um aliado para perto de você em mecânicas."
    },
    {
-    "btn": "RT+Y",
+    "btn": "RT×2+X",
     "acao": "Temperance",
     "texto": "Para se antecipar a um raidwide; o RT+A só usa quando o grupo já está machucado ou detecta o cast."
    },
    {
-    "btn": "RT+↓",
+    "btn": "RT×2+↓",
     "acao": "Liturgy of the Bell",
     "texto": "Coloque antes de dano contínuo em grupo; aperte de novo para soltar a cura acumulada."
    }
@@ -139,7 +139,7 @@
    "O LT+A aplica Divine Benison e gasta lily em Afflatus Solace mesmo com HP alto; não fique martelando com o grupo cheio.",
    "O RT+A usa Assize e Asylum mesmo sem dano no grupo, e Cure III só com 75% do grupo no alcance.",
    "Inclua Lowest HP% na Heal Stack do Wrath; sem isso o LT+A cura você quando o alvo atual é o boss.",
-   "Com Healer: Raise Feature + Retarget Raises, o LT+Y (e o LT×2+Y) vira Swiftcast → Raise e mira no aliado morto."
+   "Com Healer: Raise Feature + Retarget Raises, o LT×2+Y vira Swiftcast → Raise e mira no aliado morto."
   ]
  },
  "modo_combo": {
@@ -148,7 +148,7 @@
   "explicacao": [
    "O LT+X faz o dano básico sozinho: Glare III o tempo todo e Dia quando o DoT está para acabar. Você não precisa mais acompanhar o tempo do Dia.",
    "Fica com você o que pede decisão: a janela de Presence of Mind a cada 2 minutos (com os 3 Glare IV), o Assize a cada 40s, gastar os lírios em cura e soltar o Afflatus Misery quando o Blood Lily encher. Todas as curas também são suas.",
-   "Use a barra principal (Set 1) com o plugin ligado. Com o plugin desligado, os mesmos botões funcionam no manual."
+   "Use a barra do plugin (Set 5): é a barra principal com o botão de cura do plugin no A. Todo o resto fica no mesmo lugar, então dá para passar para o manual sem reaprender a barra."
   ],
   "passos": [
    {
@@ -219,9 +219,9 @@
    "titulo": "Curas no modo combo",
    "resumo": "O Cure e o Medica escolhem a cura GCD certa (lírio, Regen, Cure II, Medica III); quando curar, em quem e os cooldowns grandes ficam com você.",
    "explicacao": [
-    "O Cure (LT+↓) vira o botão de cura de alvo único e o Medica (RT+↓) o de grupo. Cada um olha o HP e escolhe sozinho entre lírio, HoT e cura conjurada, sempre no alvo da Heal Stack.",
+    "O Cure (LT+A) vira o botão de cura de alvo único e o Medica (RT+A) o de grupo. Cada um olha o HP e escolhe sozinho entre lírio, HoT e cura conjurada, sempre no alvo da Heal Stack.",
     "Fica com você o que decide a luta: Benediction, Tetragrammaton, Divine Benison e Aquaveil no tank, e Plenary Indulgence, Asylum, Temperance, Liturgy of the Bell e Cure III para o grupo.",
-    "O Cure II (LT+A) e o Medica III (RT+A) continuam na barra para usar direto, sem o plugin escolher."
+    "O Cure II (LT+↓) e o Medica III (RT+↓) continuam na barra para usar direto, sem o plugin escolher."
    ],
    "st": {
     "botao": "Cure",
@@ -250,7 +250,7 @@
      },
      {
       "acao": "Cure II",
-      "btn": "LT+A",
+      "btn": "LT+↓",
       "quem": "plugin",
       "nota": "Se nada acima valer.",
       "via": "Cure"
@@ -294,14 +294,14 @@
      },
      {
       "acao": "Medica III",
-      "btn": "RT+A",
+      "btn": "RT+↓",
       "quem": "plugin",
       "nota": "Grupo com 80% ou menos e sem o HoT do Medica III.",
       "via": "Medica"
      },
      {
       "acao": "Medica",
-      "btn": "RT+↓",
+      "btn": "RT+A",
       "quem": "plugin",
       "nota": "Se nada acima valer.",
       "via": "Medica"
@@ -358,6 +358,43 @@
     "Com o alvo acima de 80%, o Cure não coloca Regen. Para Regen no tank antes do pull, use o Regen direto (LT+→).",
     "O Medica III só é renovado quando o HoT acaba; com o grupo machucado e o HoT ativo, o botão conjura Medica."
    ]
+  },
+  "transicao": {
+   "titulo": "Do combo para o manual",
+   "intro": "Quando uma parte ficar natural, desligue a opção dela no WrathCombo e passe a apertar o botão, que já está no mesmo lugar. Uma de cada vez, na ordem que preferir.",
+   "passos": [
+    {
+     "opcao": "Aero/Dia Uptime Option",
+     "acao": "Dia",
+     "btn": "LT+Y",
+     "nota": "Renove o Dia quando faltar pouco: ele dura 30s."
+    },
+    {
+     "opcao": "Lucid Dreaming Option",
+     "acao": "Lucid Dreaming",
+     "btn": "RT×2+←",
+     "nota": "Use com o MP perto de 70%."
+    },
+    {
+     "opcao": "Regen Option (cura)",
+     "acao": "Regen",
+     "btn": "LT+→",
+     "nota": "Mantenha o Regen no tank."
+    },
+    {
+     "opcao": "Afflatus Solace e Afflatus Rapture Option (cura)",
+     "acao": "Afflatus Solace",
+     "btn": "LT+B",
+     "nota": "Gaste os lírios você mesmo; o Afflatus Rapture fica no RT+B."
+    },
+    {
+     "opcao": "Medica II Option (cura)",
+     "acao": "Medica III",
+     "btn": "RT+↓",
+     "nota": "Renove o HoT do grupo quando ele acabar."
+    }
+   ],
+   "fim": "Por último, desligue o plugin: a barra volta a ser o Set 1, igual a esta. Só o A muda: o LT+A passa a ser o Cure II direto e o RT+A o Medica III. A cura continua no mesmo botão; agora é você quem escolhe qual."
   }
  },
  "plugin_off": {

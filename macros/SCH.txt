@@ -47,20 +47,20 @@
 /chotbar set "Summon Eos" 2 RDD
 /chotbar set "Lucid Dreaming" 2 RDL
 /chotbar set "Broil IV" 5 LAL
-/chotbar set "Resurrection" 5 LAU
+/chotbar set "Biolysis" 5 LAU
 /chotbar set "Adloquium" 5 LAR
 /chotbar set "Physick" 5 LAD
 /chotbar set "Lustrate" 5 LDU
-/chotbar set "Deployment Tactics" 5 LDR
+/chotbar set "Aetherpact" 5 LDR
 /chotbar set "Protraction" 5 LDD
 
 ===== Macro 4/4 =====
 /chotbar set "Excogitation" 5 LDL
 /chotbar set "Art of War II" 5 RAL
-/chotbar set "Fey Illumination" 5 RAU
-/chotbar set "Seraphism" 5 RAR
+/chotbar set "Baneful Impaction" 5 RAU
+/chotbar set "Indomitability" 5 RAR
 /chotbar set "Concitation" 5 RAD
-/chotbar set "Surecast" 5 RDU
+/chotbar set "Fey Blessing" 5 RDU
 /chotbar set "Sacred Soil" 5 RDR
 /chotbar set "Whispering Dawn" 5 RDD
-/chotbar set "Expedient" 5 RDL
+/chotbar set "Summon Seraph" 5 RDL
