@@ -727,8 +727,12 @@ class Guide:
         entries = self.entries(items, mode)
         if not entries:
             return ""
-        main, rest, learned_at = self.leveled(
-            entries, lambda e, level, attrs: self.row(e, detail, level, attrs), hide=True)
+        return self.level_list(entries, lambda e, level, attrs: self.row(e, detail, level, attrs),
+                               cls, tag)
+
+    def level_list(self, entries: list, render, cls: str, tag: str) -> str:
+        """Lista que esconde o que ainda não foi aprendido e guarda o resto em "depois"."""
+        main, rest, learned_at = self.leveled(entries, render, hide=True)
         return (f'<{tag} class="{cls}">{main}</{tag}>'
                 + self.none_yet(len(entries), learned_at)
                 + self.later(f'<{tag} class="{cls}">{rest}</{tag}>' if rest else "", learned_at))
@@ -747,6 +751,14 @@ class Guide:
     def priority(self, items) -> str:
         return self.listing(items, "regra", "rows numbered", "ol")
 
+    def via_button(self, via: str, where: str) -> tuple[str, dict | None]:
+        """Botão (Set 1 → toque duplo → Hold) da ação pela qual o plugin age."""
+        found = self.lookups["off"].find(via)
+        if not found:
+            warn(f"{self.job_id}: {where}: 'via' {via!r} não está nas barras (Set 1, toque duplo, Hold)")
+            return "", None
+        return found[0]
+
     def step(self, entry, level: int | None, attrs: str) -> str:
         item, name, button, action = entry
         name, action = self.view(name, action, level)
@@ -757,14 +769,22 @@ class Guide:
         icon = self.icon(name, action, button) or '<span class="list-icon none" aria-hidden="true"></span>'
         note = text(item.get("nota"))
         who = ""
+        button_html = chip(item.get("btn"))
         if "quem" in item:  # modo combo: o plugin faz sozinho ou você aperta
             plugin = text(item.get("quem")) == "plugin"
-            who = (f" who-{'plugin' if plugin else 'you'}",
-                   f'<span class="who">{"Plugin" if plugin else "Você"}</span>')
+            badge = f'<span class="who">{"Plugin" if plugin else "Você"}</span>'
+            via = text(item.get("via")) if plugin else ""
+            if via:  # sai por outro botão: mostra o botão que você aperta
+                via_btn, via_action = self.via_button(via, f"modo_combo.passos[{text(item.get('acao'))}]")
+                if via_action:
+                    via_name = self.view(via, via_action, level)[0]
+                    button_html = chip(via_btn)
+                    badge += f'<small class="via">pelo {esc(via_name)}</small>'
+            who = (f" who-{'plugin' if plugin else 'you'}", badge)
         return (f'<li class="step{self.state(action)}{who[0] if who else ""}" {attrs}><div class="step-icon">{icon}'
                 f'<span class="num" aria-hidden="true"></span>{seal}</div>'
                 + (f'<strong lang="en">{esc(name)}</strong>' if name else "")
-                + spoken + chip(item.get("btn")) + (who[1] if who else "")
+                + spoken + button_html + (who[1] if who else "")
                 + (f"<p>{esc(note)}</p>" if note else "")
                 + "</li>")
 
@@ -783,53 +803,158 @@ class Guide:
                     + self.later(f'<ol class="timeline">{rest}</ol>' if rest else "", learned_at))
         return self.block(group, slug, title, notice + out, "wide", short, fold)
 
-    def combo(self, data) -> tuple[str, str]:
-        """Seção "Modo combo": (título, blocos). O botão de cada ação é sempre o do
-        Set 1 (principal → toque duplo → Hold), qualquer que seja o toggle Plugin."""
-        data = obj(data)
-        title = esc(data.get("titulo")) or "Modo combo"
-        parts = []
+    @staticmethod
+    def combo_legend() -> str:
+        return ('<ul class="legend combo-legend" aria-label="Legenda">'
+                '<li><span class="swatch who-plugin"></span><span><b>Plugin</b> faz sozinho</span></li>'
+                '<li><span class="swatch who-you"></span><span><b>Você</b> aperta</span></li>'
+                "</ul>")
+
+    @staticmethod
+    def prose_of(data: dict) -> str:
+        """Resumo (lead) e parágrafos de `explicacao` (lista ou texto)."""
         summary = text(data.get("resumo"))
-        raw = data.get("explicacao")  # lista de parágrafos (ou um texto só)
+        raw = data.get("explicacao")
         explanation = ("".join(f"<p>{esc(part)}</p>" for part in strings(raw))
                        if isinstance(raw, list) else paragraphs(raw))
-        if summary or explanation:
-            lead = f'<p class="lead">{esc(summary)}</p>' if summary else ""
-            parts.append(self.block("combo", "combo-como", f"Como o {title.lower()} funciona",
-                                    f'<div class="prose">{lead}{explanation}</div>',
-                                    "wide overview", short="Como funciona"))
-        steps = dicts(data.get("passos"))
-        for step in steps:
-            if text(step.get("quem")) not in ("plugin", "voce"):
-                warn(f"{self.job_id}: modo_combo: 'quem' de {text(step.get('acao'))!r} deve ser "
-                     f"'plugin' ou 'voce' (veio {text(step.get('quem'))!r}); tratado como 'voce'")
-        if steps:
-            legend = ('<ul class="legend combo-legend" aria-label="Legenda">'
-                      '<li><span class="swatch who-plugin"></span><span><b>Plugin</b> faz sozinho</span></li>'
-                      '<li><span class="swatch who-you"></span><span><b>Você</b> aperta</span></li>'
-                      "</ul>")
-            bar = (f'<p class="combo-note">Os botões são os da <b>Barra principal (Set 1)</b>, com o toggle '
-                   f'Plugin em Ligado ou Desligado. Para ver a barra desenhada, '
-                   f'<a href="#{esc(self.job_id)}-barra-principal">abra a Barra principal</a> '
-                   "(o toggle vai para Desligado).</p>")
-            parts.append(self.sequence_block(
-                {"passos": steps}, "combo-rotacao", "Rotação do modo combo", hide=True,
-                notice=legend + bar, short="Rotação", group="combo"))
-        wrath = obj(data.get("wrath"))
+        if not (summary or explanation):
+            return ""
+        lead = f'<p class="lead">{esc(summary)}</p>' if summary else ""
+        return f'<div class="prose">{lead}{explanation}</div>'
+
+    @staticmethod
+    def wrath_cards(wrath: dict) -> str:
         cards = []
         for key, heading in (("ligar", "Ligar"), ("desligar", "Desligar"), ("assistentes", "Assistentes")):
             items = "".join(f"<li>{esc(i)}</li>" for i in strings(wrath.get(key)))
             if items:
                 cards.append(f'<section class="wrath-card wrath-{key}"><h4>{heading}</h4>'
                              f"<ul>{items}</ul></section>")
+        return f'<div class="wrath-cards">{"".join(cards)}</div>' if cards else ""
+
+    def combo_row(self, entry, level: int | None, attrs: str) -> str:
+        """Linha de cura do modo combo. Itens do plugin mostram o botão pelo qual o
+        plugin age (`via`); os seus mostram o próprio botão."""
+        item, name, button, action, shown, via, via_action = entry
+        name, action = self.view(name, action, level)
+        plugin = text(item.get("quem")) == "plugin"
+        seal = (f' <span class="lv-tag">Lv {level_of(action.get("lvl"))}</span>'
+                if action and action.get("locked") else "")
+        badge = f'<span class="who">{"Plugin" if plugin else "Você"}</span>'
+        if plugin and via_action:
+            badge += f'<span class="via">pelo {esc(self.view(via, via_action, level)[0])}</span>'
+        button_html = chip(shown)
+        icon = self.icon(name, action, button, button_html) or \
+            '<span class="list-icon none" aria-hidden="true"></span>'
+        note = text(item.get("nota"))
+        return (f'<li class="row who-{"plugin" if plugin else "you"}{self.state(action)}" {attrs}>'
+                f'<span class="row-btn">{button_html}</span>{icon}<div class="row-text">'
+                f'<strong><span lang="en">{esc(name)}</span>{seal}</strong>'
+                f'<span class="who-line">{badge}</span>'
+                + (f"<p>{esc(note)}</p>" if note else "") + "</div></li>")
+
+    def combo_entries(self, items: list[dict], where: str) -> tuple[list, list]:
+        """(os que o botão escolhe, os que você aperta), cada um [(dados, ação)]."""
+        plugin, you = [], []
+        for item in items:
+            quem = text(item.get("quem"))
+            if quem not in ("plugin", "voce"):
+                warn(f"{self.job_id}: {where}: 'quem' de {text(item.get('acao'))!r} deve ser "
+                     f"'plugin' ou 'voce' (veio {quem!r}); tratado como 'voce'")
+            name, button, action = self.resolve(item)
+            shown, via, via_action = button, text(item.get("via")), None
+            if quem == "plugin" and via:
+                via_btn, via_action = self.via_button(via, where)
+                shown = via_btn or text(item.get("btn"))
+            else:
+                shown = text(item.get("btn")) or button
+            entry = ((item, name, button, action, shown, via, via_action), action)
+            (plugin if quem == "plugin" else you).append(entry)
+        return plugin, you
+
+    def combo_cures(self, data: dict, title: str) -> list[str]:
+        """Bloco "Curas no modo combo" e a configuração do WrathCombo das curas."""
+        parts = []
+        columns = []
+        for key, heading in (("st", "Alvo único"), ("aoe", "Grupo")):
+            part = obj(data.get(key))
+            items = dicts(part.get("itens"))
+            if not items:
+                continue
+            plugin, you = self.combo_entries(items, f"modo_combo.curas.{key}")
+            head = f'<header><h4>{heading}</h4>'
+            button = text(part.get("botao"))
+            if button:
+                found = self.lookups["off"].find(button)
+                if found:
+                    btn, action = found[0]
+                    head += (f'<p class="cure-button">{self.icon(button, action, btn)}'
+                             f'{chip(btn)}<span lang="en">{esc(button)}</span></p>')
+                else:
+                    warn(f"{self.job_id}: modo_combo.curas.{key}.botao: {button!r} fora das barras")
+            note = text(part.get("nota"))
+            if note:
+                head += f'<p class="column-note">{esc(note)}</p>'
+            head += "</header>"
+            body = ""
+            if plugin:
+                body += ('<h5 class="cure-sub sub-plugin">O botão escolhe</h5>'
+                         + self.level_list(plugin, self.combo_row, "rows numbered", "ol"))
+            if you:
+                body += ('<h5 class="cure-sub sub-you">Você aperta</h5>'
+                         + self.level_list(you, self.combo_row, "rows", "ul"))
+            columns.append(f'<div class="cure-column">{head}{body}</div>')
+        prose = self.prose_of(data)
+        tips = "".join(f"<li>{esc(t)}</li>" for t in strings(data.get("dicas")))
+        if columns or prose:
+            body = (prose + (self.combo_legend() if columns else "")
+                    + (f'<div class="cure-columns">{"".join(columns)}</div>' if columns else "")
+                    + (f'<h5 class="cure-sub sub-tips">Dicas</h5><ul class="tips">{tips}</ul>'
+                       if tips else ""))
+            parts.append(self.block("combo", "combo-curas", title, body, "wide cure", short="Curas"))
+        cards = self.wrath_cards(obj(data.get("wrath")))
         if cards:
-            parts.append(self.block("combo", "combo-wrath", "Configuração do WrathCombo",
-                                    f'<div class="wrath-cards">{"".join(cards)}</div>',
-                                    "wide", short="WrathCombo", fold=True, closed=True))
+            parts.append(self.block("combo", "combo-curas-wrath", "Configuração do WrathCombo: curas",
+                                    cards, "wide", short="WrathCombo: curas", fold=True, closed=True))
+        return parts
+
+    def combo(self, data) -> tuple[str, str]:
+        """Seção "Modo combo": (título, blocos). O botão de cada ação é sempre o do
+        Set 1 (principal → toque duplo → Hold), qualquer que seja o toggle Plugin."""
+        data = obj(data)
+        title = esc(data.get("titulo")) or "Modo combo"
+        cures = obj(data.get("curas"))
+        parts = []
+        prose = self.prose_of(data)
+        if prose:
+            parts.append(self.block("combo", "combo-como", f"Como o {title.lower()} funciona",
+                                    prose, "wide overview", short="Como funciona"))
+        steps = dicts(data.get("passos"))
+        for step in steps:
+            if text(step.get("quem")) not in ("plugin", "voce"):
+                warn(f"{self.job_id}: modo_combo: 'quem' de {text(step.get('acao'))!r} deve ser "
+                     f"'plugin' ou 'voce' (veio {text(step.get('quem'))!r}); tratado como 'voce'")
+        if steps:
+            bar = (f'<p class="combo-note">Os botões são os da <b>Barra principal (Set 1)</b>, com o toggle '
+                   f'Plugin em Ligado ou Desligado. Para ver a barra desenhada, '
+                   f'<a href="#{esc(self.job_id)}-barra-principal">abra a Barra principal</a> '
+                   "(o toggle vai para Desligado).</p>")
+            parts.append(self.sequence_block(
+                {"passos": steps}, "combo-rotacao",
+                "Rotação do modo combo" + (": dano" if cures else ""), hide=True,
+                notice=self.combo_legend() + bar, short="Rotação", group="combo"))
+        cards = self.wrath_cards(obj(data.get("wrath")))
+        if cards:
+            parts.append(self.block("combo", "combo-wrath",
+                                    "Configuração do WrathCombo" + (": dano" if cures else ""),
+                                    cards, "wide", short="WrathCombo" + (": dano" if cures else ""),
+                                    fold=True, closed=True))
         tips = "".join(f"<li>{esc(t)}</li>" for t in strings(data.get("dicas")))
         if tips:
             parts.append(self.block("combo", "combo-dicas", f"Dicas do {title.lower()}",
                                     f'<ul class="tips">{tips}</ul>', "wide", short="Dicas"))
+        if cures:
+            parts += self.combo_cures(cures, esc(cures.get("titulo")) or "Curas no modo combo")
         return title, "".join(parts)
 
     def opener_notice(self) -> str:

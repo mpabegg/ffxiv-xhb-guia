@@ -462,7 +462,21 @@ html[data-plugin="off"] .bar-card.only-on + .bar-card { margin-top: 0; }
 .step.who-plugin .num { background: var(--x); }
 .swatch.who-you { border-color: var(--accent); background: var(--accent); }
 .swatch.who-plugin { border-color: var(--x); border-style: dashed; background: color-mix(in srgb, var(--x) 30%, transparent); }
+.via { color: var(--text-3); font-size: 11.5px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.step .via { display: block; margin-top: -2px; }
 .combo-legend { margin-bottom: 10px; font-size: 13px; }
+/* curas no modo combo */
+.block.cure .prose { margin-bottom: 18px; }
+.block.cure .combo-legend { margin: 4px 0 16px; }
+.cure-button { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 10px; font-weight: 600; font-size: 14px; }
+.cure-button .list-icon { width: 38px; height: 38px; }
+.cure-sub { margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line-soft); font: 700 11.5px var(--body); letter-spacing: .12em; text-transform: uppercase; }
+.sub-plugin { color: var(--x); }
+.sub-you { color: var(--accent); }
+.sub-tips { margin-top: 22px; color: var(--text-3); }
+.who-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 3px 0 2px; }
+.row.who-plugin .list-icon .frame { border-style: dashed; border-color: var(--x); box-shadow: 0 0 0 2px color-mix(in srgb, var(--x) 38%, transparent); }
+.row.who-you .list-icon .frame { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 38%, transparent); }
 .combo-note { max-width: 78ch; margin-bottom: 16px; color: var(--text-2); font-size: 13.5px; line-height: 1.55; }
 .combo-note b { color: var(--text); }
 .wrath-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
@@ -740,6 +754,7 @@ html.menu-open { overflow: hidden; }
   .blocks { display: block; }
   .macro { background: #fff; break-inside: avoid; }
   .mode-card, .wrath-card { background: #fff; }
+  .sub-plugin { color: #1c4ea8; }
   .who-plugin .who { border-color: #1c4ea8; background: #fff; color: #1c4ea8; }
   .who-you .who, .step.who-plugin .num { color: #fff; }
   .step.who-plugin .num { background: #1c4ea8; }

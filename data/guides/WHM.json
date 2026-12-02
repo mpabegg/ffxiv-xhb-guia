@@ -155,7 +155,8 @@
     "acao": "Glare III",
     "btn": "LT+X",
     "quem": "plugin",
-    "nota": "Botão de sempre. O plugin troca para Dia quando o DoT está acabando."
+    "nota": "Botão de sempre. O plugin troca para Dia quando o DoT está acabando.",
+    "via": "Glare III"
    },
    {
     "acao": "Presence of Mind",
@@ -191,7 +192,8 @@
     "acao": "Lucid Dreaming",
     "btn": "RT×2+←",
     "quem": "plugin",
-    "nota": "O plugin usa quando o MP cai abaixo do valor definido."
+    "nota": "O plugin usa quando o MP cai abaixo do valor definido.",
+    "via": "Glare III"
    }
   ],
   "wrath": {
@@ -212,7 +214,151 @@
    "No pull, comece com LT+X: se o alvo não tiver Dia, o plugin aplica.",
    "Em área, use RT+X (Holy III). O Dia só é renovado sozinho no LT+X.",
    "Com a proteção de lírios desligada, gaste um lírio em Afflatus Rapture quando os 3 estiverem cheios, para não desperdiçar."
-  ]
+  ],
+  "curas": {
+   "titulo": "Curas no modo combo",
+   "resumo": "O Cure e o Medica escolhem a cura GCD certa (lírio, Regen, Cure II, Medica III); quando curar, em quem e os cooldowns grandes ficam com você.",
+   "explicacao": [
+    "O Cure (LT+↓) vira o botão de cura de alvo único e o Medica (RT+↓) o de grupo. Cada um olha o HP e escolhe sozinho entre lírio, HoT e cura conjurada, sempre no alvo da Heal Stack.",
+    "Fica com você o que decide a luta: Benediction, Tetragrammaton, Divine Benison e Aquaveil no tank, e Plenary Indulgence, Asylum, Temperance, Liturgy of the Bell e Cure III para o grupo.",
+    "O Cure II (LT+A) e o Medica III (RT+A) continuam na barra para usar direto, sem o plugin escolher."
+   ],
+   "st": {
+    "botao": "Cure",
+    "nota": "O plugin testa de cima para baixo e usa o primeiro que valer.",
+    "itens": [
+     {
+      "acao": "Esuna",
+      "btn": "LT×2+B",
+      "quem": "plugin",
+      "nota": "Se o alvo tiver um debuff removível.",
+      "via": "Cure"
+     },
+     {
+      "acao": "Afflatus Solace",
+      "btn": "LT+B",
+      "quem": "plugin",
+      "nota": "Com lírio e alvo com 55% ou menos. Não usa com o Blood Lily cheio.",
+      "via": "Cure"
+     },
+     {
+      "acao": "Regen",
+      "btn": "LT+→",
+      "quem": "plugin",
+      "nota": "Alvo entre 30% e 80% sem Regen.",
+      "via": "Cure"
+     },
+     {
+      "acao": "Cure II",
+      "btn": "LT+A",
+      "quem": "plugin",
+      "nota": "Se nada acima valer.",
+      "via": "Cure"
+     },
+     {
+      "acao": "Divine Benison",
+      "btn": "LT×2+→",
+      "quem": "voce",
+      "nota": "No tank, antes do dano."
+     },
+     {
+      "acao": "Aquaveil",
+      "btn": "LT×2+←",
+      "quem": "voce",
+      "nota": "No tank, antes de tank buster."
+     },
+     {
+      "acao": "Tetragrammaton",
+      "btn": "LT+↑",
+      "quem": "voce",
+      "nota": "Cura grande e instantânea."
+     },
+     {
+      "acao": "Benediction",
+      "btn": "LT+←",
+      "quem": "voce",
+      "nota": "Emergência: enche o HP do alvo."
+     }
+    ]
+   },
+   "aoe": {
+    "botao": "Medica",
+    "nota": "Olha o HP médio do grupo.",
+    "itens": [
+     {
+      "acao": "Afflatus Rapture",
+      "btn": "RT+B",
+      "quem": "plugin",
+      "nota": "Com lírio e grupo com 70% ou menos. Não usa com o Blood Lily cheio.",
+      "via": "Medica"
+     },
+     {
+      "acao": "Medica III",
+      "btn": "RT+A",
+      "quem": "plugin",
+      "nota": "Grupo com 80% ou menos e sem o HoT do Medica III.",
+      "via": "Medica"
+     },
+     {
+      "acao": "Medica",
+      "btn": "RT+↓",
+      "quem": "plugin",
+      "nota": "Se nada acima valer.",
+      "via": "Medica"
+     },
+     {
+      "acao": "Asylum",
+      "btn": "RT+→",
+      "quem": "voce",
+      "nota": "Antes de raidwide ou dano contínuo, no chão."
+     },
+     {
+      "acao": "Temperance",
+      "btn": "RT×2+X",
+      "quem": "voce",
+      "nota": "Antes de dano grande: mais cura e mitigação."
+     },
+     {
+      "acao": "Plenary Indulgence",
+      "btn": "RT+↑",
+      "quem": "voce",
+      "nota": "Antes de curar o grupo: reforça as curas seguintes."
+     },
+     {
+      "acao": "Liturgy of the Bell",
+      "btn": "RT×2+↓",
+      "quem": "voce",
+      "nota": "Antes de dano contínuo."
+     },
+     {
+      "acao": "Cure III",
+      "btn": "RT×2+B",
+      "quem": "voce",
+      "nota": "Grupo empilhado."
+     }
+    ]
+   },
+   "wrath": {
+    "ligar": [
+     "Advanced Healing Mode - Single Target (no Cure), só com Esuna Option, Afflatus Solace Option e Regen Option. Limites padrão: 55% para o Solace e 30% a 80% para o Regen.",
+     "Advanced Healing Mode - AoE (no Medica), só com Medica II Option (vira Medica III no 96) e Afflatus Rapture Option. Limites padrão: 80% para o Medica e 70% para o Rapture."
+    ],
+    "desligar": [
+     "Dentro do Single Target: Lucid Dreaming, Thin Air, Tetragrammaton, Divine Benison, Aquaveil, Benediction, Temperance, Asylum e Liturgy of the Bell Option.",
+     "Dentro do AoE: Lucid Dreaming, Thin Air, Cure III, Assize, Plenary Indulgence, Asylum, Temperance, Divine Caress e Liturgy of the Bell Option.",
+     "Simple Healing Mode (Single Target e AoE) e Boss Raidwide Options (RaidWide Asylum, Temperance, Liturgy of the Bell e Plenary Indulgence)."
+    ],
+    "assistentes": [
+     "Na Heal Stack do Wrath, mantenha o Lowest HP% (veja a Configuração): sem isso, o botão cura você quando o alvo atual é o boss.",
+     "O Lucid Dreaming já sai pelo LT+X; não precisa ligar de novo nas curas."
+    ]
+   },
+   "dicas": [
+    "O botão escolhe a cura, não o momento: aperte quando alguém precisar, não em todo GCD.",
+    "Com o alvo acima de 80%, o Cure não coloca Regen. Para Regen no tank antes do pull, use o Regen direto (LT+→).",
+    "O Medica III só é renovado quando o HoT acaba; com o grupo machucado e o HoT ativo, o botão conjura Medica."
+   ]
+  }
  },
  "plugin_off": {
   "visao_geral": "O White Mage passa a maior parte do tempo conjurando Glare III, renovando o Dia a cada 30s. A cada 2 minutos, o Presence of Mind libera 3 Glare IV instantâneos, e o Assize (dano + cura) volta a cada 40s. As lilies enchem sozinhas (1 a cada 20s): gaste-as em Afflatus Solace ou Rapture quando alguém precisar de cura, porque cada 3 lilies gastas liberam um Afflatus Misery, o maior dano do job. Para curar, prefira oGCDs (Tetragrammaton, Benediction, Asylum, Plenary) e lilies; cada Cure II é um Glare a menos.",

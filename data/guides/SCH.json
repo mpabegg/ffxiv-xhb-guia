@@ -150,7 +150,8 @@
     "acao": "Broil IV",
     "btn": "LT+X",
     "quem": "plugin",
-    "nota": "Botão de sempre. O plugin renova o Biolysis e usa Ruin II quando você anda."
+    "nota": "Botão de sempre. O plugin renova o Biolysis e usa Ruin II quando você anda.",
+    "via": "Broil IV"
    },
    {
     "acao": "Aetherflow",
@@ -180,7 +181,8 @@
     "acao": "Lucid Dreaming",
     "btn": "RT×2+←",
     "quem": "plugin",
-    "nota": "O plugin usa quando o MP cai abaixo do valor definido."
+    "nota": "O plugin usa quando o MP cai abaixo do valor definido.",
+    "via": "Broil IV"
    }
   ],
   "wrath": {
@@ -202,7 +204,159 @@
    "No pull, comece com LT+X: se o alvo não tiver Biolysis, o plugin aplica.",
    "Em área, use RT+X (Art of War II). O Biolysis só é renovado sozinho no LT+X.",
    "Com o Aetherflow Helper, um botão de Aetherflow sem cargas vira o próprio Aetherflow: você nunca aperta um botão apagado."
-  ]
+  ],
+  "curas": {
+   "titulo": "Curas no modo combo",
+   "resumo": "O Physick e o Concitation escolhem a cura GCD e as curas da fada; o Aetherflow, os escudos preventivos e os cooldowns grandes ficam com você.",
+   "explicacao": [
+    "O Physick (LT+↑) vira o botão de cura de alvo único e o Concitation (RT+A) o de grupo. Eles usam o que é de graça (as curas da fada) e a cura conjurada certa, sempre no alvo da Heal Stack.",
+    "Fica com você: Lustrate, Excogitation e Protraction no tank; Indomitability, Sacred Soil, Fey Illumination, Recitation com Deployment Tactics, Summon Seraph, Seraphism e Expedient para o grupo. A decisão de gastar o Aetherflow em cura ou em dano continua manual.",
+    "O Adloquium (LT+B) continua na barra para usar direto, sem o plugin escolher."
+   ],
+   "st": {
+    "botao": "Physick",
+    "nota": "O plugin testa de cima para baixo e usa o primeiro que valer.",
+    "itens": [
+     {
+      "acao": "Esuna",
+      "btn": "LT×2+B",
+      "quem": "plugin",
+      "nota": "Se o alvo tiver um debuff removível.",
+      "via": "Physick"
+     },
+     {
+      "acao": "Aetherpact",
+      "btn": "LT+→",
+      "quem": "plugin",
+      "nota": "Fada com 50 ou mais de gauge e alvo com 50% ou menos: cura contínua até o alvo passar de 90%.",
+      "via": "Physick"
+     },
+     {
+      "acao": "Adloquium",
+      "btn": "LT+B",
+      "quem": "plugin",
+      "nota": "Alvo com 70% ou menos e sem escudo do Adloquium.",
+      "via": "Physick"
+     },
+     {
+      "acao": "Physick",
+      "btn": "LT+↑",
+      "quem": "plugin",
+      "nota": "Se nada acima valer.",
+      "via": "Physick"
+     },
+     {
+      "acao": "Lustrate",
+      "btn": "LT+A",
+      "quem": "voce",
+      "nota": "Cura grande e instantânea (1 Aetherflow)."
+     },
+     {
+      "acao": "Excogitation",
+      "btn": "LT+←",
+      "quem": "voce",
+      "nota": "No tank, antes do dano (1 Aetherflow)."
+     },
+     {
+      "acao": "Protraction",
+      "btn": "LT+↓",
+      "quem": "voce",
+      "nota": "No tank, antes de tank buster."
+     }
+    ]
+   },
+   "aoe": {
+    "botao": "Concitation",
+    "nota": "Olha o HP médio do grupo.",
+    "itens": [
+     {
+      "acao": "Whispering Dawn",
+      "btn": "RT+↓",
+      "quem": "plugin",
+      "nota": "Grupo com 80% ou menos: cura contínua da fada.",
+      "via": "Concitation"
+     },
+     {
+      "acao": "Fey Blessing",
+      "btn": "RT+↑",
+      "quem": "plugin",
+      "nota": "Grupo com 70% ou menos.",
+      "via": "Concitation"
+     },
+     {
+      "acao": "Consolation",
+      "btn": "RT×2+Y",
+      "quem": "plugin",
+      "nota": "Com a Seraph em campo e grupo com 65% ou menos.",
+      "via": "Concitation"
+     },
+     {
+      "acao": "Concitation",
+      "btn": "RT+A",
+      "quem": "plugin",
+      "nota": "Se nada acima valer: cura e escudo no grupo.",
+      "via": "Concitation"
+     },
+     {
+      "acao": "Sacred Soil",
+      "btn": "RT+→",
+      "quem": "voce",
+      "nota": "Antes de raidwide, no chão (1 Aetherflow)."
+     },
+     {
+      "acao": "Fey Illumination",
+      "btn": "RT×2+X",
+      "quem": "voce",
+      "nota": "Antes de raidwide mágica."
+     },
+     {
+      "acao": "Indomitability",
+      "btn": "RT+B",
+      "quem": "voce",
+      "nota": "Cura instantânea no grupo (1 Aetherflow)."
+     },
+     {
+      "acao": "Summon Seraph",
+      "btn": "RT+←",
+      "quem": "voce",
+      "nota": "Antes de uma sequência de dano em grupo."
+     },
+     {
+      "acao": "Seraphism",
+      "btn": "RT×2+B",
+      "quem": "voce",
+      "nota": "Fase de muita cura."
+     },
+     {
+      "acao": "Expedient",
+      "btn": "RT×2+A",
+      "quem": "voce",
+      "nota": "Mitigação e corrida para o grupo."
+     }
+    ]
+   },
+   "wrath": {
+    "ligar": [
+     "Advanced Healing Mode - Single Target (no Physick), só com Esuna Option, Aetherpact Option e Adloquium Option. Limites padrão: 50% para o Aetherpact e 70% para o Adloquium.",
+     "Advanced Healing Mode - AoE (no Succor/Concitation), só com Whispering Dawn Option, Fey Blessing Option e Consolation Option. Limites padrão: 80%, 70% e 65%."
+    ],
+    "desligar": [
+     "Dentro do Single Target: Lucid Dreaming, Aetherflow, Dissipation, Lustrate, Excogitation, Protraction, Whispering Dawn, Fey Illumination, Fey Blessing, Seraphism, Expedient, Summon Seraph e Consolation Option.",
+     "Dentro do AoE: Indomitability, Fey Illumination, Seraphism, Summon Seraph, Aetherflow, Dissipation e Lucid Dreaming Option.",
+     "Simple Healing Mode (Single Target e AoE) e Raidwide Options (Sacred Soil, Expedient e RaidWide Succor)."
+    ],
+    "assistentes": [
+     "Na Heal Stack do Wrath, mantenha o Lowest HP% (veja a Configuração): sem isso, o botão cura você quando o alvo atual é o boss.",
+     "Os assistentes do dano continuam valendo: Aetherflow Helper, Deployment Tactics Feature e Fey Blessing to Seraph's Consolation."
+    ]
+   },
+   "dicas": [
+    "O botão escolhe a cura, não o momento: aperte quando alguém precisar, não em todo GCD.",
+    "Para empilhar escudo de propósito (antes de um tank buster), use o Adloquium direto: o botão não cobre um escudo que já está no alvo.",
+    "Se o grupo já tiver escudo, o Concitation do plugin pode usar Emergency Tactics antes e virar cura pura (opção padrão do Wrath nas opções do Concitation).",
+    "Em chefes, coloque Sacred Soil e Fey Illumination antes do raidwide: o botão só reage depois que o HP cai."
+   ]
+  }
  },
  "plugin_off": {
   "visao_geral": "O Scholar conjura Broil IV e mantém o Biolysis a cada 30s; em movimento, usa Ruin II (ou Art of War II, instantâneo, em área). A cada 60s o Aetherflow dá 3 stacks, que pagam as curas fortes: Lustrate, Excogitation, Indomitability e Sacred Soil. A fada cura sozinha e tem habilidades próprias (Whispering Dawn, Fey Illumination, Fey Blessing), e Summon Seraph dá 2 Consolations a cada 2 minutos. O dano extra vem a cada 2 minutos com Chain Stratagem + Baneful Impaction. A ideia do job é pôr escudo antes do dano (Adloquium, Concitation, Sacred Soil), em vez de curar depois.",

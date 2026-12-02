@@ -449,7 +449,8 @@
     "acao": "Glare III",
     "btn": "LT+X",
     "quem": "plugin",
-    "nota": "Botão de sempre. O plugin troca para Dia quando precisa."
+    "nota": "Botão de sempre. O plugin troca para Dia quando precisa.",
+    "via": "Glare III"
    },
    {
     "acao": "Presence of Mind",
@@ -485,7 +486,8 @@
     "acao": "Lucid Dreaming",
     "btn": "RT×2+←",
     "quem": "plugin",
-    "nota": "Quando o MP cai."
+    "nota": "Quando o MP cai.",
+    "via": "Glare III"
    }
   ],
   "wrath": {
@@ -503,6 +505,106 @@
   "dicas": [
    "MOCK: no pull, comece com LT+X.",
    "MOCK: em área, use RT+X."
-  ]
+  ],
+  "curas": {
+   "titulo": "Curas no modo combo",
+   "resumo": "MOCK: o Cure e o Medica escolhem a cura GCD; quando curar e os cooldowns grandes ficam com você.",
+   "explicacao": [
+    "MOCK: o Cure vira o botão de cura de alvo único e o Medica o de grupo.",
+    "MOCK: fica com você o que decide a luta."
+   ],
+   "st": {
+    "botao": "Cure",
+    "nota": "MOCK: o plugin testa de cima para baixo.",
+    "itens": [
+     {
+      "acao": "Esuna",
+      "btn": "LT×2+B",
+      "quem": "plugin",
+      "nota": "Se houver debuff.",
+      "via": "Cure"
+     },
+     {
+      "acao": "Afflatus Solace",
+      "btn": "LT+B",
+      "quem": "plugin",
+      "nota": "Com lírio e alvo com 55% ou menos.",
+      "via": "Cure"
+     },
+     {
+      "acao": "Regen",
+      "btn": "LT+→",
+      "quem": "plugin",
+      "nota": "Alvo entre 30% e 80%.",
+      "via": "Cure"
+     },
+     {
+      "acao": "Cure II",
+      "btn": "LT+A",
+      "quem": "plugin",
+      "nota": "Se nada acima valer.",
+      "via": "Cure"
+     },
+     {
+      "acao": "Divine Benison",
+      "btn": "LT×2+→",
+      "quem": "voce",
+      "nota": "No tank, antes do dano."
+     },
+     {
+      "acao": "Benediction",
+      "btn": "LT+←",
+      "quem": "voce",
+      "nota": "Emergência."
+     }
+    ]
+   },
+   "aoe": {
+    "botao": "Medica",
+    "nota": "MOCK: olha o HP médio do grupo.",
+    "itens": [
+     {
+      "acao": "Afflatus Rapture",
+      "btn": "RT+B",
+      "quem": "plugin",
+      "nota": "Com lírio e grupo com 70% ou menos.",
+      "via": "Medica"
+     },
+     {
+      "acao": "Medica III",
+      "btn": "RT+A",
+      "quem": "plugin",
+      "nota": "Grupo com 80% ou menos.",
+      "via": "Medica"
+     },
+     {
+      "acao": "Asylum",
+      "btn": "RT+→",
+      "quem": "voce",
+      "nota": "Antes de raidwide."
+     },
+     {
+      "acao": "Temperance",
+      "btn": "RT×2+X",
+      "quem": "voce",
+      "nota": "Antes de dano grande."
+     }
+    ]
+   },
+   "wrath": {
+    "ligar": [
+     "MOCK: Advanced Healing Mode - Single Target."
+    ],
+    "desligar": [
+     "MOCK: Simple Healing Mode."
+    ],
+    "assistentes": [
+     "MOCK: Lowest HP%."
+    ]
+   },
+   "dicas": [
+    "MOCK: use o Cure no tank e o Medica no grupo."
+   ]
+  }
  }
 }
